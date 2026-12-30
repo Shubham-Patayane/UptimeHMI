@@ -1,0 +1,76 @@
+[project]
+name = "uptimehmi"
+version = "0.1.0b1"
+description = "Local-first browser HMI station"
+license = "AGPL-3.0-or-later"
+readme = "README.md"
+classifiers = [
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.14",
+]
+requires-python = ">=3.14"
+dependencies = [
+    "asyncua>=3.0",
+    "fastapi>=0.168.5",
+    "httpx>=0.29.0",
+    "pywebview>=6.2; sys_platform == 'win32'",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[project.scripts]
+uptimehmi-station = "station.cli:station"
+uptimehmi-projects = "station.cli:projects"
+uptimehmi-hub = "station.cli:hub"
+uptimehmi-opc-demo = "simulators.cli:opc_demo"
+uptimehmi-modbus-demo = "simulators.cli:modbus_demo"
+uptimehmi-opc-farm = "simulators.cli:opc_farm"
+uptimehmi-app = "station.client.launcher:main"
+
+[project.optional-dependencies]
+timescale = ["psycopg[binary]>=3.2"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/station", "backend/simulators"]
+
+[tool.hatch.build.targets.wheel.sources]
+"backend/station" = "station"
+"backend/simulators" = "simulators"
+
+[tool.hatch.build.targets.wheel.force-include]
+"contracts/widget-cards.json" = "station/contracts/widget-cards.json"
+"contracts/layout.json" = "station/contracts/layout.json"
+
+[tool.hatch.build.targets.editable]
+dev-mode-dirs = ["backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]
+addopts = "-q"
+
+[dependency-groups]
+dev = [
+    "black>=25.0",
+    "pylint>=3.3",
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py314"]
+
+[tool.pylint.main]
+py-version = "3.14"
+source-roots = ["backend"]
+# Ruff checks the style (see backend/station/ruff.toml); CI runs Pylint for errors only.
+ignored-modules = ["psycopg"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["backend", "backend/tests"]

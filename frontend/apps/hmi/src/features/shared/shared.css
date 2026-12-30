@@ -1,0 +1,28 @@
+.shared-name {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.shared-group {
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.shared-projects {
+  display: grid;
+  gap: 8px;
+}
+.ua .file .shared-projects label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.ua .file .shared-projects input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}

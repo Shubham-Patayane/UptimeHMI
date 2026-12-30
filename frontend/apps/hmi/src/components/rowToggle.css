@@ -1,0 +1,31 @@
+.row-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.row-toggle:hover {
+  color: var(--accent);
+}
+.row-toggle svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+  transition: transform 0.12s;
+}
+.row-toggle[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .row-toggle svg {
+    transition: none;
+  }
+}

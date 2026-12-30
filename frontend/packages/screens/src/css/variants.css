@@ -1,0 +1,258 @@
+/* Compact rows and bare controls (CompactWidget.tsx): label left, marks, then value and control on the right.
+   Everything scales with --item-scale (size sm/md/lg) and colors its active state with --item-accent. */
+.sb-screens .sb-cw {
+  --s: var(--item-scale, 1);
+  --on: var(--item-accent, var(--green));
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(6px * var(--s));
+  font-size: calc(12px * var(--s));
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.sb-screens .sb-cw[data-variant="bare"] {
+  justify-content: center;
+}
+.sb-screens .sb-cw-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 560;
+  color: var(--text);
+}
+.sb-screens .sb-cw-label svg {
+  margin-right: 5px;
+  vertical-align: -2px;
+  color: var(--muted);
+}
+.sb-screens .sb-cw .plc-mark {
+  font-size: calc(9px * var(--s));
+  padding: 0 4px;
+}
+.sb-screens .sb-cw-lock {
+  flex: none;
+  color: var(--muted);
+}
+.sb-screens .sb-cw-main {
+  flex: none;
+  margin-left: auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(6px * var(--s));
+}
+.sb-screens .sb-cw[data-variant="bare"] .sb-cw-main {
+  margin: 0;
+  flex: 1;
+  justify-content: center;
+}
+.sb-screens
+  .sb-cw:is([data-kind="progress"], [data-kind="bar"], [data-kind="slider"])
+  .sb-cw-label {
+  flex: 0 1 auto;
+  max-width: 45%;
+}
+.sb-screens .sb-cw:is([data-kind="progress"], [data-kind="bar"], [data-kind="slider"]) .sb-cw-main {
+  flex: 1 1 60px;
+}
+.sb-screens .sb-cw-value {
+  flex: none;
+  font-size: calc(14px * var(--s) * var(--value-k, 1));
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--value-color, var(--text));
+  font-variant-numeric: tabular-nums;
+}
+.sb-screens .sb-cw-value small {
+  display: var(--unit-display, inline);
+  margin-left: 0.25em;
+  font-size: max(10px, 0.72em);
+  font-weight: 500;
+  color: var(--muted);
+}
+.sb-screens .sb-cw-note {
+  flex: none;
+  font-size: calc(11px * var(--s));
+  color: var(--muted);
+  font-style: italic;
+}
+.sb-screens .sb-cw-note.danger {
+  color: var(--red);
+  font-style: normal;
+}
+.sb-screens .sb-cw-state {
+  flex: none;
+  font-size: calc(11px * var(--s));
+  font-weight: 560;
+  color: var(--muted);
+}
+.sb-screens .sb-cw-state[data-on="true"] {
+  color: var(--text);
+}
+/* Pill switch, about 32×18 at size md. */
+.sb-screens .sb-cw button.sb-cw-switch {
+  flex: none;
+  position: relative;
+  width: calc(32px * var(--s));
+  height: calc(18px * var(--s));
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 45%, var(--line));
+  transition: background-color 0.15s;
+}
+.sb-screens .sb-cw button.sb-cw-switch::after {
+  content: "";
+  position: absolute;
+  top: calc(2px * var(--s));
+  left: calc(2px * var(--s));
+  width: calc(14px * var(--s));
+  height: calc(14px * var(--s));
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px #0004;
+  transition: transform 0.15s;
+}
+.sb-screens .sb-cw button.sb-cw-switch[aria-checked="true"] {
+  background: var(--on);
+}
+.sb-screens .sb-cw button.sb-cw-switch[aria-checked="true"]::after {
+  transform: translateX(calc(14px * var(--s)));
+}
+.sb-screens .sb-cw button.sb-cw-switch:enabled:hover {
+  background: color-mix(in srgb, var(--muted) 60%, var(--line));
+}
+.sb-screens .sb-cw button.sb-cw-switch[aria-checked="true"]:enabled:hover {
+  background: var(--on);
+  filter: brightness(1.1);
+}
+.sb-screens .sb-cw-dot,
+.sb-screens .sb-cw-lamp {
+  flex: none;
+  display: block;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--muted) 55%, var(--line));
+}
+.sb-screens .sb-cw-dot {
+  width: calc(8px * var(--s));
+  height: calc(8px * var(--s));
+}
+.sb-screens .sb-cw-dot[data-on="true"] {
+  background: var(--on);
+  box-shadow: 0 0 0 calc(3px * var(--s)) color-mix(in srgb, var(--on) 18%, transparent);
+}
+.sb-screens .sb-cw-lamp {
+  width: calc(14px * var(--s));
+  height: calc(14px * var(--s));
+  box-shadow:
+    inset 0 1px 3px #0006,
+    0 0 0 1px color-mix(in srgb, var(--muted) 40%, transparent);
+}
+.sb-screens .sb-cw-lamp[data-on="true"] {
+  background: radial-gradient(
+    circle at 40% 35%,
+    color-mix(in srgb, var(--on) 35%, white) 0%,
+    var(--on) 55%
+  );
+  box-shadow:
+    0 0 calc(8px * var(--s)) color-mix(in srgb, var(--on) 60%, transparent),
+    0 0 0 1px var(--on);
+}
+.sb-screens :is(.sb-cw-dot, .sb-cw-lamp)[data-signal="false"] {
+  opacity: 0.4;
+}
+.sb-screens .sb-cw-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: calc(2px * var(--s)) calc(7px * var(--s));
+  border-radius: 999px;
+  font-size: calc(10px * var(--s));
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--muted) 14%, transparent);
+}
+.sb-screens .sb-cw-badge[data-on="true"] {
+  color: #fff;
+  background: var(--item-accent, var(--red));
+}
+.sb-screens .sb-cw[data-kind="alarm"][data-on="true"] .sb-cw-label svg {
+  color: var(--item-accent, var(--red));
+}
+.sb-screens .sb-cw[data-kind="alarm"][data-on="true"] .sb-cw-badge {
+  animation: sb-sym-blink 1s steps(2) infinite;
+}
+.sb-screens .sb-cw-track {
+  position: relative;
+  flex: 1;
+  min-width: 24px;
+  height: calc(6px * var(--s));
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--line) 85%, transparent);
+}
+.sb-screens .sb-cw-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--fill, 0%);
+  border-radius: inherit;
+  background: var(--item-accent, var(--accent));
+  transition: width 0.4s ease-out;
+}
+.sb-screens .sb-cw input.sb-cw-range {
+  flex: 1;
+  min-width: 40px;
+  width: auto;
+  height: calc(16px * var(--s));
+  margin: 0;
+  accent-color: var(--item-accent, var(--accent));
+  cursor: pointer;
+}
+.sb-screens .sb-cw input.sb-cw-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.sb-screens .sb-cw-form {
+  display: flex;
+  align-items: center;
+  gap: calc(5px * var(--s));
+  margin: 0;
+}
+.sb-screens .sb-cw input.sb-cw-input {
+  flex: none;
+  width: calc(58px * var(--s));
+  height: calc(22px * var(--s));
+  padding: 0 6px;
+  font-size: calc(12px * var(--s));
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  border-radius: 6px;
+}
+.sb-screens .sb-cw button.sb-cw-apply {
+  flex: none;
+  width: calc(22px * var(--s));
+  height: calc(22px * var(--s));
+  padding: 0;
+  border-radius: 6px;
+  color: var(--on-primary);
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.sb-screens .sb-cw button.sb-cw-apply:enabled:hover {
+  color: var(--on-primary);
+  background: var(--primary-hover);
+}
+.sb-screens .sb-cw .sb-map-pill {
+  padding: 1px 7px;
+  font-size: calc(10px * var(--s));
+}

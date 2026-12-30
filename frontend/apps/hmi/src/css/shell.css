@@ -1,0 +1,118 @@
+/* The frame around every page: the bar at the top and the content beside the menu. */
+.shell {
+  display: grid;
+  grid-template-columns: var(--rail-width, 216px) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 8px;
+  color: white;
+  font-size: 20px;
+  letter-spacing: -0.7px;
+  font-weight: 650;
+}
+.brand img {
+  width: 36px;
+  height: 36px;
+}
+.top,
+.title {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.top {
+  padding: 0 28px;
+  min-height: 64px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.top b {
+  color: var(--text);
+  font-weight: 580;
+  overflow-wrap: anywhere;
+}
+.top .row:first-child {
+  margin-right: auto;
+}
+.top svg,
+.title svg {
+  width: 17px;
+  height: 17px;
+}
+.top .clients {
+  flex: none;
+}
+.live {
+  flex: none;
+  white-space: nowrap;
+  color: var(--green);
+  font-weight: 550;
+}
+.live:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.content {
+  max-width: 1550px;
+  margin: auto;
+  padding: 26px 30px 50px;
+}
+/* A stage that fits the window leaves 24px under itself (stage/Canvas.tsx); more would make the page scroll. */
+.content:has(> .sb-screens .sb-stage:is([data-scaling="fit"], [data-scaling="reflow"])) {
+  padding-bottom: 24px;
+}
+.title {
+  min-height: 34px;
+  margin-bottom: 21px;
+  flex-wrap: wrap;
+}
+.shell.runtime,
+.shell.rail-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+.shell.runtime .content {
+  max-width: none;
+  padding: 12px 16px;
+}
+/* The screen designer takes the whole window beside the rail; its panes scroll on their own. */
+.shell.designing .content {
+  max-width: none;
+  padding: 12px;
+}
+.shell.designing .banner {
+  margin-bottom: 8px;
+}
+@media (min-width: 921px) {
+  .shell.designing .main {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-width: 0;
+  }
+  .shell.designing .top {
+    min-height: 48px;
+  }
+  .shell.designing .content {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .shell.designing .banner {
+    margin: 8px 12px 0;
+  }
+}

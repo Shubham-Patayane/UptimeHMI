@@ -1,0 +1,131 @@
+/* The projects with their last 24 hours. */
+.projects .board-summary {
+  margin: -10px 0 20px;
+  font-size: 16px;
+}
+.board-summary b {
+  color: var(--red);
+  font-weight: 620;
+}
+.uptime-list {
+  grid-template-columns:
+    minmax(170px, 1.35fr) minmax(180px, 2.3fr)
+    auto auto auto;
+}
+.uptime-list .row-line:not(.row-head) {
+  padding-block: 15px;
+}
+.uptime-list .row-head > :is(:nth-child(3), :nth-child(4)),
+.project-number {
+  text-align: right;
+}
+.project-number {
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.projects .project-name h2 {
+  margin-bottom: 4px;
+  font-size: 15px;
+  letter-spacing: -0.2px;
+}
+.project-buttons {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+}
+.project-buttons .btn {
+  gap: 6px;
+  padding: 7px 11px;
+}
+.link-copied {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--green);
+  font-size: var(--fs-sm);
+  font-weight: 550;
+  white-space: nowrap;
+}
+.uptime-board > footer {
+  padding: 13px var(--card-x);
+  border-top: 1px solid var(--line);
+}
+/* The open part of a row. */
+.project-more {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.project-picture {
+  flex: 0 0 250px;
+  width: 250px;
+  min-height: 90px;
+}
+.project-story {
+  flex: 1;
+  min-width: 0;
+}
+.projects .project-story p {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+.projects .project-story p.danger {
+  margin-bottom: 10px;
+  color: var(--red);
+}
+.projects .project-story .project-facts {
+  margin-top: 12px;
+}
+.project-links {
+  display: grid;
+  gap: var(--space-2);
+}
+.project-links .btn {
+  justify-content: flex-start;
+}
+/* Too narrow for columns: the bar and the buttons get a line of their own. */
+@container rows (max-width: 820px) {
+  .uptime-list {
+    grid-template-columns: 1fr auto auto;
+  }
+  .uptime-board > footer {
+    padding-inline: 13px;
+  }
+  .uptime-list .time-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 22px;
+  }
+  .project-number::before {
+    content: attr(data-name);
+    display: block;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+  }
+  .project-buttons {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+  .project-more {
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+  .project-story {
+    flex-basis: 240px;
+  }
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+@container rows (max-width: 540px) {
+  .project-picture {
+    flex-basis: 100%;
+  }
+}

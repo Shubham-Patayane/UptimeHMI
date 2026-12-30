@@ -1,0 +1,170 @@
+/* The Add widget modal is portaled to <body>, outside .sb-screens, so it styles its own controls. */
+.sb-modal-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--muted);
+}
+.sb-modal-search:focus-within {
+  border-color: var(--accent);
+}
+.sb-modal-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  color: var(--text);
+}
+.sb-modal-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+}
+.sb-modal-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 8px;
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+  overflow: auto;
+}
+.sb-modal-rail button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  font-weight: 500;
+}
+.sb-modal-rail button small {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.sb-modal-rail button:hover {
+  background: var(--soft);
+}
+.sb-modal-rail button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--accent);
+}
+.sb-modal-rail button[aria-pressed="true"] small {
+  color: var(--accent);
+}
+.sb-modal-install {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: 12px;
+}
+.sb-modal-install input {
+  max-width: 100%;
+}
+.sb-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 8px;
+  padding: 12px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.sb-modal .sb-modal-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px;
+  border-color: var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  text-align: left;
+  transition:
+    border-color 0.12s,
+    background-color 0.12s;
+}
+.sb-modal .sb-modal-card:hover {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+.sb-modal-icon {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--accent);
+}
+.sb-modal-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.sb-modal-text strong {
+  font-weight: 600;
+}
+.sb-modal-text small {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sb-modal-empty {
+  grid-column: 1 / -1;
+  margin: 24px 0;
+  text-align: center;
+  color: var(--muted);
+}
+@media (max-width: 560px) {
+  .sb-modal-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .sb-modal-rail {
+    flex-direction: row;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .sb-modal-rail button {
+    flex: none;
+    gap: 6px;
+  }
+  .sb-modal-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sb-diagram-editor {
+  display: grid;
+  gap: 8px;
+}
+.sb-diagram-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.sb-diagram-row select,
+.sb-diagram-row input {
+  flex: 1 1 90px;
+  min-width: 0;
+}
+.sb-diagram-row .sb-remove {
+  flex: none;
+  padding: 6px;
+}

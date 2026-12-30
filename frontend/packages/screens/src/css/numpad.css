@@ -1,0 +1,152 @@
+.sb-numpad-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(8 14 24 / 45%);
+}
+.sb-numpad {
+  width: min(360px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px rgb(8 14 24 / 30%);
+  outline: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+.sb-numpad-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.sb-numpad-title {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.sb-numpad-title strong {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sb-numpad-title small {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-family: var(--mono);
+}
+.sb-numpad-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.sb-numpad-close:hover {
+  background: var(--soft);
+  color: var(--text);
+}
+.sb-numpad-display {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 8px;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+}
+.sb-numpad-display span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sb-numpad-display small {
+  color: var(--muted);
+  font-size: var(--fs-lg);
+}
+.sb-numpad-display[data-invalid="true"] {
+  border-color: var(--red);
+  color: var(--red);
+}
+.sb-numpad-placeholder {
+  color: var(--muted);
+  opacity: 0.6;
+}
+.sb-numpad-error {
+  min-height: 16px;
+  margin: -4px 0 0;
+  color: var(--red);
+  font-size: var(--fs-sm);
+}
+.sb-numpad-keys {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.sb-numpad-keys button {
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 22px;
+  cursor: pointer;
+}
+.sb-numpad-keys button:hover {
+  background: var(--soft);
+}
+.sb-numpad-keys button:active {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+.sb-numpad-keys button:focus-visible,
+.sb-numpad-close:focus-visible {
+  outline: var(--focus);
+  outline-offset: 2px;
+}
+.sb-numpad-keys .sb-numpad-aux {
+  background: var(--bg);
+  font-family: inherit;
+  font-size: var(--fs-base);
+}
+.sb-numpad-keys .sb-numpad-apply {
+  grid-column: span 3;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: inherit;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+.sb-numpad-keys .sb-numpad-apply:hover {
+  background: var(--primary-hover);
+}
+.sb-numpad-keys .sb-numpad-apply:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: var(--primary);
+}

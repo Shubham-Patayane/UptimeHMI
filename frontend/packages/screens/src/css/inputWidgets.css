@@ -1,0 +1,134 @@
+/* Dropdown, segmented, stepper, number input and preset picker (inputWidgets.tsx), in a card face or a compact row. */
+.sb-screens .sb-in-face {
+  justify-content: center;
+}
+.sb-screens :is(.sb-in-seg, .sb-in-stepper, .sb-in-text, .sb-in-preset) {
+  --s: var(--item-scale, 1);
+  display: flex;
+  align-items: center;
+  gap: calc(5px * var(--s));
+  min-width: 0;
+  margin: 0;
+  font-size: calc(12px * var(--s));
+}
+.sb-screens .sb-in-face > * {
+  width: 100%;
+  justify-content: center;
+}
+.sb-screens select.sb-in-select {
+  min-width: 0;
+  max-width: 100%;
+  height: calc(24px * var(--item-scale, 1));
+  padding: 0 6px;
+  font-size: calc(12px * var(--item-scale, 1));
+  border-radius: 6px;
+}
+.sb-screens .sb-in-preset select.sb-in-select {
+  flex: 1 1 auto;
+}
+.sb-screens .sb-in-preset .btn {
+  flex: none;
+  padding: calc(3px * var(--s)) calc(10px * var(--s));
+  font-size: inherit;
+}
+.sb-screens .sb-in-seg {
+  gap: 0;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+}
+.sb-screens .sb-in-seg button:not(.btn) {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: calc(2px * var(--s)) calc(8px * var(--s));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-size: inherit;
+  white-space: nowrap;
+}
+.sb-screens .sb-in-seg button:not(.btn)[aria-checked="true"] {
+  color: var(--on-primary);
+  background: var(--item-accent, var(--accent));
+}
+.sb-screens .sb-in-seg button:not(.btn)[aria-checked="true"]:enabled:hover {
+  color: var(--on-primary);
+  background: var(--item-accent, var(--accent));
+  filter: brightness(1.08);
+}
+.sb-screens .sb-in-stepper button:not(.btn) {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(24px * var(--s));
+  height: calc(24px * var(--s));
+  padding: 0;
+  border-radius: 6px;
+}
+.sb-screens .sb-in-stepper button.sb-in-value {
+  /* Not the grid of the other buttons, which would put the unit on a row of its own. */
+  display: block;
+  width: auto;
+  min-width: calc(56px * var(--s));
+  padding: 0 6px;
+  border-color: transparent;
+  background: transparent;
+  font-size: calc(14px * var(--s) * var(--value-k, 1));
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--value-color, var(--text));
+}
+.sb-screens .sb-in-stepper button.sb-in-value small {
+  margin-left: 0.25em;
+  font-size: max(10px, 0.72em);
+  font-weight: 500;
+  color: var(--muted);
+}
+.sb-screens .sb-in-text input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: calc(70px * var(--s));
+  height: calc(24px * var(--s));
+  padding: 0 6px;
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+  border-radius: 6px;
+}
+.sb-screens .sb-in-text input:invalid:not(:placeholder-shown):focus {
+  border-color: var(--red);
+}
+.sb-screens .sb-in-text small {
+  flex: none;
+  color: var(--muted);
+}
+.sb-screens .sb-in-text button.sb-cw-apply {
+  flex: none;
+  width: calc(24px * var(--s));
+  height: calc(24px * var(--s));
+  padding: 0;
+  border-radius: 6px;
+  color: var(--on-primary);
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.sb-screens .sb-in-text button.sb-cw-apply:enabled:hover {
+  color: var(--on-primary);
+  background: var(--primary-hover);
+}
+.sb-screens
+  .sb-cw:is([data-kind="segmented"], [data-kind="recipe"], [data-kind="dropdown"])
+  .sb-cw-label {
+  flex: 0 1 auto;
+  max-width: 40%;
+}
+.sb-screens
+  .sb-cw:is([data-kind="segmented"], [data-kind="recipe"], [data-kind="dropdown"])
+  .sb-cw-main {
+  flex: 1 1 80px;
+}
+.sb-screens .sb-cw .sb-cw-main > :is(.sb-in-seg, .sb-in-preset, .sb-in-select) {
+  flex: 1 1 auto;
+}

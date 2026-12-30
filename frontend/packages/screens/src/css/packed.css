@@ -1,0 +1,141 @@
+/* Packed faces and the sight-glass drawing. */
+.sb-screens .sb-pack {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.sb-screens .sb-pack-chip strong {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 650;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.sb-screens .sb-pack-chip[data-tone="ok"] {
+  color: var(--green);
+}
+.sb-screens .sb-pack-chip[data-tone="warn"] {
+  color: var(--item-accent, var(--accent));
+}
+.sb-screens .sb-pack-chip[data-tone="alarm"] {
+  color: var(--red);
+}
+.sb-screens .sb-pack-readout {
+  flex-direction: column;
+  gap: 2px;
+}
+.sb-screens .sb-pack-readout small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.sb-screens .sb-pack-readout strong {
+  font-size: 28px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.sb-screens .sb-pack-readout span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.sb-screens .sb-pack-lamp i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--muted);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent);
+}
+.sb-screens .sb-pack-lamp[data-on="true"] i {
+  background: var(--green);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--green) 55%, transparent);
+}
+.sb-screens .sb-pack-lamp[data-tone="warn"][data-on="true"] i {
+  background: var(--item-accent, var(--accent));
+}
+.sb-screens .sb-pack-lamp[data-tone="alarm"][data-on="true"] i {
+  background: var(--red);
+}
+.sb-screens .sb-pack-bar {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  padding: 0 8px;
+}
+.sb-screens .sb-pack-bar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+.sb-screens .sb-pack-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 22%, transparent);
+  overflow: hidden;
+}
+.sb-screens .sb-pack-bar-track i {
+  display: block;
+  height: 100%;
+  background: var(--item-accent, var(--accent));
+}
+.sb-screens .sb-pack-button button {
+  min-width: 72px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  background: var(--item-accent, var(--accent));
+  font: inherit;
+  cursor: pointer;
+}
+.sb-screens .sb-pack-button button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.sb-screens .sb-sightglass {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.sb-screens .sb-sightglass svg {
+  width: min(72px, 42%);
+  height: auto;
+}
+.sb-screens .sb-sightglass-tube {
+  fill: color-mix(in srgb, var(--muted) 12%, transparent);
+}
+.sb-screens .sb-sightglass-rim {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+.sb-screens .sb-sightglass-liquid {
+  fill: var(--item-accent, var(--accent));
+  opacity: 0.82;
+}
+.sb-screens .sb-sightglass-mark {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+.sb-screens .sb-sightglass-base {
+  fill: currentColor;
+}
+.sb-screens .sb-sightglass-read {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sb-screens .sb-sightglass-read strong {
+  font-size: clamp(12px, 17cqw, 22px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.sb-screens .sb-sightglass-read small {
+  color: var(--muted);
+  font-size: 12px;
+}

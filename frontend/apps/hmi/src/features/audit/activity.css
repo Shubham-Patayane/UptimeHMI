@@ -1,0 +1,35 @@
+.activity-rows {
+  grid-template-columns: max-content minmax(0, 2fr) minmax(0, 3fr) minmax(0, 6fr);
+}
+.activity-time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.activity-action {
+  font-weight: 550;
+}
+/* Narrow: the action and its time on top, then who did it and the details. */
+@container rows (max-width: 820px) {
+  .activity-rows {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .activity-rows .row-line {
+    row-gap: 2px;
+  }
+  .activity-action {
+    grid-area: 1 / 1;
+  }
+  .activity-time {
+    grid-area: 1 / 2;
+    font-size: var(--fs-sm);
+  }
+  .activity-user {
+    grid-area: 2 / 2;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+    text-align: right;
+  }
+  .activity-detail {
+    grid-area: 2 / 1;
+  }
+}

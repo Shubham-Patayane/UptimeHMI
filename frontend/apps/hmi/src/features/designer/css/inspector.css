@@ -1,0 +1,331 @@
+/* Properties: dense rows with the label on the left and the control on the right. */
+.sb-studio .sb-inspector {
+  /* Every section starts its controls at this one line, and gives them this one height. */
+  --insp-label: 72px;
+  --insp-control: 28px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 12.5px;
+}
+.sb-insp-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-top: 3px solid var(--accent);
+}
+.sb-insp-head > svg {
+  flex: none;
+  color: var(--accent);
+}
+.sb-insp-head > strong {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sb-studio .sb-insp-kind {
+  flex: none;
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: var(--soft);
+  color: var(--accent);
+  font: 11px/16px var(--mono);
+}
+.sb-inspector > .sb-width {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.sb-studio .sb-width button:not(.btn) {
+  font-size: 12px;
+  padding: 4px;
+  font-weight: 550;
+}
+.sb-studio .sb-width button:not(.btn)[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+}
+.sb-insp-body {
+  container: inspector / inline-size;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.sb-insp-sec {
+  margin: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.sb-insp-sec summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  user-select: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+.sb-insp-sec summary::-webkit-details-marker {
+  display: none;
+}
+.sb-insp-sec summary svg {
+  flex: none;
+  color: var(--accent);
+}
+.sb-insp-sec summary .sb-insp-fold {
+  margin-left: auto;
+  color: var(--muted);
+  transition: transform 0.12s ease;
+}
+.sb-insp-sec:not([open]) .sb-insp-fold {
+  transform: rotate(90deg);
+}
+.sb-insp-sec summary:hover {
+  color: var(--accent);
+}
+.sb-insp-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 2px 10px 10px;
+}
+.sb-studio .sb-insp-fields > label:not(.sb-check),
+.sb-studio .sb-insp-fields > .sb-prop,
+.sb-studio .sb-insp-fields .sb-box > label {
+  display: grid;
+  grid-template-columns: var(--insp-label) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 3px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sb-studio .sb-insp-fields > :is(label, .sb-prop) > small {
+  grid-column: 2;
+}
+.sb-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+}
+/* One width for X, Y, Width and Height, so their fields stand below each other. */
+.sb-studio .sb-insp-fields .sb-box > label {
+  grid-template-columns: 36px minmax(0, 1fr);
+}
+.sb-box input {
+  font-family: var(--mono);
+}
+.sb-studio
+  .sb-inspector
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="color"], [type="file"], [type="range"]),
+    select
+  ) {
+  height: var(--insp-control);
+  padding: 4px 7px;
+  font-size: 12.5px;
+  line-height: 16px;
+  border-radius: 6px;
+}
+.sb-studio .sb-inspector input:is([type="checkbox"], [type="radio"], [type="range"]) {
+  margin: 0;
+}
+.sb-studio .sb-inspector input[type="color"] {
+  height: 26px;
+  width: 34px;
+}
+.sb-studio .sb-inspector input[type="file"] {
+  font-size: 11.5px;
+}
+.sb-studio .sb-inspector button:not(.btn) {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.sb-studio .sb-inspector .sb-row {
+  gap: 6px;
+}
+.sb-studio .sb-inspector small {
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.sb-studio .sb-inspector .sb-remove {
+  color: var(--red);
+}
+.sb-studio .sb-inspector .sb-check {
+  font-size: 12.5px;
+}
+.sb-studio .sb-inspector section {
+  padding: 8px 12px;
+}
+.sb-binding {
+  font-size: 11.5px;
+  background: var(--bg);
+  padding: 7px 9px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.sb-studio .sb-inspector textarea.sb-code {
+  min-height: 90px;
+  padding: 5px 7px;
+  resize: vertical;
+  font: 11px/1.4 var(--mono);
+  border-radius: 6px;
+}
+.sb-studio .sb-insp-fields :is(.sb-svg-binding, .sb-binds) {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-width: 0;
+}
+.sb-studio :is(.sb-svg-binding, .sb-binds) legend {
+  padding: 0 4px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.sb-studio :is(.sb-svg-binding, .sb-binds) > label {
+  display: grid;
+  /* The frame and its padding take the rest, so the fields continue the line above. */
+  grid-template-columns: calc(var(--insp-label) - 6px) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sb-studio .sb-svg-binding .sb-remove {
+  justify-self: start;
+}
+.sb-binding code {
+  color: var(--muted);
+  display: block;
+  margin-top: 3px;
+  font: 11px var(--mono);
+}
+.sb-param {
+  display: grid;
+  gap: 5px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.sb-param code {
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.sb-param input:not([type="checkbox"]) {
+  min-width: 0;
+  flex: 1;
+}
+/* Inside the properties pane the small preset buttons share the same segmented look as the toolbar. */
+.sb-studio .sb-seg button:not(.btn) {
+  padding: 3px 7px;
+  min-height: 24px;
+  gap: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sb-studio .sb-seg button:not(.btn)[aria-pressed="true"] {
+  background: var(--panel);
+  color: var(--accent);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.sb-studio .sb-seg button:not(.btn):enabled:hover {
+  background: var(--soft);
+  color: var(--accent);
+}
+.sb-studio .sb-prop .sb-seg {
+  height: var(--insp-control);
+}
+.sb-studio .sb-prop .sb-seg button:not(.btn) {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
+:root[data-theme="contrast"]
+  .sb-studio
+  :is(.sb-seg, .sb-appear-seg, .sb-pages)
+  button:not(.btn)[aria-pressed="true"] {
+  outline: 1px solid var(--accent);
+}
+
+@media (min-width: 740px) and (max-width: 920px) {
+  .shell:has(.sb-studio) .rail {
+    flex-direction: row;
+    align-items: center;
+    padding: 7px;
+  }
+  .shell:has(.sb-studio) .rail nav {
+    display: flex;
+    flex-flow: row wrap;
+  }
+  .shell:has(.sb-studio) .rail nav button {
+    font-size: 11px;
+    padding: 7px;
+    flex-direction: row;
+  }
+  .shell:has(.sb-studio) .rail nav svg {
+    width: 14px;
+    height: 14px;
+  }
+  .shell:has(.sb-studio) .top {
+    min-height: 46px;
+    padding: 5px 14px;
+  }
+}
+/* The sections about live data, access, alarms and notes. */
+.sb-studio .sb-prop output {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.sb-studio .sb-prop .sb-appear-seg button:not(.btn) {
+  flex: auto;
+  white-space: nowrap;
+}
+.sb-role {
+  text-transform: capitalize;
+}
+.sb-rule {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sb-rule small {
+  display: block;
+}
+.sb-note-field {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 7px;
+  resize: vertical;
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.sb-note-field:focus-visible {
+  outline: var(--focus);
+  outline-offset: 2px;
+}
+.sb-ask-form {
+  overflow: auto;
+}

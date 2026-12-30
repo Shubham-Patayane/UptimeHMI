@@ -1,0 +1,13 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
+  "python.analysis.extraPaths": ["backend"],
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.formatOnSave": true
+  },
+  "black-formatter.importStrategy": "fromEnvironment",
+  "black-formatter.args": ["--config", "${workspaceFolder}/pyproject.toml"],
+  "pylint.enabled": true,
+  "pylint.importStrategy": "fromEnvironment",
+  "pylint.args": ["--rcfile=${workspaceFolder}/pyproject.toml"]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "fill-meter",
+  "title": "Fill meter",
+  "description": "Shows a tank fill as a labelled bar",
+  "size": [220, 88],
+  "bind": "number",
+  "entry": "widget.js",
+  "fields": [
+    { "key": "caption", "title": "Caption", "hold": "text", "fallback": "Fill", "bindable": true },
+    {
+      "key": "tone",
+      "title": "Tone",
+      "hold": "choice",
+      "fallback": "ok",
+      "choices": ["ok", "warn", "alarm"]
+    }
+  ],
+  "tags": ["level"]
+}

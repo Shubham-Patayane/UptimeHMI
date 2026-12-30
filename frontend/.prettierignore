@@ -1,0 +1,7 @@
+dist
+node_modules
+coverage
+e2e/.run
+# Written by pnpm sync
+packages/model/src/layoutSchema.ts
+packages/model/src/widget-kinds.ts

@@ -1,0 +1,258 @@
+.ua {
+  container: ua / inline-size;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ua .row {
+  flex-wrap: wrap;
+}
+.ua .file {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+}
+.ua .file label {
+  min-width: 0;
+}
+.ua .file :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  color: var(--text);
+}
+.ua details {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 13px;
+}
+.ua details p {
+  margin-top: 8px;
+  line-height: 1.6;
+}
+.ua summary {
+  color: var(--accent);
+  font-weight: 550;
+  cursor: pointer;
+}
+.ua code {
+  font: 12px var(--mono);
+  color: var(--text);
+}
+.ua-off,
+.ua-connecting {
+  color: var(--muted);
+}
+.ua-retrying,
+.ua .danger {
+  color: var(--red);
+}
+.ua-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 16px;
+}
+/* Beside each other, a heading with buttons and one without have the same height. */
+.ua-split .card-head {
+  min-height: 63px;
+}
+/* A card without a neighbour takes the whole width. */
+.ua-split > :only-child {
+  grid-column: 1 / -1;
+}
+.ua-split > div {
+  scroll-margin: 12px;
+}
+.ua-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ua-idle {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(var(--line) 0.9px, transparent 1px) center / 16px 16px var(--panel);
+}
+.ua-idle svg {
+  color: var(--accent);
+}
+.ua-idle h3 {
+  margin: 0;
+}
+.ua-idle p {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ua-path {
+  padding: 10px var(--card-x);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.ua-tree {
+  max-height: 354px;
+  overflow: auto;
+}
+.ua-tree button {
+  width: 100%;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: none;
+}
+.ua-tree button:enabled:hover {
+  background: var(--soft);
+}
+.ua-tree span {
+  flex: 1;
+}
+.ua-found .ua-path input {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.ua-found .ua-tree .setting {
+  border-bottom: 1px solid var(--line);
+}
+.ua-found-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+}
+.ua-found-foot p {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.ua-found-foot .btn {
+  flex: none;
+}
+.ua-tree svg {
+  color: var(--accent);
+}
+.ua .setting label {
+  flex: 1 1 220px;
+  cursor: pointer;
+  flex-wrap: nowrap;
+}
+.ua .setting input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  flex: none;
+}
+.ua .setting span.danger {
+  flex: 1 1 180px;
+  font-size: 12px;
+}
+.ua .setting .badge {
+  margin-left: 8px;
+}
+.ua .ua-write {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  cursor: pointer;
+}
+.ua .ua-write input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+.ua .ua-write small {
+  display: block;
+  margin-top: 2px;
+}
+@container ua (max-width: 680px) {
+  .ua-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ua-tree {
+    max-height: 230px;
+  }
+}
+
+.plc-choice {
+  max-width: 720px;
+}
+.plc-choice label {
+  max-width: 420px;
+}
+.modbus-device {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, 2fr)) repeat(2, minmax(80px, 1fr)) minmax(
+      150px,
+      1.4fr
+    );
+  gap: 12px;
+}
+@container ua (max-width: 640px) {
+  .modbus-device {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.plc-access > div {
+  margin-top: 16px;
+}
+.plc-access summary small {
+  margin-left: 6px;
+  font-weight: 400;
+}
+.plc-access h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+.plc-access .setting {
+  padding-inline: 0;
+}
+.plc-access .row {
+  align-items: end;
+  margin-top: 8px;
+}
+.plc-fingerprint {
+  font-size: 11px;
+}
+.ua .modbus-try {
+  display: inline;
+  padding: 0;
+}
+.ua .modbus-tag > :first-child {
+  flex: 1 1 200px;
+}
+.ua .modbus-tag > :nth-child(2) {
+  text-align: right;
+}
+.plc-access h5 {
+  margin: 16px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.plc-access .btn {
+  text-decoration: none;
+}
+.plc-form {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--bg);
+}
+.plc-access .plc-form .row {
+  margin-top: 0;
+}

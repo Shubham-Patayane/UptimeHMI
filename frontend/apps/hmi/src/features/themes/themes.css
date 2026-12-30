@@ -1,0 +1,125 @@
+.theme-chips {
+  display: flex;
+  gap: 4px;
+}
+.theme-chips i {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.theme-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: var(--space-5);
+  align-items: start;
+}
+.theme-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--space-4);
+}
+.theme-groups fieldset {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  margin: 0;
+  min-width: 0;
+}
+.theme-color {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-md);
+}
+.theme-color span {
+  flex: 1;
+}
+.theme-color input[type="color"] {
+  width: 34px;
+  height: 30px;
+  padding: 2px;
+  cursor: pointer;
+}
+.theme-color input:not([type="color"]) {
+  width: 86px;
+  padding: 5px var(--space-2);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+}
+.theme-sample {
+  position: sticky;
+  top: var(--space-4);
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--fs-md);
+}
+.theme-sample nav {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--rail);
+  color: var(--rail-text);
+  border-right: 1px solid var(--rail-line);
+}
+.theme-sample nav b {
+  margin: 0 -6px;
+  padding: 5px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 550;
+}
+.theme-sample > div {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+.theme-sample .card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+.theme-sample .theme-pipe {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent) 60%, var(--pipe) 60%);
+}
+.theme-sample mark {
+  padding: 4px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--soft);
+  color: var(--accent);
+}
+.theme-sample .theme-button {
+  justify-self: start;
+  padding: 7px var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.theme-sample .theme-button:hover {
+  background: var(--primary-hover);
+}
+.theme-warnings {
+  margin: 0;
+  padding-left: 20px;
+  font-size: var(--fs-md);
+}
+@media (max-width: 920px) {
+  .theme-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .theme-sample {
+    position: static;
+  }
+}

@@ -1,0 +1,100 @@
+.datalog-note {
+  padding: 14px var(--card-x);
+  margin: 0;
+}
+.datalog-form {
+  display: grid;
+  gap: var(--space-4);
+  padding: 16px var(--card-x);
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.datalog-form .row {
+  flex-wrap: wrap;
+}
+.datalog-head .btn {
+  padding: 4px var(--space-3);
+}
+/* One signal per row. A long list scrolls by itself, so the settings below it stay close. */
+.datalog-signals {
+  max-height: 494px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.datalog-signal {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 3fr) minmax(0, 3fr) minmax(0, 1fr) 96px;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 40px;
+  padding: 4px var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+.datalog-signal:last-child {
+  border-bottom: 0;
+}
+.datalog-signal > span {
+  overflow-wrap: anywhere;
+}
+.datalog-signal > .mono {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.datalog-signal > input {
+  margin: 0;
+}
+label.datalog-signal {
+  cursor: pointer;
+}
+label.datalog-signal:hover {
+  background: var(--bg);
+}
+.datalog-columns {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  min-height: 32px;
+  color: var(--muted);
+  background: var(--panel);
+  font-size: var(--fs-sm);
+  font-weight: 550;
+}
+/* On a phone the ID and unit go under the name. */
+@media (max-width: 600px) {
+  .datalog-columns {
+    display: none;
+  }
+  .datalog-signal {
+    grid-template-columns: 16px minmax(0, 1fr) auto auto;
+    gap: 2px var(--space-3);
+    padding-block: 8px;
+  }
+  .datalog-signal > :nth-child(3) {
+    grid-area: 2 / 2;
+  }
+  .datalog-signal > :nth-child(4) {
+    grid-area: 2 / 3;
+  }
+  .datalog-signal > :nth-child(5) {
+    grid-area: 1 / 4 / span 2;
+  }
+  .datalog-signal > input {
+    grid-row: 1 / span 2;
+  }
+}
+.datalog-folder input {
+  flex: 1;
+  min-width: 280px;
+  font-family: var(--mono);
+}
+
+div.datalog-note p {
+  margin: 0;
+}
+.datalog-note ol {
+  margin: 8px 0;
+  padding-left: 20px;
+  line-height: 1.7;
+}

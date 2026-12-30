@@ -1,0 +1,52 @@
+/* Narrow: the panes stack and the whole designer scrolls instead. */
+@container screens (max-width: 780px) {
+  .sb-design,
+  .sb-design.tree-collapsed,
+  .sb-design.insp-collapsed,
+  .sb-design.tree-collapsed.insp-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    height: auto;
+    overflow: auto;
+  }
+  .sb-studio .splitter {
+    display: none;
+  }
+  .sb-tree {
+    max-height: 240px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sb-board {
+    height: max(320px, 56dvh);
+  }
+  .sb-studio .sb-inspector {
+    border-top: 1px solid var(--line);
+  }
+  .sb-insp-body {
+    overflow: visible;
+  }
+  .sb-preview small {
+    margin-left: 0;
+  }
+}
+@container screens (max-width: 520px) {
+  .sb-studio .sb-toolbar .btn {
+    padding: 4px 7px;
+  }
+  .sb-studio .sb-toolbar .btn svg {
+    display: none;
+  }
+  .sb-bar-group {
+    flex-wrap: wrap;
+  }
+  .sb-bar-end {
+    margin-left: 0;
+    width: 100%;
+  }
+  .sb-studio .sb-save-state {
+    margin-right: auto;
+  }
+  .sb-statusbar > span:nth-child(n + 3) {
+    display: none;
+  }
+}

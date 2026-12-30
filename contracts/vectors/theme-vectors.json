@@ -1,0 +1,96 @@
+{
+  "theme": {
+    "id": "night-shift",
+    "name": "Night shift",
+    "scheme": "dark",
+    "colors": {
+      "panel": "#22272d",
+      "bg": "#181c20",
+      "text": "#e4e8ec",
+      "muted": "#9ba5af",
+      "line": "#363e47",
+      "accent": "#4cc2e0",
+      "soft": "#1d3540",
+      "green": "#5fd39a",
+      "red": "#ff7a6e",
+      "pipe": "#4a545e",
+      "primary": "#1a7a96",
+      "primary-hover": "#17779a",
+      "on-primary": "#ffffff",
+      "rail": "#121518",
+      "rail-text": "#a9b3bd",
+      "rail-line": "#2a3138"
+    }
+  },
+  "cases": [
+    { "why": "no themes", "themes": [], "ok": true },
+    { "why": "one theme", "themes": [{}], "ok": true },
+    { "why": "not a list", "themes": {}, "ok": false },
+    { "why": "id with capitals", "themes": [{ "id": "Night" }], "ok": false },
+    {
+      "why": "id that breaks out of the CSS selector",
+      "themes": [{ "id": "a\"] {}" }],
+      "ok": false
+    },
+    { "why": "blank name", "themes": [{ "name": "  " }], "ok": false },
+    {
+      "why": "name too long",
+      "themes": [{ "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" }],
+      "ok": false
+    },
+    { "why": "unknown scheme", "themes": [{ "scheme": "blue" }], "ok": false },
+    {
+      "why": "missing colour",
+      "themes": [{ "colors.rail": null }],
+      "ok": false
+    },
+    {
+      "why": "extra colour",
+      "themes": [{ "colors.glow": "#000000" }],
+      "ok": false
+    },
+    {
+      "why": "colour that carries CSS",
+      "themes": [{ "colors.panel": "red;} body{display:none" }],
+      "ok": false
+    },
+    {
+      "why": "colour with a trailing newline",
+      "themes": [{ "colors.panel": "#000000\n" }],
+      "ok": false
+    },
+    {
+      "why": "same id twice",
+      "themes": [{}, { "name": "Other" }],
+      "ok": false
+    },
+    {
+      "why": "same name twice",
+      "themes": [{}, { "id": "other", "name": "NIGHT SHIFT" }],
+      "ok": false
+    },
+    {
+      "why": "too many",
+      "themes": [
+        { "id": "t0", "name": "T0" },
+        { "id": "t1", "name": "T1" },
+        { "id": "t2", "name": "T2" },
+        { "id": "t3", "name": "T3" },
+        { "id": "t4", "name": "T4" },
+        { "id": "t5", "name": "T5" },
+        { "id": "t6", "name": "T6" },
+        { "id": "t7", "name": "T7" },
+        { "id": "t8", "name": "T8" },
+        { "id": "t9", "name": "T9" },
+        { "id": "t10", "name": "T10" },
+        { "id": "t11", "name": "T11" },
+        { "id": "t12", "name": "T12" },
+        { "id": "t13", "name": "T13" },
+        { "id": "t14", "name": "T14" },
+        { "id": "t15", "name": "T15" },
+        { "id": "t16", "name": "T16" }
+      ],
+      "ok": false
+    }
+  ]
+}

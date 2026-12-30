@@ -1,0 +1,8 @@
+.project-folder form label {
+  flex: 1 1 260px;
+  max-width: 520px;
+}
+.project-folder code {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}

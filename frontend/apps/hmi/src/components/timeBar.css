@@ -1,0 +1,58 @@
+.time-bar {
+  position: relative;
+  height: 30px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--line) 55%, transparent);
+}
+.time-bar span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* Something short stays visible. */
+  min-width: 3px;
+  background: var(--tone-fill);
+  /* The gap between two states. */
+  box-shadow: -1px 0 var(--panel);
+}
+.time-scale {
+  position: relative;
+  display: block;
+  height: 1lh;
+  font-variant-numeric: tabular-nums;
+}
+.time-scale > * {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.time-scale > :first-child {
+  transform: none;
+}
+.time-scale > b {
+  right: 0;
+  transform: none;
+  color: var(--text);
+  font-weight: 600;
+}
+.tone-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.tone-legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.tone-legend li::before {
+  content: "";
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--tone-fill);
+}

@@ -1,0 +1,22 @@
+.event-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.event-list li {
+  display: flex;
+  gap: 10px;
+}
+.event-list time {
+  color: var(--muted);
+  font-size: var(--fs-md);
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+}
+/* The dot has the colour; the words read as text. */
+.event-list .status-label b {
+  margin-right: 4px;
+  color: var(--text);
+}

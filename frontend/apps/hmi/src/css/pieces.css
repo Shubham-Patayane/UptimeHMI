@@ -1,0 +1,111 @@
+/* Headings, badges, banners, notices and forms. */
+h1 {
+  margin: 0 auto 0 0;
+  font-size: 25px;
+  letter-spacing: -0.85px;
+  font-weight: 630;
+}
+.mono {
+  font: 12px var(--mono);
+}
+.badge {
+  padding: 5px 8px;
+  color: var(--accent);
+  background: var(--soft);
+  border-radius: 6px;
+  font: 600 11px var(--mono);
+  letter-spacing: 0.6px;
+}
+.plc-mark {
+  flex: none;
+  padding: 1px 5px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  color: var(--accent);
+  font: 600 10px var(--mono);
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+.danger {
+  color: var(--red);
+}
+.empty {
+  padding: 22px;
+  color: var(--muted);
+  text-align: center;
+}
+.toolbar {
+  padding: 16px var(--card-x);
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.toolbar .row {
+  flex-wrap: wrap;
+}
+.banner {
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 9px;
+  margin-bottom: 15px;
+}
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 20px;
+  max-width: 85vw;
+  padding: 14px 20px;
+  background: color-mix(in srgb, var(--rail) 94%, white);
+  color: white;
+  border: 1px solid #ffffff1f;
+  box-shadow: 0 6px 22px #0002;
+  border-radius: 9px;
+  z-index: 3;
+}
+.login {
+  width: min(370px, 94%);
+  margin: 15vh auto;
+  padding: 24px;
+}
+.login .brand {
+  color: inherit;
+}
+.setting {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.file {
+  padding: 20px var(--card-x);
+  display: grid;
+  gap: 16px;
+}
+.file label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.file input {
+  color: var(--text);
+  max-width: 100%;
+  min-width: 0;
+}
+.file .row {
+  flex-wrap: wrap;
+}
+.file p {
+  margin: 0;
+  color: var(--muted);
+}
+.file .btn {
+  align-self: end;
+}
+/* A form that opens inside a list, between its heading and its rows. */
+.card-form {
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.banner {
+  flex-wrap: wrap;
+}

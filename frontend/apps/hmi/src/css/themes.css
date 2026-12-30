@@ -1,0 +1,116 @@
+/* Colours, sizes and fonts of the built-in themes. */
+/* Themes only swap color tokens; spacing, radii and type sizes are shared. */
+:root {
+  --panel: #fff;
+  --bg: #f4f6f9;
+  --text: #182437;
+  --muted: #5d6a7f;
+  --line: #dfe5ee;
+  --accent: #215fd5;
+  --soft: #ebf2ff;
+  --green: #007a57;
+  --red: #c3383b;
+  /* Dark enough to read on white; the dark themes get the light one. */
+  --amber: light-dark(#8f5400, #f2bd62);
+  --pipe: #ced9e6;
+  --primary: #235fda;
+  --primary-hover: #164eb5;
+  --on-primary: #fff;
+  --rail: #101c2d;
+  --rail-text: #b2c0d6;
+  --rail-line: #29384a;
+  --shadow: 0 1px 2px #15335e0a, 0 2px 6px #15335e08;
+  --focus: 2px solid var(--accent);
+  /* Inter and Geist Mono are bundled for the app; mono is for code and node ids; system uses installed fonts only.
+     The rest are screen fonts bundled by screens/fonts.css. */
+  --sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, Consolas, monospace;
+  --system: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --condensed:
+    "Roboto Condensed Variable", "Roboto Condensed", "Arial Narrow", sans-serif-condensed,
+    sans-serif;
+  --roboto: "Roboto Variable", Roboto, "Segoe UI", sans-serif;
+  --plex: "IBM Plex Sans Variable", "IBM Plex Sans", "Segoe UI", sans-serif;
+  --grotesk: "Space Grotesk Variable", "Segoe UI", sans-serif;
+  --barlow: Barlow, "Segoe UI", sans-serif;
+  --jetbrains: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  /* The margin at the sides of everything in a card, so headings, rows and forms start on one line. */
+  --card-x: 20px;
+  --radius-sm: 7px;
+  --radius: 12px;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-base: 14px;
+  --fs-lg: 16px;
+  font: var(--fs-base) var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --panel: #18212f;
+  --bg: #101722;
+  --text: #edf3fc;
+  --muted: #a2b2c9;
+  --line: #2f3c50;
+  --accent: #82b3ff;
+  --soft: #223959;
+  --green: #4ad5ac;
+  --red: #ff8585;
+  --pipe: #39495f;
+  --rail: #0b121c;
+  --rail-line: #223044;
+  --shadow: 0 1px 2px #0006;
+  color-scheme: dark;
+}
+/* Slate: neutral industrial dark with a cyan accent, easy on the eyes for long shifts. */
+:root[data-theme="slate"] {
+  --panel: #22272d;
+  --bg: #181c20;
+  --text: #e4e8ec;
+  --muted: #9ba5af;
+  --line: #363e47;
+  --accent: #4cc2e0;
+  --soft: #1d3540;
+  --green: #5fd39a;
+  --red: #ff7a6e;
+  --pipe: #4a545e;
+  --primary: #1a7a96;
+  --primary-hover: #166a83;
+  --on-primary: #fff;
+  --rail: #121518;
+  --rail-text: #a9b3bd;
+  --rail-line: #2a3138;
+  --shadow: 0 1px 2px #0007;
+  color-scheme: dark;
+}
+/* High contrast: black ground, white text and a yellow accent for control rooms and bright glare. */
+:root[data-theme="contrast"] {
+  --panel: #000;
+  --bg: #000;
+  --text: #fff;
+  --muted: #d6d6d6;
+  --line: #9a9a9a;
+  --accent: #ffd400;
+  --soft: #332b00;
+  --green: #00ef7f;
+  --red: #ff5c5c;
+  --pipe: #a8a8a8;
+  --primary: #ffd400;
+  --primary-hover: #ffe45c;
+  --on-primary: #000;
+  --rail: #000;
+  --rail-text: #fff;
+  --rail-line: #9a9a9a;
+  /* Not `none`: that is invalid beside another shadow and would drop both. */
+  --shadow: 0 0 #0000;
+  --focus: 3px solid var(--accent);
+  color-scheme: dark;
+}

@@ -1,0 +1,276 @@
+/* Keep the instrument proportions independent of its grid span. */
+.sb-screens .sb-face {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+/* Stat values: big, bold, tabular figures; the unit sits small and muted beside them; a matched colour limit
+   colours the value through --value-color. */
+.sb-screens .sb-number {
+  font-size: 34px;
+  font-weight: 650;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--value-color, var(--text));
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.sb-screens .sb-number small {
+  display: var(--unit-display, inline);
+  font-size: max(10px, 0.45em);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-left: 0.25em;
+}
+.sb-trend {
+  container: panel-trend / inline-size;
+}
+.sb-trend .trace {
+  margin: 12px 0;
+  grid-template-columns: minmax(36px, max-content) minmax(0, 1fr);
+}
+.sb-trend .ticks {
+  max-width: 84px;
+  overflow-wrap: anywhere;
+}
+.sb-trend .plot {
+  height: 124px;
+  min-width: 0;
+}
+.sb-trend-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.sb-screens .sb-trend .sb-number {
+  font-size: var(--value-size, 24px);
+}
+@container panel-trend (max-width: 400px) {
+  .sb-trend .times span:nth-child(even) {
+    display: none;
+  }
+}
+@container panel-trend (max-width: 280px) {
+  .sb-trend .times span:nth-child(3) {
+    display: none;
+  }
+  .sb-trend .times {
+    grid-column: 1 / -1;
+  }
+}
+.sb-screens .sb-scale,
+.sb-screens .sb-range {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.sb-screens .sb-dial {
+  width: min(100%, 200px);
+  position: relative;
+}
+.sb-screens .sb-dial svg {
+  display: block;
+  width: 100%;
+  color: var(--accent);
+}
+.sb-screens .sb-dial .sb-number {
+  position: absolute;
+  bottom: 22px;
+  width: 100%;
+  text-align: center;
+  font-size: 28px;
+}
+.sb-screens .sb-dial .sb-number small {
+  display: var(--unit-display, block);
+  margin: 5px 0 0;
+  font-size: 12px;
+}
+.sb-screens .sb-tank {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 100%;
+}
+.sb-screens .sb-tank .sb-number small {
+  display: var(--unit-display, block);
+  margin: 5px 0;
+}
+.sb-screens .sb-tank svg {
+  min-width: 0;
+  width: 78px;
+  overflow: hidden;
+  background: var(--soft);
+  color: var(--accent);
+  border-radius: 16px;
+  outline: 1px solid var(--line);
+  outline-offset: 3px;
+}
+/* Symbol on top, its state or reading centred underneath. */
+.sb-screens .sb-pid {
+  --state: var(--green);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  color: var(--muted);
+}
+.sb-screens .sb-pid[data-kind="heater"] {
+  --state: var(--red);
+}
+/* A drawing without a reading: idle and faded, with "No signal" in words beside it. */
+.sb-screens :is(.sb-pid, .sb-dial, .sb-tank, .sb-bar)[data-signal="false"] svg,
+.sb-screens .sb-state[data-signal="false"] i {
+  opacity: 0.55;
+}
+.sb-screens .sb-pid[data-active="true"] {
+  color: var(--state);
+}
+.sb-screens .sb-pid svg {
+  min-width: 0;
+  width: 88px;
+  flex: none;
+  overflow: visible;
+}
+.sb-screens .sb-pid-body {
+  fill: color-mix(in srgb, currentColor 18%, var(--soft));
+  stroke: currentColor;
+}
+.sb-screens .sb-pid-shell {
+  fill: var(--soft);
+  stroke: currentColor;
+}
+.sb-screens .sb-pid .sb-number {
+  font-size: var(--value-size, 18px);
+  white-space: nowrap;
+}
+.sb-screens .sb-state-pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--muted) 12%, transparent);
+}
+.sb-screens .sb-state-pill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.sb-screens .sb-state-pill[data-on="true"] {
+  color: var(--text);
+  background: color-mix(in srgb, var(--state, var(--green)) 12%, transparent);
+}
+.sb-screens .sb-state-pill[data-on="true"] i {
+  background: var(--state, var(--green));
+}
+.sb-screens .sb-pid[data-active="true"] .sb-pid-rotor {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sb-spin 2.4s linear infinite;
+}
+@keyframes sb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-screens .sb-pid[data-active="true"] .sb-pid-rotor {
+    animation: none;
+  }
+}
+.sb-screens .sb-bar {
+  width: min(100%, 400px);
+  text-align: center;
+}
+.sb-screens .sb-bar svg {
+  display: block;
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  margin-top: 16px;
+  border-radius: 5px;
+  background: var(--line);
+  color: var(--accent);
+}
+.sb-screens .sb-state {
+  --status: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, 240px);
+}
+.sb-screens .sb-state[data-on="true"] {
+  --status: var(--green);
+}
+.sb-screens .sb-state span {
+  display: flex;
+  align-items: center;
+  margin: auto;
+  gap: 15px;
+  font-size: 26px;
+  font-weight: 550;
+}
+.sb-screens .sb-state i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--status);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--status) 13%, transparent);
+}
+.sb-screens .sb-state button[role="switch"] {
+  width: 54px;
+  height: 30px;
+  background: var(--status);
+  border: none;
+  border-radius: 30px;
+  padding: 4px;
+  justify-content: start;
+  margin: auto;
+}
+.sb-screens .sb-state button[role="switch"]:enabled:hover {
+  background: var(--status);
+  filter: brightness(1.12);
+}
+.sb-screens .sb-state button::after {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background: white;
+  border-radius: 50%;
+}
+.sb-screens .sb-state button[aria-checked="true"]::after {
+  transform: translateX(24px);
+}
+.sb-screens .sb-command {
+  width: min(100%, 300px);
+}
+.sb-screens .sb-command input {
+  font-variant-numeric: tabular-nums;
+}

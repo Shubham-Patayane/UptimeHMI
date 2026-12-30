@@ -1,0 +1,10 @@
+/* Screen designer. Each file holds one pane or overlay. */
+@import "./css/toolbar.css";
+@import "./css/panes.css";
+@import "./css/tree.css";
+@import "./css/canvas.css";
+@import "./css/inspector.css";
+@import "./css/appear.css";
+@import "./css/narrow.css";
+@import "./css/menus.css";
+@import "./css/translations.css";

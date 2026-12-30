@@ -1,0 +1,9 @@
+extend = "../../pyproject.toml"
+
+[lint]
+select = ["E", "F", "I", "W", "B", "UP", "ASYNC", "RUF"]
+# Operator-facing messages use typographic ranges such as "1–48"; Black owns the line length.
+ignore = ["RUF001", "E501"]
+
+[lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends"]

@@ -1,0 +1,315 @@
+.spark {
+  margin-left: auto;
+  width: 35%;
+  height: 36px;
+  color: var(--color);
+}
+.spark svg,
+.plot svg {
+  width: 100%;
+  height: 100%;
+}
+.trace {
+  margin: 20px;
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 8px;
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+.ticks,
+.times {
+  display: flex;
+  justify-content: space-between;
+}
+.ticks {
+  flex-direction: column;
+  text-align: right;
+}
+.times {
+  grid-column: 2;
+}
+.plot {
+  height: 145px;
+  color: var(--accent);
+  background: linear-gradient(var(--line) 1px, transparent 1px) 0 0/100% 25%;
+  border-bottom: 1px solid var(--line);
+}
+.full .plot {
+  height: 40vh;
+}
+.trend select {
+  min-width: 0;
+  max-width: 100%;
+}
+.trend {
+  --pen: var(--muted);
+}
+.trend [data-pen="0"] {
+  --pen: var(--accent);
+}
+.trend [data-pen="1"] {
+  --pen: #e0782f;
+}
+.trend [data-pen="2"] {
+  --pen: #14a37f;
+}
+.trend [data-pen="3"] {
+  --pen: #c4407c;
+}
+.trend [data-pen="4"] {
+  --pen: #8b63e8;
+}
+.trend [data-pen="5"] {
+  --pen: #b8961a;
+}
+.trend [data-pen="6"] {
+  --pen: #1aa3c4;
+}
+.trend [data-pen="7"] {
+  --pen: #d34b4b;
+}
+.pen-dot {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pen);
+}
+
+/* The chart, with the list of tags beside it. */
+.trend {
+  container: trend / inline-size;
+}
+.trend-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+.trend-main {
+  min-width: 0;
+}
+.trend-range,
+.trend-export {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.trend-range {
+  flex-wrap: wrap;
+  padding: 0 var(--card-x) 16px 78px;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.trend-export {
+  justify-content: flex-end;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+.trend-export small {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+/* The list scrolls inside the height the chart gives it. */
+.pen-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  border-left: 1px solid var(--line);
+}
+.pen-side-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 16px;
+}
+.pen-side-head input {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.pen-list {
+  flex: 1 1 0;
+  overflow: auto;
+  padding-bottom: 8px;
+}
+.pen-list h4 {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  padding: 6px 16px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 550;
+}
+.pen-row {
+  display: flex;
+  align-items: center;
+  padding-right: 8px;
+}
+.pen-row:hover {
+  background: var(--bg);
+}
+.pen-row button {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.pen-row .pen-toggle {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 4px 8px 4px 16px;
+  text-align: left;
+  color: var(--muted);
+}
+.pen-row .pen-toggle[aria-pressed="true"] {
+  color: var(--text);
+  font-weight: 550;
+}
+.pen-row .pen-toggle:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.pen-toggle .mono {
+  margin-left: auto;
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+.pen-toggle[aria-pressed="false"] .pen-dot,
+.pen-row[data-hidden="true"] .pen-dot {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--pen);
+}
+.pen-row[data-hidden="true"] .pen-toggle {
+  opacity: 0.6;
+}
+.pen-row .pen-eye {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--muted);
+}
+.pen-eye svg {
+  width: 16px;
+  height: 16px;
+}
+@container trend (max-width: 860px) {
+  .trend-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pen-side {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+  .trend-range {
+    padding-left: 20px;
+  }
+  .trend-export {
+    flex-wrap: wrap;
+  }
+}
+
+.pen-tools {
+  padding-bottom: 0;
+}
+.pen-tools .btn svg {
+  width: 16px;
+  height: 16px;
+  margin-block: 1px;
+}
+.pen-hint {
+  color: var(--muted);
+}
+
+.pen-plot {
+  position: relative;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+.pen-plot[data-panning="true"] {
+  cursor: grabbing;
+}
+.pen-plot path {
+  stroke: var(--pen);
+}
+.pen-selection {
+  position: absolute;
+  inset: 0 auto 0 var(--from);
+  width: calc(var(--to) - var(--from));
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-inline: 1px solid var(--accent);
+  pointer-events: none;
+}
+.pen-cursor {
+  position: absolute;
+  inset: 0 auto 0 var(--x);
+  width: 0;
+  border-left: 1px dashed var(--muted);
+  pointer-events: none;
+}
+.pen-snap {
+  position: absolute;
+  left: 0;
+  top: var(--y);
+  width: 9px;
+  height: 9px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--pen);
+  box-shadow: 0 0 0 2px var(--panel);
+}
+.pen-readout {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  display: grid;
+  gap: 3px;
+  min-width: 170px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  white-space: nowrap;
+}
+.pen-cursor[data-flip="true"] .pen-readout {
+  left: auto;
+  right: 10px;
+}
+.pen-readout time {
+  color: var(--muted);
+}
+.pen-readout span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pen-readout b {
+  margin-left: auto;
+  padding-left: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 540px) {
+  .spark,
+  .times span:nth-child(even) {
+    display: none;
+  }
+  .trace {
+    margin: 10px;
+  }
+  .pen-hint {
+    display: none;
+  }
+}

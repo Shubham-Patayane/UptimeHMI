@@ -1,0 +1,227 @@
+/* Tree */
+.sb-tree {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--panel);
+  font-size: 12.5px;
+}
+.sb-tree-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 8px 4px;
+  padding: 3px 4px 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--muted);
+}
+.sb-tree-search:focus-within {
+  border-color: var(--accent);
+}
+.sb-screens .sb-tree-search input {
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+  font-size: 12.5px;
+  width: 100%;
+  outline: none;
+}
+.sb-tree-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 2px 6px 12px;
+}
+.sb-tree-note {
+  color: var(--muted);
+  font-size: 11.5px;
+  padding: 2px 8px 6px 22px;
+}
+.sb-tree-section {
+  display: grid;
+  gap: 1px;
+}
+.sb-tree-section + .sb-tree-section {
+  border-top: 1px solid var(--line);
+  padding-top: 3px;
+  margin-top: 3px;
+}
+.sb-tree-head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.sb-tree-list {
+  display: grid;
+  gap: 1px;
+  padding-bottom: 3px;
+}
+.sb-studio .sb-tree button:not(.btn) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 5px;
+  font-size: 12.5px;
+  line-height: 16px;
+}
+.sb-studio .sb-tree button:not(.btn):enabled:hover {
+  background: var(--soft);
+  color: var(--text);
+}
+.sb-studio .sb-tree button.sb-tree-toggle {
+  flex: 1;
+  justify-content: start;
+  gap: 5px;
+  padding: 5px 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+.sb-studio .sb-tree .sb-tree-toggle > svg:first-child {
+  color: var(--accent);
+}
+/* Without an action beside it, the arrow keeps the place it has in the other sections. */
+.sb-studio .sb-tree button.sb-tree-toggle:only-child {
+  padding-right: 28px;
+}
+.sb-studio .sb-tree .sb-tree-fold {
+  margin-left: auto;
+  color: var(--muted);
+}
+.sb-studio .sb-tree button.sb-tree-toggle:enabled:hover {
+  color: var(--text);
+}
+.sb-studio .sb-tree button.sb-tree-icon {
+  padding: 4px;
+  color: var(--muted);
+  flex: none;
+}
+.sb-studio .sb-tree button.sb-tree-icon[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--soft);
+}
+.sb-tree-badge {
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--soft);
+  color: var(--muted);
+  font: 550 10.5px/16px var(--mono);
+  letter-spacing: 0;
+  flex: none;
+}
+.sb-tree-toggle .sb-tree-badge {
+  margin-left: 2px;
+}
+.sb-studio .sb-tree button.sb-tree-item {
+  width: 100%;
+  justify-content: start;
+  gap: 7px;
+  padding: 4px 6px 4px 22px;
+  font-weight: 450;
+  color: var(--text);
+  text-align: left;
+}
+.sb-studio .sb-tree button.sb-tree-item svg {
+  flex: none;
+  color: var(--muted);
+}
+.sb-studio .sb-tree button.sb-tree-item[data-selected="true"] {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font-weight: 550;
+}
+.sb-studio .sb-tree button.sb-tree-item[data-selected="true"] svg {
+  color: var(--accent);
+}
+.sb-studio .sb-tree button.sb-tree-item svg.sb-tree-flag {
+  color: var(--red);
+  margin-left: auto;
+}
+.sb-tree-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sb-tree-group {
+  display: grid;
+  gap: 1px;
+}
+.sb-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding-left: 16px;
+}
+.sb-studio .sb-tree button.sb-tree-name {
+  flex: 1;
+  min-width: 0;
+  justify-content: start;
+  gap: 7px;
+  padding: 4px 6px;
+  font-weight: 500;
+}
+.sb-studio .sb-tree button.sb-tree-name[data-active="true"] {
+  font-weight: 600;
+}
+.sb-tree-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  border: 1.5px solid var(--muted);
+}
+.sb-tree-dot[data-active="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.sb-tree-layer-edit {
+  display: grid;
+  gap: 5px;
+  margin: 2px 4px 6px 22px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+}
+.sb-studio .sb-tree-layer-edit :is(input, select) {
+  padding: 4px 7px;
+  font-size: 12px;
+  width: 100%;
+}
+.sb-studio .sb-tree-layer-edit .sb-row {
+  gap: 4px;
+}
+.sb-studio .sb-tree .sb-tree-layer-edit button:not(.btn) {
+  padding: 4px 6px;
+}
+.sb-studio .sb-tree .sb-remove {
+  color: var(--red);
+}
+.sb-tree-children {
+  display: grid;
+  gap: 1px;
+}
+.sb-tree-children[data-hidden="true"] {
+  opacity: 0.5;
+}
+.sb-tree-caption {
+  padding: 5px 6px 1px 22px;
+  font-size: 10.5px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sb-studio .sb-tree button.sb-tree-widget {
+  padding-left: 30px;
+  font-size: 12px;
+}

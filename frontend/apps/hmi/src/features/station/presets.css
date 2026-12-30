@@ -1,0 +1,92 @@
+.preset-rows {
+  grid-template-columns:
+    minmax(110px, 2fr) repeat(var(--settings), minmax(64px, 1fr))
+    max-content;
+}
+.preset-name {
+  font-weight: 600;
+}
+.preset-setting {
+  font-variant-numeric: tabular-nums;
+}
+.preset-setting[data-unset] {
+  color: var(--muted);
+}
+.preset-buttons {
+  grid-column: -2;
+  justify-content: flex-end;
+}
+/* The heading names the setting. Screen readers still hear the name with every value. */
+.preset-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Many settings: each preset lists its own, with their names. */
+.preset-many {
+  display: block;
+}
+.preset-many .row-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px var(--space-5);
+}
+.preset-many .row-head {
+  display: none;
+}
+.preset-many .preset-name {
+  flex: 1 0 100%;
+}
+.preset-many .preset-setting[data-unset] {
+  display: none;
+}
+.preset-many .preset-label {
+  position: static;
+  clip-path: none;
+  color: var(--muted);
+}
+.preset-many .preset-buttons {
+  margin-left: auto;
+}
+@container rows (max-width: 820px) {
+  .preset-rows {
+    display: block;
+  }
+  .preset-rows .row-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px var(--space-5);
+  }
+  .preset-rows .row-head {
+    display: none;
+  }
+  .preset-rows .preset-name {
+    flex: 1 0 100%;
+  }
+  .preset-rows .preset-setting[data-unset] {
+    display: none;
+  }
+  .preset-rows .preset-label {
+    position: static;
+    clip-path: none;
+    color: var(--muted);
+  }
+  .preset-rows .preset-buttons {
+    margin-left: auto;
+  }
+}
+.preset-form > label,
+.preset-value {
+  max-width: 560px;
+}
+.preset-value {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) auto;
+  gap: var(--space-2);
+}
+.preset-now .row {
+  align-items: end;
+}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UptimeHMI</title>
+    <style>
+/* style */
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="logo" aria-hidden="true"><rect width="256" height="256" rx="56" fill="#0A0C0F"/><g transform="translate(128 128) scale(.86) translate(-128 -128)"><clipPath id="wsac"><circle cx="84" cy="128" r="36"/></clipPath><mask id="wsa" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><path fill="#fff" d="M0 0H256V256H0z"/><g clip-path="url(#wsac)"><path d="M40 72L128 172L216 72" fill="none" stroke="#000" stroke-width="54" stroke-linejoin="round"/></g></mask><clipPath id="wsbc"><circle cx="172" cy="128" r="36"/></clipPath><mask id="wsb" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><path fill="#fff" d="M0 0H256V256H0z"/><g clip-path="url(#wsbc)"><path d="M40 184L128 84L216 184" fill="none" stroke="#000" stroke-width="54" stroke-linejoin="round"/></g></mask><g mask="url(#wsa)"><path d="M40 184L128 84L216 184" fill="none" stroke="#10B981" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/></g><g mask="url(#wsb)"><path d="M40 72L128 172L216 72" fill="none" stroke="#A3E635" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>
+        <div>
+          <h1>UptimeHMI</h1>
+          <p>What this PC runs. The screens open in your browser</p>
+        </div>
+        <button type="button" id="logs">Open logs folder</button>
+      </header>
+      <p id="notice" class="problem" role="alert" hidden></p>
+
+      <div class="cards">
+        <section class="card" id="server">
+          <div class="head">
+            <h2>Server</h2>
+            <span class="state" role="status"></span>
+          </div>
+          <p class="about">Keeps the projects, and gives every PC and phone their screens</p>
+          <p class="problem" role="alert" hidden></p>
+          <dl>
+            <div>
+              <dt>Address</dt>
+              <dd><code class="address"></code><button type="button" class="copy">Copy</button></dd>
+            </div>
+            <div class="fingerprint-row">
+              <dt>Fingerprint</dt>
+              <dd><code class="fingerprint"></code><button type="button" class="copy">Copy</button></dd>
+            </div>
+          </dl>
+          <form hidden>
+            <label>Reachable at
+              <select name="host"></select>
+            </label>
+            <label>Port
+              <input name="port" inputmode="numeric" value="4188" required />
+            </label>
+            <label class="wide">Administrator name
+              <input name="name" value="admin" autocomplete="off" required />
+            </label>
+            <label>Password, 14 characters or more
+              <input name="password" type="password" autocomplete="new-password" required />
+            </label>
+            <label>Password again
+              <input name="confirm" type="password" autocomplete="new-password" required />
+            </label>
+            <div class="actions wide">
+              <button type="submit" class="primary">Create and start</button>
+              <button type="button" class="cancel">Cancel</button>
+            </div>
+          </form>
+          <div class="actions main-actions">
+            <button type="button" class="primary setup">Set up a server</button>
+            <button type="button" class="primary start">Start</button>
+            <button type="button" class="primary open">Open in browser</button>
+            <button type="button" class="stop">Stop</button>
+          </div>
+        </section>
+
+        <section class="card" id="client">
+          <div class="head">
+            <h2>Client</h2>
+            <span class="state" role="status"></span>
+          </div>
+          <p class="about">Connects this PC to a server, logs data and runs its sequences</p>
+          <p class="problem" role="alert" hidden></p>
+
+          <form class="connect">
+            <label class="wide">Server address
+              <span class="with-button">
+                <input name="address" placeholder="192.168.1.20:4188" autocomplete="off" required />
+                <button type="button" class="search">Search</button>
+              </span>
+            </label>
+            <div class="found wide"></div>
+            <label>Project of this PC
+              <input name="machine" placeholder="All projects" autocomplete="off" />
+            </label>
+            <label>Show screens in
+              <select name="view">
+                <option value="browser">Browser</option>
+                <option value="window">App window</option>
+                <option value="full">Full screen</option>
+              </select>
+            </label>
+            <div class="actions wide">
+              <button type="submit" class="primary">Connect</button>
+            </div>
+          </form>
+
+          <div class="confirm" hidden>
+            <p>First connection to this server. Compare this with the fingerprint shown on the server PC</p>
+            <code class="fingerprint"></code>
+            <p>Windows may ask you to confirm the certificate</p>
+            <div class="actions">
+              <button type="button" class="primary matches">It matches</button>
+              <button type="button" class="differs">It is different</button>
+            </div>
+          </div>
+
+          <div class="connected" hidden>
+            <dl>
+              <div>
+                <dt>Server</dt>
+                <dd><code class="address"></code></dd>
+              </div>
+              <div>
+                <dt>On this PC</dt>
+                <dd><ul class="activity"></ul></dd>
+              </div>
+              <div>
+                <dt><label for="view">Screens in</label></dt>
+                <dd>
+                  <select id="view">
+                    <option value="browser">Browser</option>
+                    <option value="window">App window</option>
+                    <option value="full">Full screen</option>
+                  </select>
+                </dd>
+              </div>
+            </dl>
+            <div class="actions">
+              <button type="button" class="primary open">Open screens</button>
+              <button type="button" class="stop-sequences">Stop sequences</button>
+              <button type="button" class="disconnect">Disconnect</button>
+              <button type="button" class="certificate">Save PLC certificate…</button>
+            </div>
+            <p class="said" role="status"></p>
+          </div>
+        </section>
+      </div>
+
+      <section class="plcs">
+        <h2>Simulated PLCs</h2>
+        <p class="about">For trying out a project without a real PLC</p>
+        <div id="plcs"></div>
+      </section>
+    </main>
+
+    <template id="plc">
+      <article class="plc">
+        <div class="row">
+          <div class="name">
+            <h3></h3>
+            <span class="state" role="status"></span>
+          </div>
+          <div class="where"><code class="address"></code><button type="button" class="copy">Copy</button></div>
+          <div class="options">
+            <select class="host" aria-label="Who may connect"></select>
+            <label class="check"><input type="checkbox" class="login" /> Ask for a user name</label>
+          </div>
+          <button type="button" class="toggle"></button>
+        </div>
+        <p class="signin" hidden></p>
+        <p class="own" hidden>Its certificate <code></code></p>
+        <div class="waiting"></div>
+      </article>
+    </template>
+
+    <dialog id="leave">
+      <h2>Something is still running</h2>
+      <p>Closing this window stops <span class="what"></span></p>
+      <div class="actions">
+        <button type="button" class="primary keep">Keep running</button>
+        <button type="button" class="danger quit">Stop everything and close</button>
+      </div>
+    </dialog>
+    <script>
+/* scripts */
+    </script>
+  </body>
+</html>

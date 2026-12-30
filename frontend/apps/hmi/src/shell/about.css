@@ -1,0 +1,81 @@
+.about {
+  width: min(560px, 94%);
+  max-height: 90vh;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--panel);
+  color: var(--text);
+}
+.about::backdrop {
+  background: #0a162b77;
+}
+.about header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.about header img {
+  width: 52px;
+  height: 52px;
+}
+.about header div {
+  flex: 1;
+}
+.about h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.about header span,
+.about dt {
+  color: var(--muted);
+}
+.about p {
+  margin: 14px 0 0;
+  line-height: 1.5;
+}
+.about dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 16px;
+  margin: 16px 0;
+}
+.about dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.about a {
+  color: var(--accent);
+}
+.about-texts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.about pre {
+  max-height: max(140px, calc(90vh - 345px));
+  margin: 14px 0 0;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font: 12px/1.5 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.about-link {
+  justify-self: center;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: underline;
+}
+.about-logo {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+}

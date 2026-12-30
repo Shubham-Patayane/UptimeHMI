@@ -1,0 +1,22 @@
+{
+  "name": "My theme",
+  "scheme": "dark",
+  "colors": {
+    "panel": "#22272d",
+    "bg": "#181c20",
+    "text": "#e4e8ec",
+    "muted": "#9ba5af",
+    "line": "#363e47",
+    "accent": "#4cc2e0",
+    "soft": "#1d3540",
+    "green": "#5fd39a",
+    "red": "#ff7a6e",
+    "pipe": "#4a545e",
+    "primary": "#1a7a96",
+    "primary-hover": "#17779a",
+    "on-primary": "#ffffff",
+    "rail": "#121518",
+    "rail-text": "#a9b3bd",
+    "rail-line": "#2a3138"
+  }
+}

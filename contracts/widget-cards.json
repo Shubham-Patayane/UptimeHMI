@@ -1,0 +1,1035 @@
+[
+  {
+    "kind": "gauge",
+    "title": "Gauge",
+    "size": [
+      220,
+      190
+    ],
+    "bind": "number",
+    "group": "Instruments",
+    "description": "Dial gauge for an analog value.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "tank",
+    "title": "Tank",
+    "size": [
+      180,
+      240
+    ],
+    "bind": "number",
+    "group": "P&ID",
+    "description": "Storage tank with a live fill level.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "valve",
+    "title": "Valve",
+    "size": [
+      160,
+      170
+    ],
+    "bind": "any",
+    "group": "P&ID",
+    "description": "On/off valve that shows open or closed.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "heater",
+    "title": "Heater",
+    "size": [
+      160,
+      170
+    ],
+    "bind": "any",
+    "group": "P&ID",
+    "description": "Heating element that glows when running.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "blower",
+    "title": "Blower",
+    "size": [
+      160,
+      170
+    ],
+    "bind": "any",
+    "group": "P&ID",
+    "description": "Air blower that spins when running.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "pump",
+    "title": "Pump",
+    "size": [
+      160,
+      170
+    ],
+    "bind": "any",
+    "group": "P&ID",
+    "description": "Pump symbol that shows running state.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "pipe",
+    "title": "Pipe",
+    "size": [
+      160,
+      40
+    ],
+    "bind": "optional",
+    "group": "P&ID",
+    "description": "Draw a routed pipe between equipment.",
+    "fields": [
+      {
+        "key": "stroke",
+        "title": "Width (px)",
+        "hold": "number",
+        "fallback": 8,
+        "min": 2,
+        "max": 24,
+        "whole": true
+      },
+      {
+        "key": "reverse",
+        "title": "Reverse flow",
+        "hold": "flag",
+        "fallback": false
+      }
+    ],
+    "packed": false
+  },
+  {
+    "kind": "diagram",
+    "title": "Diagram",
+    "size": [
+      640,
+      380
+    ],
+    "bind": "none",
+    "group": "P&ID",
+    "description": "Small process diagram of linked equipment.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "bar",
+    "title": "Bar",
+    "size": [
+      240,
+      120
+    ],
+    "bind": "number",
+    "group": "Instruments",
+    "description": "Horizontal bar for a value in its range.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "reading",
+    "title": "Reading",
+    "size": [
+      200,
+      110
+    ],
+    "bind": "number",
+    "group": "Instruments",
+    "description": "Large numeric readout with units.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "indicator",
+    "title": "Indicator",
+    "size": [
+      180,
+      30
+    ],
+    "bind": "boolean",
+    "group": "Instruments",
+    "description": "Lamp that lights for an on/off signal.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "toggle",
+    "title": "Toggle",
+    "size": [
+      180,
+      30
+    ],
+    "bind": "writable",
+    "group": "Controls",
+    "description": "Switch that writes an on/off value.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "setpoint",
+    "title": "Setpoint",
+    "size": [
+      220,
+      30
+    ],
+    "bind": "writable",
+    "group": "Controls",
+    "description": "Slider and field to write a setpoint.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "trend",
+    "title": "Trend",
+    "size": [
+      520,
+      260
+    ],
+    "bind": "number",
+    "group": "Charts",
+    "description": "Live line chart of recent values.",
+    "fields": [
+      {
+        "key": "minutes",
+        "title": "Time window",
+        "hold": "choice",
+        "fallback": 5,
+        "choices": [
+          1,
+          5,
+          15,
+          60
+        ]
+      }
+    ],
+    "packed": false
+  },
+  {
+    "kind": "motor",
+    "title": "Motor",
+    "size": [
+      140,
+      150
+    ],
+    "bind": "any",
+    "group": "P&ID",
+    "description": "Electric motor with a running state.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "mixer",
+    "title": "Mixer",
+    "size": [
+      140,
+      180
+    ],
+    "bind": "any",
+    "group": "P&ID",
+    "description": "Agitator or mixer that turns when on.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "compressor",
+    "title": "Compressor",
+    "size": [
+      160,
+      150
+    ],
+    "bind": "any",
+    "group": "P&ID",
+    "description": "Gas compressor with a running state.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "heatexchanger",
+    "title": "Heat exchanger",
+    "size": [
+      180,
+      140
+    ],
+    "bind": "any",
+    "group": "P&ID",
+    "description": "Heat exchanger between two flows.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "filter",
+    "title": "Filter",
+    "size": [
+      120,
+      160
+    ],
+    "bind": "any",
+    "group": "P&ID",
+    "description": "Inline filter or strainer.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "checkvalve",
+    "title": "Check valve",
+    "size": [
+      120,
+      110
+    ],
+    "bind": "any",
+    "group": "P&ID",
+    "description": "One-way valve that blocks back-flow.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "controlvalve",
+    "title": "Control valve",
+    "size": [
+      140,
+      170
+    ],
+    "bind": "number",
+    "group": "P&ID",
+    "description": "Modulating valve showing its opening.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "sensor",
+    "title": "Sensor",
+    "size": [
+      110,
+      130
+    ],
+    "bind": "any",
+    "group": "P&ID",
+    "description": "Field instrument bubble with a reading.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "silo",
+    "title": "Silo",
+    "size": [
+      160,
+      240
+    ],
+    "bind": "number",
+    "group": "P&ID",
+    "description": "Bulk material silo with a fill level.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "vessel",
+    "title": "Vessel",
+    "size": [
+      200,
+      220
+    ],
+    "bind": "number",
+    "group": "P&ID",
+    "description": "Process vessel or reactor with a level.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "label",
+    "title": "Label",
+    "size": [
+      200,
+      40
+    ],
+    "bind": "none",
+    "group": "P&ID",
+    "description": "Static text or a heading.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "rect",
+    "title": "Area frame",
+    "size": [
+      320,
+      200
+    ],
+    "bind": "none",
+    "group": "P&ID",
+    "description": "Frame that groups an area of the screen.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "button",
+    "title": "Button",
+    "size": [
+      140,
+      30
+    ],
+    "bind": "writable",
+    "group": "Controls",
+    "description": "Push button that writes a value.",
+    "fields": [
+      {
+        "key": "action",
+        "title": "Action",
+        "hold": "choice",
+        "fallback": "momentary",
+        "choices": [
+          "momentary",
+          "toggle",
+          "write",
+          "nav",
+          "dialog"
+        ]
+      },
+      {
+        "key": "target",
+        "title": "Target page",
+        "hold": "page",
+        "fallback": "",
+        "when": {
+          "key": "action",
+          "oneOf": [
+            "nav",
+            "dialog"
+          ]
+        }
+      },
+      {
+        "key": "writeValue",
+        "title": "Value",
+        "hold": "number",
+        "fallback": 1,
+        "when": {
+          "key": "action",
+          "oneOf": [
+            "write"
+          ]
+        }
+      }
+    ],
+    "packed": false
+  },
+  {
+    "kind": "alarm",
+    "title": "Alarm",
+    "size": [
+      240,
+      60
+    ],
+    "bind": "boolean",
+    "group": "Instruments",
+    "description": "Alarm banner that flashes when active.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "nav",
+    "title": "Page link",
+    "size": [
+      180,
+      72
+    ],
+    "bind": "none",
+    "group": "Controls",
+    "description": "Button that opens another screen.",
+    "fields": [
+      {
+        "key": "target",
+        "title": "Target page",
+        "hold": "page",
+        "fallback": ""
+      },
+      {
+        "key": "mode",
+        "title": "Open as",
+        "hold": "choice",
+        "fallback": "page",
+        "choices": [
+          "page",
+          "dialog"
+        ]
+      }
+    ],
+    "packed": false
+  },
+  {
+    "kind": "image",
+    "title": "Image",
+    "size": [
+      400,
+      260
+    ],
+    "bind": "none",
+    "group": "P&ID",
+    "description": "Static picture from a file or URL.",
+    "fields": [
+      {
+        "key": "fit",
+        "title": "Fit",
+        "hold": "choice",
+        "fallback": "contain",
+        "choices": [
+          "contain",
+          "cover",
+          "fill"
+        ]
+      }
+    ],
+    "packed": false
+  },
+  {
+    "kind": "clock",
+    "title": "Clock",
+    "size": [
+      180,
+      64
+    ],
+    "bind": "none",
+    "group": "Instruments",
+    "description": "Local time on the panel.",
+    "fields": [
+      {
+        "key": "format",
+        "title": "Format",
+        "hold": "choice",
+        "fallback": "24h",
+        "choices": [
+          "24h",
+          "12h",
+          "datetime"
+        ]
+      }
+    ],
+    "packed": false
+  },
+  {
+    "kind": "alarmlist",
+    "title": "Alarm list",
+    "size": [
+      380,
+      200
+    ],
+    "bind": "none",
+    "group": "Instruments",
+    "description": "Active alarms with acknowledgement.",
+    "fields": [
+      {
+        "key": "maxRows",
+        "title": "Max rows",
+        "hold": "number",
+        "fallback": 8,
+        "min": 1,
+        "max": 50,
+        "whole": true
+      }
+    ],
+    "packed": false
+  },
+  {
+    "kind": "table",
+    "title": "Data table",
+    "size": [
+      420,
+      220
+    ],
+    "bind": "none",
+    "group": "Charts",
+    "description": "Live values of chosen tags.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "embed",
+    "title": "Embedded page",
+    "size": [
+      420,
+      280
+    ],
+    "bind": "none",
+    "group": "P&ID",
+    "description": "Shows another page inside this one.",
+    "fields": [
+      {
+        "key": "target",
+        "title": "Embedded page",
+        "hold": "page",
+        "fallback": ""
+      }
+    ],
+    "packed": false
+  },
+  {
+    "kind": "separator",
+    "title": "Separator",
+    "size": [
+      240,
+      20
+    ],
+    "bind": "none",
+    "group": "P&ID",
+    "description": "Horizontal or vertical rule.",
+    "fields": [
+      {
+        "key": "orientation",
+        "title": "Orientation",
+        "hold": "choice",
+        "fallback": "horizontal",
+        "choices": [
+          "horizontal",
+          "vertical"
+        ]
+      }
+    ],
+    "packed": false
+  },
+  {
+    "kind": "led",
+    "title": "Pilot light",
+    "size": [
+      140,
+      30
+    ],
+    "bind": "boolean",
+    "group": "Instruments",
+    "description": "Glowing pilot lamp for an on/off signal.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "slider",
+    "title": "Analog slider",
+    "size": [
+      260,
+      30
+    ],
+    "bind": "writable",
+    "group": "Controls",
+    "description": "Drag to write an analog value in its range.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "progress",
+    "title": "Progress bar",
+    "size": [
+      220,
+      30
+    ],
+    "bind": "number",
+    "group": "Instruments",
+    "description": "Progress bar with percent of the tag range.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "component",
+    "title": "Component",
+    "size": [
+      240,
+      160
+    ],
+    "bind": "none",
+    "group": "Components",
+    "description": "Reusable faceplate instance.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "svg",
+    "title": "SVG drawing",
+    "size": [
+      320,
+      240
+    ],
+    "bind": "none",
+    "group": "Custom",
+    "description": "Your own SVG drawing with elements bound to tags.",
+    "fields": [
+      {
+        "key": "fit",
+        "title": "Fit",
+        "hold": "choice",
+        "fallback": "contain",
+        "choices": [
+          "contain",
+          "cover",
+          "fill"
+        ]
+      }
+    ],
+    "packed": false
+  },
+  {
+    "kind": "radial",
+    "title": "Radial gauge",
+    "size": [
+      200,
+      200
+    ],
+    "bind": "number",
+    "group": "Instruments",
+    "description": "Donut gauge filled to the value’s share of its range.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "camera",
+    "title": "Camera",
+    "size": [
+      480,
+      300
+    ],
+    "bind": "none",
+    "group": "Instruments",
+    "description": "Live MJPEG stream or refreshing camera snapshot.",
+    "fields": [
+      {
+        "key": "fit",
+        "title": "Fit",
+        "hold": "choice",
+        "fallback": "contain",
+        "choices": [
+          "contain",
+          "cover",
+          "fill"
+        ]
+      }
+    ],
+    "packed": false
+  },
+  {
+    "kind": "custom",
+    "title": "Custom plugin",
+    "size": [
+      320,
+      220
+    ],
+    "bind": "optional",
+    "group": "Custom",
+    "description": "Sandboxed plugin installed on the station.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "barchart",
+    "title": "Bar chart",
+    "size": [
+      480,
+      280
+    ],
+    "bind": "none",
+    "group": "Charts",
+    "description": "Vertical bars for several numeric tags.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "dropdown",
+    "title": "Dropdown",
+    "size": [
+      240,
+      30
+    ],
+    "bind": "writable",
+    "group": "Controls",
+    "description": "Pick one of up to 16 named values to write.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "segmented",
+    "title": "Segmented control",
+    "size": [
+      260,
+      30
+    ],
+    "bind": "writable",
+    "group": "Controls",
+    "description": "Row of buttons, one per named value to write.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "stepper",
+    "title": "Stepper",
+    "size": [
+      220,
+      30
+    ],
+    "bind": "writable",
+    "group": "Controls",
+    "description": "Minus and plus buttons that step a setpoint.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "textinput",
+    "title": "Number input",
+    "size": [
+      220,
+      30
+    ],
+    "bind": "writable",
+    "group": "Controls",
+    "description": "Type a number and write it within the tag range.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "recipe",
+    "title": "Preset picker",
+    "size": [
+      260,
+      30
+    ],
+    "bind": "none",
+    "group": "Controls",
+    "description": "Choose a preset and load it to the PLC.",
+    "fields": [
+      {
+        "key": "confirm",
+        "title": "Ask before loading",
+        "hold": "flag",
+        "fallback": true
+      }
+    ],
+    "packed": false
+  },
+  {
+    "kind": "badge",
+    "title": "Badge",
+    "size": [
+      160,
+      48
+    ],
+    "bind": "none",
+    "group": "Instruments",
+    "description": "Short caption chip. Extra fields live in props.",
+    "fields": [
+      {
+        "key": "caption",
+        "title": "Caption",
+        "hold": "text",
+        "fallback": "OK",
+        "bindable": true
+      },
+      {
+        "key": "tone",
+        "title": "Tone",
+        "hold": "choice",
+        "fallback": "ok",
+        "choices": [
+          "ok",
+          "warn",
+          "alarm"
+        ]
+      }
+    ],
+    "packed": true,
+    "face": "chip"
+  },
+  {
+    "kind": "sightglass",
+    "title": "Sight glass",
+    "size": [
+      120,
+      200
+    ],
+    "bind": "number",
+    "group": "P&ID",
+    "description": "Vertical sight glass filled to a tank or line level.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "heatpump",
+    "title": "Heat pump",
+    "size": [
+      120,
+      180
+    ],
+    "bind": "any",
+    "group": "Schematic",
+    "description": "Heat pump or boiler with a coil that warms up while it runs.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "buffertank",
+    "title": "Buffer tank",
+    "size": [
+      120,
+      200
+    ],
+    "bind": "number",
+    "group": "Schematic",
+    "description": "Domed tank with its reading inside: a level, or warm and cold layers for a temperature.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "hopper",
+    "title": "Hopper",
+    "size": [
+      120,
+      190
+    ],
+    "bind": "number",
+    "group": "Schematic",
+    "description": "Bulk hopper filled to its level, with the reading inside.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "agitator",
+    "title": "Agitator",
+    "size": [
+      120,
+      180
+    ],
+    "bind": "any",
+    "group": "Schematic",
+    "description": "Vessel with a top-mounted agitator.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "inlinepump",
+    "title": "Inline pump",
+    "size": [
+      100,
+      120
+    ],
+    "bind": "any",
+    "group": "Schematic",
+    "description": "Pump that sits in the pipe, with ports at one height.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "gascompressor",
+    "title": "Gas compressor",
+    "size": [
+      100,
+      120
+    ],
+    "bind": "any",
+    "group": "Schematic",
+    "description": "Compressor that sits in the pipe.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "fan",
+    "title": "Fan",
+    "size": [
+      100,
+      120
+    ],
+    "bind": "any",
+    "group": "Schematic",
+    "description": "Fan or blower in a duct.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "drivemotor",
+    "title": "Drive motor",
+    "size": [
+      120,
+      130
+    ],
+    "bind": "any",
+    "group": "Schematic",
+    "description": "Electric motor with its shaft and feet.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "shutoffvalve",
+    "title": "Shut-off valve",
+    "size": [
+      100,
+      100
+    ],
+    "bind": "any",
+    "group": "Schematic",
+    "description": "On/off valve that sits in the pipe.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "modulatingvalve",
+    "title": "Modulating valve",
+    "size": [
+      100,
+      130
+    ],
+    "bind": "number",
+    "group": "Schematic",
+    "description": "Valve with an actuator that fills with its opening.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "nonreturnvalve",
+    "title": "Non-return valve",
+    "size": [
+      100,
+      100
+    ],
+    "bind": "any",
+    "group": "Schematic",
+    "description": "Valve that lets flow pass one way.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "strainer",
+    "title": "Strainer",
+    "size": [
+      100,
+      100
+    ],
+    "bind": "any",
+    "group": "Schematic",
+    "description": "Filter that sits in the pipe.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "radiator",
+    "title": "Radiator",
+    "size": [
+      120,
+      140
+    ],
+    "bind": "any",
+    "group": "Schematic",
+    "description": "Heating loop or radiator that warms up with flow.",
+    "fields": [],
+    "packed": false
+  },
+  {
+    "kind": "plateexchanger",
+    "title": "Plate heat exchanger",
+    "size": [
+      110,
+      140
+    ],
+    "bind": "any",
+    "group": "Schematic",
+    "description": "Heat exchanger with stacked plates.",
+    "fields": [],
+    "packed": false
+  }
+]

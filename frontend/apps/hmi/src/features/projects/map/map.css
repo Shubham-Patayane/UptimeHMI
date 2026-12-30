@@ -1,0 +1,195 @@
+/* The system map: four columns of boxes with lines between them. */
+.map-frame {
+  container: system-map / inline-size;
+}
+.system-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 0.8fr 1.25fr 1fr;
+  gap: clamp(28px, 6cqi, 96px);
+  padding: 22px 24px 26px;
+  min-height: 300px;
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.projects .system-map > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.system-map path {
+  fill: none;
+  stroke-width: 2;
+  transition: opacity 0.15s;
+}
+.system-map path.ok {
+  stroke: color-mix(in srgb, var(--green) 65%, var(--panel));
+}
+.system-map path.bad {
+  stroke: var(--red);
+  stroke-dasharray: 6 5;
+}
+.system-map path.off {
+  stroke: var(--muted);
+  stroke-dasharray: 2 5;
+  opacity: 0.45;
+}
+.system-map [data-dim="true"] {
+  opacity: 0.25;
+}
+.map-column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.projects .map-column h2 {
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.map-column > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 16px;
+}
+.map-node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 66px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  transition:
+    opacity 0.15s,
+    border-color 0.15s;
+}
+.map-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.map-node b {
+  display: block;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.map-node small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.map-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 10%, var(--panel));
+}
+.projects .map-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.map-node.bad {
+  border-color: var(--red);
+}
+.map-node.bad small {
+  color: var(--red);
+}
+.map-node.bad .map-icon {
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 10%, var(--panel));
+}
+.map-node.off :is(b, .map-icon) {
+  color: var(--muted);
+}
+.map-node.off .map-icon {
+  background: var(--bg);
+}
+.map-none {
+  padding: 14px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  font-size: 13px;
+  text-align: center;
+}
+/* The lines show whose PLC it is. Screen readers get it in words. */
+.map-owner {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.map-frame + .users-panel {
+  margin-top: 20px;
+}
+.map-silent {
+  display: grid;
+  gap: 10px;
+}
+.map-silent > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.map-silent span {
+  flex: 1 1 200px;
+}
+@container system-map (max-width: 1000px) {
+  .system-map {
+    padding: 18px;
+  }
+  .map-node {
+    gap: 9px;
+    padding: 8px 10px;
+  }
+  .map-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+}
+/* Without room for four columns the boxes stand below each other, without lines. */
+@container system-map (max-width: 800px) {
+  .system-map {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 16px;
+  }
+  .projects .system-map > svg {
+    display: none;
+  }
+  .map-column > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+    gap: 10px;
+    padding-top: 10px;
+  }
+  .map-owner {
+    position: static;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .system-map path,
+  .map-node {
+    transition: none;
+  }
+}

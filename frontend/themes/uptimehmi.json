@@ -1,0 +1,22 @@
+{
+  "name": "UptimeHMI",
+  "scheme": "dark",
+  "colors": {
+    "panel": "#14181d",
+    "bg": "#0a0c0f",
+    "text": "#f3f6f4",
+    "muted": "#a0abb4",
+    "line": "#2a3138",
+    "accent": "#a3e635",
+    "soft": "#212d12",
+    "green": "#10b981",
+    "red": "#ff7070",
+    "pipe": "#46515c",
+    "primary": "#a3e635",
+    "primary-hover": "#b8f054",
+    "on-primary": "#0a0c0f",
+    "rail": "#060709",
+    "rail-text": "#b3bdc6",
+    "rail-line": "#20262c"
+  }
+}

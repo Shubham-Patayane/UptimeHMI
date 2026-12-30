@@ -1,0 +1,72 @@
+.alarm-banner {
+  overflow-wrap: anywhere;
+}
+.alarm-banner .link {
+  margin-left: auto;
+}
+.alarms .setting {
+  gap: 14px;
+}
+.alarms .setting:last-child {
+  border-bottom: 0;
+}
+.row-table + .setting {
+  border-top: 1px solid var(--line);
+}
+.alarm-editor {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.alarm-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 14px;
+}
+.alarm-fields label,
+.alarm-fields select {
+  min-width: 0;
+}
+.alarm-fields select {
+  color: var(--text);
+}
+.alarm-form label.alarm-enable {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+  color: var(--text);
+}
+.alarm-form .alarm-editor {
+  border: 0;
+}
+/* Beside fields, a tick box stands on their line and not on that of their names. */
+.alarm-fields .alarm-enable {
+  align-self: end;
+  min-height: 34px;
+}
+.alarm-shelve .alarm-editor {
+  display: grid;
+  gap: 14px;
+  border: 0;
+}
+.alarms .alarm-shelve small {
+  margin: 0;
+  font: var(--fs-sm) var(--sans);
+}
+.alarms small.alarm-shelf {
+  color: var(--muted);
+}
+.alarm-form textarea {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 7px var(--space-3);
+  font: inherit;
+  resize: vertical;
+}
+.alarm-form textarea.mono {
+  font-family: var(--mono);
+}

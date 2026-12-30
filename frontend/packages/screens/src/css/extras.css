@@ -1,0 +1,101 @@
+/* Alarm acknowledgement, tables, value-map pills and embedded pages. */
+.sb-screens .sb-badge[data-tone="muted"] {
+  color: var(--muted);
+  background: color-mix(in srgb, var(--muted) 14%, transparent);
+}
+.sb-screens .sb-alarmlist li[data-acked] {
+  background: color-mix(in srgb, var(--muted) 6%, transparent);
+}
+.sb-screens .sb-alarmlist li button,
+.sb-screens .sb-alarmlist-bar button {
+  flex: none;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+.sb-screens .sb-alarmlist-bar {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.sb-screens .sb-alarmlist-ackall {
+  margin-left: auto;
+}
+.sb-screens .sb-table {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sb-screens .sb-table input {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.sb-screens .sb-table-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.sb-screens .sb-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.sb-screens .sb-table :is(th, td) {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+.sb-screens .sb-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--item-fill, var(--panel));
+  color: var(--muted);
+  font-weight: 600;
+}
+.sb-screens .sb-table tbody th {
+  font-weight: 500;
+}
+.sb-screens .sb-table :is(.sb-table-value, td:last-child) {
+  font-variant-numeric: tabular-nums;
+}
+.sb-screens .sb-table :is(.sb-table-value, thead th:nth-child(2)) {
+  text-align: right;
+}
+.sb-screens .sb-mapped {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.sb-screens .sb-map-pill {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: clamp(11px, 11cqh, 14px);
+  font-weight: 600;
+  color: var(--pill);
+  background: color-mix(in srgb, var(--pill) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pill) 45%, transparent);
+}
+.sb-screens .sb-embed {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.sb-screens .sb-embed .sb-empty {
+  font-size: 12px;
+}
+.sb-screens .sb-embed-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0 0;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}

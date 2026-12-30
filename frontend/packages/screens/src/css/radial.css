@@ -1,0 +1,70 @@
+/* Radial gauges and the compact ring used on packed faces. */
+.sb-screens .sb-radial {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sb-screens .sb-radial-ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  overflow: visible;
+}
+.sb-screens .sb-radial-track,
+.sb-screens .sb-radial-fill {
+  fill: none;
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+.sb-screens .sb-radial-track {
+  stroke: var(--line);
+}
+.sb-screens .sb-radial-fill {
+  stroke: var(--item-accent, var(--accent));
+  transition: stroke-dasharray 0.4s ease;
+}
+.sb-screens .sb-radial-tick {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+.sb-screens .sb-radial text {
+  text-anchor: middle;
+  fill: var(--text);
+}
+.sb-screens .sb-radial text {
+  font-variant-numeric: tabular-nums;
+}
+.sb-screens .sb-radial .sb-radial-value {
+  font-size: calc(21px * var(--item-scale, 1) * var(--value-k, 1));
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  fill: var(--value-color, var(--text));
+}
+.sb-screens .sb-radial .sb-radial-unit {
+  display: var(--unit-display, inline);
+  font-size: calc(9px * var(--item-scale, 1));
+  fill: var(--muted);
+}
+.sb-screens .sb-radial .sb-radial-limit {
+  font-size: 8px;
+  font-weight: 500;
+  fill: var(--muted);
+}
+.sb-screens .sb-radial .sb-radial-caption {
+  font-size: calc(9px * var(--item-scale, 1));
+  font-weight: 600;
+  fill: var(--muted);
+}
+.sb-screens .sb-radial-mini {
+  display: block;
+  flex: none;
+  width: calc(22px * var(--item-scale, 1));
+  height: calc(22px * var(--item-scale, 1));
+}
+.sb-screens .sb-radial-mini .sb-radial-track,
+.sb-screens .sb-radial-mini .sb-radial-fill {
+  stroke-width: 18;
+}

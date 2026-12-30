@@ -1,0 +1,41 @@
+/* The alarm rules, on top of rowTable.css. */
+.rule-lines {
+  grid-template-columns:
+    minmax(0, 2fr) max-content minmax(0, 2fr) max-content max-content
+    minmax(96px, max-content) max-content;
+}
+.rule-options {
+  color: var(--muted);
+}
+.rule-actions {
+  justify-content: flex-end;
+}
+/* The shelf note and the shelve form take the whole width under the row. */
+.row-line > :is(.alarm-shelf, .alarm-shelve) {
+  grid-column: 1 / -1;
+  margin-top: var(--space-2);
+}
+@container rows (max-width: 820px) {
+  .rule-lines {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .rule-state {
+    grid-area: 1 / 2;
+  }
+  .rule-options {
+    grid-area: 2 / 2;
+  }
+  .rule-signal {
+    grid-area: 3 / 1;
+  }
+  .rule-trigger {
+    grid-area: 3 / 2;
+  }
+  .row-line > :is(.rule-state, .rule-options, .rule-trigger) {
+    text-align: right;
+  }
+  .rule-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}

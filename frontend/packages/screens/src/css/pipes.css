@@ -1,0 +1,233 @@
+/* A separator is only a hairline: no card, header or padding. */
+.sb-screens .sb-item[data-kind="separator"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.sb-screens .sb-separator {
+  flex: none;
+  width: 100%;
+  height: 1px;
+  background: var(--item-stroke, var(--line));
+}
+.sb-screens .sb-separator[data-orientation="vertical"] {
+  width: 1px;
+  height: 100%;
+}
+.sb-dialog-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+}
+.sb-pipe-widget {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* Flow is a light dash running inside the pipe, readable on any pipe colour. */
+.sb-pipe-widget :is(.sb-flow, .sb-flow-rev) {
+  stroke: color-mix(in srgb, var(--panel) 70%, transparent);
+  stroke-dasharray: 10 14;
+}
+/* With direction arrows the flow is a fine white dash. Both patterns repeat every 24 px. */
+.sb-pipe-widget [data-fine="true"] {
+  stroke: color-mix(in srgb, white 88%, transparent);
+  stroke-dasharray: 5 7;
+}
+.sb-pipe-widget .sb-flow {
+  animation: sb-flow 0.8s linear infinite;
+}
+.sb-pipe-widget .sb-flow-rev {
+  animation: sb-flow-rev 0.8s linear infinite;
+}
+@keyframes sb-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes sb-flow-rev {
+  to {
+    stroke-dashoffset: 24;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-screens .sb-diagram .sb-flow,
+  .sb-pipe-widget .sb-flow,
+  .sb-pipe-widget .sb-flow-rev {
+    animation: none;
+  }
+  .sb-screens .sb-progress-fill,
+  .sb-screens .sb-led-lamp {
+    transition: none;
+  }
+}
+/* A pilot light is the lamp itself: no card unless the author gives it a fill or stroke. */
+.sb-screens .sb-item[data-kind="led"] {
+  padding: var(--item-pad, 6px);
+  background: var(--item-fill, transparent);
+  border-color: var(--item-stroke, transparent);
+  box-shadow: none;
+}
+/* As a compact row it reads like the other slim rows: label, lamp and state on a quiet card. */
+.sb-screens .sb-item[data-kind="led"]:has(.sb-cw[data-variant="compact"]) {
+  background: var(--item-fill, var(--panel));
+  border-color: var(--item-stroke, var(--line));
+}
+.sb-screens .sb-led {
+  --lamp: #64748b;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.sb-screens .sb-led[data-on="true"] {
+  --lamp: var(--item-accent, var(--green));
+}
+.sb-screens .sb-led-lamp {
+  position: relative;
+  flex: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  width: max(14px, min(80cqw, calc(100cqh - 30px)));
+  background: radial-gradient(
+    circle at 50% 55%,
+    color-mix(in srgb, var(--lamp) 55%, #0f172a) 0%,
+    color-mix(in srgb, var(--lamp) 35%, #0f172a) 70%,
+    #0f172a 100%
+  );
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--lamp) 25%, #334155),
+    0 0 0 5px #1e293b,
+    inset 0 2px 6px #0008;
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
+}
+.sb-screens .sb-led[data-on="true"] .sb-led-lamp {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--lamp) 40%, white) 0%,
+    var(--lamp) 45%,
+    color-mix(in srgb, var(--lamp) 70%, #052e16) 100%
+  );
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--lamp) 55%, #334155),
+    0 0 0 5px #1e293b,
+    0 0 18px 4px color-mix(in srgb, var(--lamp) 55%, transparent),
+    inset 0 -3px 8px #0005;
+}
+/* Specular highlight: a soft glint in the upper left of the lens. */
+.sb-screens .sb-led-lamp::after {
+  content: "";
+  position: absolute;
+  inset: 12% 30% 52% 18%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 40%, #fffc, #fff0 70%);
+  opacity: 0.45;
+}
+.sb-screens .sb-led[data-on="true"] .sb-led-lamp::after {
+  opacity: 0.85;
+}
+.sb-screens .sb-led[data-signal="false"] .sb-led-lamp {
+  opacity: 0.45;
+}
+.sb-screens .sb-led-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(10px, 13cqh, 13px);
+  font-weight: 580;
+  color: var(--muted);
+}
+.sb-screens .sb-slider,
+.sb-screens .sb-progress {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+.sb-screens .sb-signal-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  font-size: clamp(11px, 18cqh, 14px);
+  font-weight: 580;
+}
+.sb-screens .sb-signal-head > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sb-screens .sb-signal-head svg {
+  flex: none;
+  align-self: center;
+  color: var(--muted);
+}
+.sb-screens .sb-signal-value {
+  flex: none;
+  font-size: var(--value-size, clamp(12px, 22cqh, 18px));
+  font-weight: 650;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--value-color, var(--text));
+}
+.sb-screens .sb-signal-value small {
+  display: var(--unit-display, inline);
+  margin-left: 0.25em;
+  font-size: max(10px, 0.7em);
+  font-weight: 500;
+  color: var(--muted);
+}
+.sb-screens .sb-slider input[type="range"] {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--item-accent, var(--accent));
+  cursor: pointer;
+}
+.sb-screens .sb-slider input[type="range"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.sb-screens .sb-slider .sb-scale {
+  margin: 0;
+  font-size: 10px;
+}
+.sb-screens .sb-progress-track {
+  position: relative;
+  height: clamp(6px, 22cqh, 14px);
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--line) 80%, transparent);
+  box-shadow: inset 0 1px 2px #0003;
+}
+.sb-screens .sb-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--fill, 0%);
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--item-accent, var(--accent)) 75%, white),
+    var(--item-accent, var(--accent))
+  );
+  transition: width 0.4s ease-out;
+}

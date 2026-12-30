@@ -1,0 +1,94 @@
+{
+  "valid": [
+    { "input": null, "output": null },
+    { "input": { "languages": [], "texts": {} }, "output": null },
+    {
+      "input": { "languages": ["fr"], "texts": {} },
+      "output": { "languages": ["fr"], "texts": {} }
+    },
+    {
+      "input": {
+        "languages": ["en", "fr"],
+        "texts": {
+          "Pump": { "fr": " Pompe ", "en": "Pump" },
+          "Tank": { "fr": "", "en": "  " }
+        }
+      },
+      "output": {
+        "languages": ["en", "fr"],
+        "texts": { "Pump": { "fr": "Pompe", "en": "Pump" } }
+      }
+    },
+    {
+      "input": {
+        "languages": ["en", "fr"],
+        "texts": { "Überblick": { "en": "Overview", "fr": "Aperçu" } }
+      },
+      "output": {
+        "languages": ["en", "fr"],
+        "texts": { "Überblick": { "en": "Overview", "fr": "Aperçu" } }
+      }
+    }
+  ],
+  "invalid": [
+    { "input": [], "error": "Expected fields: languages, texts" },
+    {
+      "input": { "languages": ["fr"] },
+      "error": "Expected fields: languages, texts"
+    },
+    {
+      "input": { "languages": ["fr"], "texts": {}, "extra": 1 },
+      "error": "Expected fields: languages, texts"
+    },
+    {
+      "input": { "languages": ["xx"], "texts": {} },
+      "error": "Translation languages must be distinct codes from: en, fr"
+    },
+    {
+      "input": { "languages": ["fr", "fr"], "texts": {} },
+      "error": "Translation languages must be distinct codes from: en, fr"
+    },
+    {
+      "input": { "languages": "fr", "texts": {} },
+      "error": "Translation languages must be distinct codes from: en, fr"
+    },
+    {
+      "input": { "languages": ["fr"], "texts": [] },
+      "error": "Translation texts must be an object"
+    },
+    {
+      "input": { "languages": ["fr"], "texts": { " Pump": { "fr": "Pompe" } } },
+      "error": "Translated texts must be 1–500 printable characters without outer spaces"
+    },
+    {
+      "input": { "languages": ["fr"], "texts": { "": { "fr": "Pompe" } } },
+      "error": "Translated texts must be 1–500 printable characters without outer spaces"
+    },
+    {
+      "input": {
+        "languages": ["fr"],
+        "texts": { "Pu\u0007mp": { "fr": "Pompe" } }
+      },
+      "error": "Translated texts must be 1–500 printable characters without outer spaces"
+    },
+    {
+      "input": { "languages": ["fr"], "texts": { "Pump": "Pompe" } },
+      "error": "Translations of \"Pump\" must be an object"
+    },
+    {
+      "input": { "languages": ["fr"], "texts": { "Pump": { "en": "Pump" } } },
+      "error": "Translations of \"Pump\" use a language that is not enabled: en"
+    },
+    {
+      "input": { "languages": ["fr"], "texts": { "Pump": { "fr": 1 } } },
+      "error": "Translations of \"Pump\" must be up to 500 printable characters"
+    },
+    {
+      "input": {
+        "languages": ["fr"],
+        "texts": { "Pump": { "fr": "Pum\npe" } }
+      },
+      "error": "Translations of \"Pump\" must be up to 500 printable characters"
+    }
+  ]
+}

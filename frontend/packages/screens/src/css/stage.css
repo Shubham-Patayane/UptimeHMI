@@ -1,0 +1,324 @@
+/* A screen is a fixed-size surface scaled as one unit, so every panel shows the same picture. */
+.sb-stage {
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+/* --screen-bg is the project theme's page colour (themeVars in variants.ts); without one the app background shows. */
+.sb-stage-frame {
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+  background: var(--screen-bg, none);
+}
+.sb-surface {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+/* A reflow page on a tablet or phone: widgets restack in grid units; gap and padding match flowGap / flowPad in
+   reflow.ts, which sizes each cell from them. */
+.sb-flow,
+.sb-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--flow-cols), minmax(0, 1fr));
+  gap: 12px;
+}
+.sb-flow {
+  padding: 12px;
+}
+.sb-screens .sb-flow .sb-item {
+  position: relative;
+}
+.sb-flow [data-small="true"] {
+  align-self: start;
+}
+/* A cell is narrow on a phone, so a long name takes two lines instead of being cut off. */
+.sb-screens .sb-flow .sb-cw-label {
+  white-space: normal;
+}
+/* Inside a component or a drawing, widgets keep their own places. */
+.sb-screens .sb-flow .sb-surface .sb-item {
+  position: absolute;
+}
+.sb-flow-drawing .sb-stage-frame {
+  background: none;
+}
+/* A frame group grows with its widgets, so it cannot be a size container; its side padding is groupInset. */
+.sb-screens .sb-flow .sb-item.sb-flow-group {
+  z-index: auto;
+  container-type: normal;
+  padding: 6px 12px 12px;
+}
+.sb-flow-group > .sb-flow-grid {
+  margin-top: 6px;
+}
+/* Per-widget appearance arrives as --item-* custom properties (and --text); unset ones follow the theme. */
+.sb-screens .sb-item {
+  /* A widget at the default radius sends none, so it follows the project theme's. */
+  --item-radius: var(--theme-radius, 10px);
+  position: absolute;
+  min-height: 0;
+  padding: var(--item-pad, 8px 10px);
+  gap: 4px;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--item-fill, var(--panel));
+  border-color: var(--item-stroke, var(--line));
+  box-shadow: var(--item-shadow, none);
+  border-radius: var(--item-radius, 10px);
+  container: item / size;
+  font-family: var(--item-font, var(--screen-font));
+  /* Sparklines and colour-limit tints paint at z-index -1: behind the content, above this background. */
+  isolation: isolate;
+}
+/* The project fonts a widget's 'theme' font resolves to; screenFontVars (variants.ts) sets them on the screens and
+   designer roots. Numbers follow the project font unless a number font is set; a widget's own font wins over both. */
+.sb-screens {
+  --screen-font: var(--sans);
+  --screen-value-font: var(--screen-font);
+}
+.sb-screens
+  .sb-item
+  :is(
+    .sb-number,
+    .sb-cw-value,
+    .sb-tile-value,
+    .sb-status-value,
+    .sb-signal-value,
+    .sb-table-value,
+    .sb-radial-value,
+    .sb-sym-bubble-value,
+    .sb-sym-reading,
+    .sb-barchart-value
+  ) {
+  font-family: var(--item-font, var(--screen-value-font));
+}
+.sb-stage-frame[data-scheme="dark"] {
+  color-scheme: dark;
+}
+/* Font pickers show each name in its own face. */
+.sb-screens option[data-face] {
+  font-family: var(--face);
+}
+/* Label small and muted above the value (or below it, with --head-order). */
+.sb-screens .sb-item .sb-card-head {
+  display: var(--item-head, flex);
+  font-size: calc(clamp(11px, 9cqh, 13px) * var(--item-scale, 1));
+  gap: 6px;
+  flex: none;
+  font-weight: 550;
+  line-height: 1.25;
+  color: var(--muted);
+  order: var(--head-order, 0);
+}
+.sb-screens .sb-item .sb-card-head svg {
+  width: 14px;
+  height: 14px;
+}
+.sb-screens .sb-item .sb-origin {
+  font-size: 10px;
+  color: var(--muted);
+}
+@container item (max-width: 239px) {
+  .sb-screens .sb-item .sb-origin {
+    display: none;
+  }
+}
+.sb-screens .sb-item .sb-face {
+  min-height: 0;
+  gap: 6px;
+  align-items: var(--value-align, center);
+  text-align: var(--value-align, center);
+}
+/* 'auto' grows the value with the box until a long reading would crowd its width. */
+.sb-screens .sb-item .sb-number {
+  font-size: var(--value-size, calc(clamp(16px, min(38cqh, 19cqw), 48px) * var(--item-scale, 1)));
+}
+.sb-screens .sb-item .sb-scale,
+.sb-screens .sb-item .sb-range {
+  font-size: 11px;
+  margin-top: 3px;
+}
+/* A card's on/off face: modest state text, a small status dot and a switch sized like a desktop control. */
+.sb-screens .sb-item .sb-state {
+  --status-on: var(--item-accent, var(--green));
+}
+.sb-screens .sb-item .sb-state[data-on="true"] {
+  --status: var(--status-on);
+}
+.sb-screens .sb-item .sb-state span {
+  font-size: calc(clamp(13px, 13cqh, 18px) * var(--item-scale, 1));
+  gap: 8px;
+}
+.sb-screens .sb-item .sb-state i {
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--status) 16%, transparent);
+}
+.sb-screens .sb-item .sb-state button[role="switch"] {
+  width: calc(40px * var(--item-scale, 1));
+  height: calc(22px * var(--item-scale, 1));
+  padding: 3px;
+}
+.sb-screens .sb-item .sb-state button::after {
+  width: calc(16px * var(--item-scale, 1));
+  height: calc(16px * var(--item-scale, 1));
+}
+.sb-screens .sb-item .sb-state button[aria-checked="true"]::after {
+  transform: translateX(calc(18px * var(--item-scale, 1)));
+}
+.sb-screens .sb-item .sb-bar svg,
+.sb-screens .sb-item .sb-dial svg,
+.sb-screens .sb-item .sb-tank svg {
+  color: var(--item-accent, var(--accent));
+}
+.sb-screens .sb-item .sb-dial {
+  width: min(100%, calc((100cqh - 46px) * 1.7));
+}
+.sb-screens .sb-item .sb-dial .sb-number {
+  font-size: var(--value-size, clamp(14px, 13cqh, 28px));
+  bottom: 14px;
+}
+.sb-screens .sb-item .sb-number {
+  white-space: nowrap;
+}
+.sb-screens .sb-item .sb-tank svg {
+  width: min(78px, calc((100cqh - 70px) / 1.5));
+}
+/* A tank on the drawing stacks vessel, reading and range so the value never wraps beside a narrow vessel. */
+.sb-screens .sb-item[data-kind="tank"] .sb-tank {
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+.sb-screens .sb-item[data-kind="tank"] .sb-tank svg {
+  width: min(90px, calc((100cqh - 96px) / 1.5));
+}
+.sb-screens .sb-item[data-kind="tank"] .sb-tank .sb-number {
+  font-size: var(--value-size, calc(20px * var(--item-scale, 1)));
+}
+.sb-screens .sb-item[data-kind="tank"] .sb-tank .sb-number small {
+  display: var(--unit-display, inline);
+  margin: 0 0 0 0.25em;
+}
+.sb-screens .sb-item[data-kind="tank"] .sb-range {
+  justify-content: center;
+  margin-top: 2px;
+}
+.sb-screens .sb-item .sb-pid svg {
+  width: min(88px, calc(100cqh - 56px));
+}
+.sb-screens .sb-item .sb-bar svg {
+  margin-top: 8px;
+}
+.sb-screens .sb-item .sb-command {
+  gap: 6px;
+}
+.sb-screens .sb-item .sb-command > * {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+.sb-screens .sb-item .sb-trend {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sb-screens .sb-item .sb-trend .trace {
+  margin: 6px 0;
+  flex: 1;
+  min-height: 0;
+}
+.sb-screens .sb-item .sb-trend .plot {
+  height: 100%;
+  min-height: 40px;
+}
+
+.sb-screens .sb-diagram {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  color: var(--muted);
+}
+.sb-screens .sb-diagram .sb-pipe {
+  stroke: var(--pipe);
+  stroke-linecap: round;
+}
+.sb-screens .sb-diagram .sb-flow {
+  stroke: var(--accent);
+  stroke-dasharray: 14 10;
+  animation: sb-flow 0.8s linear infinite;
+}
+.sb-screens .sb-diagram text {
+  font: 500 12px var(--mono);
+  fill: var(--muted);
+}
+/* Bare P&ID parts sit directly on the plant drawing: no card, so the background shows through. */
+.sb-screens .sb-item[data-kind="pipe"],
+.sb-screens .sb-item[data-kind="tank"],
+.sb-screens .sb-item[data-kind="pump"],
+.sb-screens .sb-item[data-kind="valve"],
+.sb-screens .sb-item[data-kind="heater"],
+.sb-screens .sb-item[data-kind="blower"] {
+  background: var(--item-fill, transparent);
+  border-color: var(--item-stroke, transparent);
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+}
+.sb-screens .sb-item[data-kind="tank"] .sb-origin,
+.sb-screens .sb-item[data-kind="pump"] .sb-origin,
+.sb-screens .sb-item[data-kind="valve"] .sb-origin,
+.sb-screens .sb-item[data-kind="heater"] .sb-origin,
+.sb-screens .sb-item[data-kind="blower"] .sb-origin {
+  display: none;
+}
+.sb-screens .sb-item[data-kind="tank"] .sb-card-head,
+.sb-screens .sb-item[data-kind="pump"] .sb-card-head,
+.sb-screens .sb-item[data-kind="valve"] .sb-card-head,
+.sb-screens .sb-item[data-kind="heater"] .sb-card-head,
+.sb-screens .sb-item[data-kind="blower"] .sb-card-head {
+  font-size: 11px;
+  font-weight: 550;
+  color: var(--muted);
+  justify-content: center;
+}
+/* A page link is the button itself: no card around it. */
+.sb-screens .sb-item[data-kind="nav"] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+.sb-screens button.sb-nav:not(.btn) {
+  flex: 1;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--item-stroke, var(--primary));
+  border-radius: var(--item-radius, 10px);
+  background: var(--item-fill, var(--primary));
+  color: var(--on-primary);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+.sb-screens button.sb-nav:not(.btn):enabled:hover {
+  background: var(--item-fill, var(--primary-hover));
+  color: var(--on-primary);
+  filter: brightness(1.05);
+}
+.sb-screens button.sb-nav:disabled {
+  opacity: 0.7;
+}
+/* The link to the page on screen, typically a template tab, reads as the current one. */
+.sb-screens button.sb-nav:not(.btn)[aria-current="page"] {
+  background: var(--panel);
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: inset 0 -3px 0 var(--primary);
+}

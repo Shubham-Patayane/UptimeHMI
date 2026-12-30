@@ -1,0 +1,42 @@
+/* Panes */
+.sb-design {
+  flex: 1;
+  min-height: 0;
+  height: max(520px, 100dvh - 190px);
+  display: grid;
+  grid-template-columns: var(--tree-w, 240px) 5px minmax(0, 1fr) 5px var(--insp-w, 296px);
+  grid-template-rows: minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  overflow: hidden;
+}
+.sb-design.tree-collapsed {
+  grid-template-columns: minmax(0, 1fr) 5px var(--insp-w, 296px);
+}
+.sb-design.insp-collapsed {
+  grid-template-columns: var(--tree-w, 240px) 5px minmax(0, 1fr);
+}
+.sb-design.tree-collapsed.insp-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* Full-window mode: panes and toolbar sit flush against the shell. */
+@media (min-width: 921px) {
+  .shell.designing .sb-studio {
+    flex: 1;
+  }
+  .shell.designing .sb-studio .sb-toolbar {
+    margin: 0;
+    border-width: 0 0 1px;
+    border-radius: 0;
+  }
+  .shell.designing .sb-studio :is(.sb-warning, .sb-scope) {
+    margin: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .shell.designing .sb-design {
+    height: auto;
+    border: 0;
+    border-radius: 0;
+  }
+}

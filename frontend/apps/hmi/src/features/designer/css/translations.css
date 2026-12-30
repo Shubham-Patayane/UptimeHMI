@@ -1,0 +1,91 @@
+/* Translations view */
+.sb-studio .sb-translations {
+  flex: 1;
+  min-height: max(420px, 100dvh - 190px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  overflow: hidden;
+  font-size: 12.5px;
+}
+.sb-translations-tools {
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.sb-translations-tools small {
+  color: var(--muted);
+  margin-right: auto;
+}
+.sb-studio .sb-translations-tools .sb-chip {
+  color: var(--text);
+  gap: 2px;
+  padding: 2px 4px 2px 9px;
+}
+.sb-studio .sb-translations-tools .sb-chip button:not(.btn) {
+  padding: 2px;
+}
+.sb-studio .sb-translations-tools :is(select, .btn) {
+  padding: 4px 9px;
+  font-size: 12.5px;
+}
+.sb-translations > .sb-warning {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+.sb-translations > .sb-warning ul {
+  flex: 1;
+  margin: 0;
+  padding-left: 18px;
+}
+.sb-translations-table {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.sb-translations table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.sb-translations th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 6px 10px;
+  text-align: left;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--muted);
+}
+.sb-translations td {
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+.sb-translations td:first-child {
+  width: 34%;
+}
+.sb-translations td input {
+  width: 100%;
+  padding: 4px 7px;
+  font-size: 12.5px;
+}
+.sb-translations .empty {
+  padding: 24px;
+}
+@media (min-width: 921px) {
+  .shell.designing .sb-studio .sb-translations {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+}

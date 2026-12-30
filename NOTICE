@@ -1,0 +1,52 @@
+UptimeHMI
+Copyright (C) 2026 Shubham Patayane
+
+The public source tree is licensed under AGPL-3.0-or-later. The Affero GPL text is in LICENSE. UptimeHMI is an open-source project, not a company. In this file "the owner" means Shubham Patayane, who started the project and maintains it. "The UptimeHMI software" means the program that carries the same name. The software is free of charge. A separate commercial license is not offered at the moment. How this fits with plant projects and contributions is in docs/LICENSE-NOTES.md.
+
+## Additional terms for copies and changed versions
+
+The owner adds these terms to their own material in the UptimeHMI software, under section 7 (b), (c) and (e) of the GNU Affero General Public License, version 3. They apply to everyone who passes on the UptimeHMI software or a work based on it, changed or not.
+
+1. License and notices. Keep the LICENSE file, this NOTICE file and every copyright and license notice. A work based on the UptimeHMI software stays under the GNU Affero General Public License as that license requires, and these additional terms stay with it.
+2. Name and logo as author attribution. Keep the name "UptimeHMI", as the name of the software and of the project, and the UptimeHMI logo, readable and unaltered, where the UptimeHMI software displays them: in the header, on the sign-in page, on the operator screen, in the start window, in the About window and in the README. Keep the About window and the copyright, license, warranty and source information in it; a changed version links to its own source code there. Do not remove, hide, replace or alter them, and do not add another logo or product brand to the software in their place or beside them. The plain-text statement of who changed a version, required by term 3, is allowed.
+3. Changed versions. Mark a changed version clearly as changed, stating in plain text who changed it and when. Do not misrepresent where it comes from, and do not present it as an official UptimeHMI release or as supported by the UptimeHMI project.
+4. Trademarks. The name "UptimeHMI", for the software and for the project, and the logo belong to the owner. You may use them only to keep the attribution in term 2 and to say truthfully that your version is based on the UptimeHMI software. No other trademark right is granted.
+
+Only a written agreement with the owner can release someone from these terms. Plant projects, such as screens, mappings and recipes, are not covered by them; see docs/PROJECT-CONTENT.md.
+
+## Independence
+
+UptimeHMI is an independent project. It is not affiliated with, sponsored by or endorsed by any PLC, HMI or SCADA vendor as of yet. Other product and company names belong to their owners and are used only to say what UptimeHMI works with.
+
+## Third-party material
+
+Third-party material keeps its own license. The notes below name the pieces that ship with a normal install of the UptimeHMI software. They do not replace those licenses.
+
+## OPC UA library
+
+The station talks to OPC UA servers through `asyncua` (https://github.com/FreeOpcUa/opcua-asyncio). That library is licensed under the GNU Lesser General Public License, version 3 or later.
+
+A source install imports `asyncua` as its own package. A Windows release executable may pack `asyncua` into the binary. Anyone who distributes that executable still has to meet the LGPL duties for the library: keep the notices, pass on the LGPL and GPL texts, and leave a practical way for a recipient to replace the library with another build of the same interface.
+
+Upstream publishes the library source. The installed package also carries its COPYING file.
+
+## Fonts
+
+The operator panel uses these typefaces, each under the SIL Open Font License, Version 1.1:
+
+- Inter
+- Roboto
+- Roboto Condensed
+- IBM Plex Sans
+- Space Grotesk
+- Geist Mono
+- JetBrains Mono
+- Barlow
+
+The Fontsource packages that supply those files declare OFL-1.1.
+
+## Other runtime libraries
+
+The browser panel uses React and React DOM (MIT) and Lucide icons (ISC, with earlier Feather portions under MIT).
+
+The Python station uses FastAPI (MIT), Starlette (BSD-3-Clause), Uvicorn (BSD-3-Clause), HTTPX (BSD-3-Clause), websockets (BSD-3-Clause), cryptography (Apache-2.0 or BSD-3-Clause), certifi (MPL-2.0), and, on Windows, pywebview (BSD-3-Clause) with pythonnet (MIT). Further packages pulled in by those libraries keep the licenses named in their own metadata.

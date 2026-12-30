@@ -1,0 +1,36 @@
+.number {
+  flex-wrap: nowrap;
+}
+.number input {
+  width: 72px;
+  font: 14px var(--mono);
+}
+.number input::placeholder {
+  color: var(--text);
+}
+.switch i {
+  width: 37px;
+  height: 22px;
+  border-radius: 20px;
+  background: var(--muted);
+  padding: 3px;
+}
+.switch i:after {
+  content: "";
+  display: block;
+  background: white;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+.switch[aria-checked="true"] i {
+  background: var(--green);
+}
+.switch[aria-checked="true"] i:after {
+  margin-left: auto;
+}
+@media (max-width: 1150px) and (min-width: 921px) {
+  .number input {
+    width: 64px;
+  }
+}

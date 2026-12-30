@@ -1,0 +1,9 @@
+/* Smaller windows and phones. */
+@media (max-width: 850px) {
+  .users-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .users-form .btn {
+    margin-top: 0;
+  }
+}

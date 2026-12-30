@@ -1,0 +1,178 @@
+/* The Schematic group: thin neutral outlines, colour only on the part that shows the state. */
+.sb-line-art {
+  --line-edge: color-mix(in srgb, var(--muted) 88%, var(--text));
+  display: block;
+  overflow: visible;
+}
+.sb-line-art :is(path, rect, circle) {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sb-line-body,
+.sb-line-valve {
+  fill: var(--panel);
+  stroke: var(--line-edge);
+  stroke-width: 1.75;
+}
+.sb-line-glyph {
+  fill: none;
+  stroke: color-mix(in srgb, var(--muted) 75%, var(--panel));
+  stroke-width: 2.25;
+}
+.sb-line-flange {
+  stroke: var(--line-edge);
+  stroke-width: 3;
+}
+.sb-line-fill {
+  fill: color-mix(in srgb, var(--item-accent, var(--line-cold, #5b93d3)) 45%, var(--panel));
+}
+.sb-line-surface {
+  stroke: var(--item-accent, var(--line-cold, #5b93d3));
+  stroke-width: 1.5;
+}
+.sb-line-warm {
+  stop-color: color-mix(in srgb, #cf6a3c 60%, var(--panel));
+}
+.sb-line-cool {
+  stop-color: color-mix(in srgb, #5b93d3 60%, var(--panel));
+}
+
+.sb-line-icon {
+  display: block;
+  flex: none;
+}
+.sb-line-icon .sb-line-art {
+  width: 100%;
+  height: 100%;
+}
+.sb-line-icon .sb-line-art :is(path, rect, circle) {
+  stroke: currentColor;
+  stroke-width: 6;
+}
+
+.sb-line {
+  --state: var(--item-accent, var(--green));
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.sb-line:is([data-kind="heatpump"], [data-kind="radiator"], [data-kind="plateexchanger"]) {
+  --state: var(--item-accent, #cf6a3c);
+}
+.sb-line-drawing {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+.sb-line-drawing .sb-line-art {
+  width: 100%;
+  height: 100%;
+}
+.sb-line[data-signal="false"] .sb-line-art {
+  opacity: 0.55;
+}
+.sb-line[data-on="true"] .sb-line-glyph {
+  stroke: var(--state);
+}
+/* Valves have no separate glyph: the body takes the colour, deeper the further it is open. */
+.sb-line[data-on="true"] .sb-line-valve {
+  fill: color-mix(in srgb, var(--state) calc(var(--open, 1) * 45%), var(--panel));
+  stroke: var(--state);
+}
+.sb-line-value {
+  font-family: var(--item-font, var(--screen-value-font));
+  font-size: var(--value-size, calc(14px * var(--item-scale, 1)));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--value-color, var(--text));
+}
+.sb-line-value small {
+  display: var(--unit-display, inline);
+  margin-left: 0.25em;
+  font-size: 1em;
+  font-weight: inherit;
+}
+.sb-line-badge {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 3px 8px;
+  border: 1.5px solid color-mix(in srgb, var(--muted) 88%, var(--text));
+  border-radius: 3px;
+  background: var(--panel);
+}
+
+/* Schematic equipment sits on the drawing without a card, named like the labels of a plant drawing. */
+.sb-screens
+  .sb-item:is(
+    [data-kind="heatpump"],
+    [data-kind="buffertank"],
+    [data-kind="hopper"],
+    [data-kind="agitator"],
+    [data-kind="inlinepump"],
+    [data-kind="gascompressor"],
+    [data-kind="fan"],
+    [data-kind="drivemotor"],
+    [data-kind="shutoffvalve"],
+    [data-kind="modulatingvalve"],
+    [data-kind="nonreturnvalve"],
+    [data-kind="strainer"],
+    [data-kind="radiator"],
+    [data-kind="plateexchanger"]
+  ) {
+  padding: 0;
+  overflow: visible;
+  background: var(--item-fill, transparent);
+  border-color: var(--item-stroke, transparent);
+  box-shadow: none;
+}
+.sb-screens
+  .sb-item:is(
+    [data-kind="heatpump"],
+    [data-kind="buffertank"],
+    [data-kind="hopper"],
+    [data-kind="agitator"],
+    [data-kind="inlinepump"],
+    [data-kind="gascompressor"],
+    [data-kind="fan"],
+    [data-kind="drivemotor"],
+    [data-kind="shutoffvalve"],
+    [data-kind="modulatingvalve"],
+    [data-kind="nonreturnvalve"],
+    [data-kind="strainer"],
+    [data-kind="radiator"],
+    [data-kind="plateexchanger"]
+  )
+  .sb-card-head {
+  justify-content: center;
+  font-size: 12px;
+  color: var(--text);
+}
+.sb-screens
+  .sb-item:is(
+    [data-kind="heatpump"],
+    [data-kind="buffertank"],
+    [data-kind="hopper"],
+    [data-kind="agitator"],
+    [data-kind="inlinepump"],
+    [data-kind="gascompressor"],
+    [data-kind="fan"],
+    [data-kind="drivemotor"],
+    [data-kind="shutoffvalve"],
+    [data-kind="modulatingvalve"],
+    [data-kind="nonreturnvalve"],
+    [data-kind="strainer"],
+    [data-kind="radiator"],
+    [data-kind="plateexchanger"]
+  )
+  .sb-card-head
+  > :is(svg, .sb-line-icon) {
+  display: none;
+}

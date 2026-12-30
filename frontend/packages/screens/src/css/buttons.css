@@ -1,0 +1,180 @@
+/* Buttons keep their own element: compact is a slim button, bare a borderless text button. */
+.sb-screens button.sb-sym-button:is([data-variant="compact"], [data-variant="bare"]) {
+  gap: 6px;
+  padding: 0 10px;
+  font-size: calc(12px * var(--item-scale, 1));
+  line-height: 1.2;
+  border-radius: var(--item-radius, 8px);
+  white-space: nowrap;
+}
+.sb-screens button.sb-sym-button[data-variant="compact"] {
+  font-weight: 580;
+}
+.sb-screens button.sb-sym-button[data-variant="bare"] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.sb-screens button.sb-sym-button :is(span) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sb-screens button.sb-sym-button[data-on="true"] {
+  border-color: var(--item-accent, var(--green));
+  color: var(--item-accent, var(--green));
+}
+/* The widget's fill and border colours reach the button itself, since its box draws no card. */
+.sb-screens button.sb-sym-button {
+  background: var(--item-fill, var(--panel));
+  border-color: var(--item-stroke, var(--line));
+}
+.sb-screens button.sb-sym-button[data-filled="true"],
+.sb-screens button.sb-sym-button[data-filled="true"]:enabled:hover {
+  background: var(--item-accent, var(--primary));
+  border-color: var(--item-accent, var(--primary));
+  color: var(--on-primary);
+}
+.sb-screens button.sb-sym-button[data-filled="true"]:enabled:hover {
+  filter: brightness(1.08);
+}
+.sb-screens button.sb-sym-button svg {
+  flex: none;
+}
+.sb-screens button.sb-nav:is([data-variant="compact"], [data-variant="bare"]) {
+  padding: 0 10px;
+  gap: 6px;
+}
+.sb-screens button.sb-nav:is([data-variant="compact"], [data-variant="bare"]) .sb-nav-text small {
+  display: none;
+}
+.sb-screens button.sb-nav:is([data-variant="compact"], [data-variant="bare"]) .sb-nav-text strong {
+  font-size: calc(12px * var(--item-scale, 1));
+}
+.sb-screens button.sb-nav:is([data-variant="compact"], [data-variant="bare"]) svg {
+  width: 14px;
+  height: 14px;
+}
+.sb-screens button.sb-nav:not(.btn)[data-variant="bare"],
+.sb-screens button.sb-nav:not(.btn)[data-variant="bare"]:enabled:hover {
+  color: var(--item-accent, var(--primary));
+  box-shadow: none;
+}
+/* A compact page link is a quiet tab: neutral until it is the page on screen. */
+.sb-screens button.sb-nav:not(.btn)[data-variant="compact"] {
+  background: var(--item-fill, var(--panel));
+  border-color: var(--item-stroke, var(--line));
+  color: var(--text);
+  box-shadow: none;
+}
+.sb-screens button.sb-nav:not(.btn)[data-variant="compact"]:enabled:hover {
+  background: var(--item-fill, var(--soft));
+  color: var(--item-accent, var(--primary));
+  filter: none;
+}
+.sb-screens button.sb-nav:not(.btn)[data-variant="compact"][aria-current="page"] {
+  color: var(--item-accent, var(--primary));
+  border-color: var(--item-accent, var(--primary));
+  box-shadow: inset 0 -2px 0 var(--item-accent, var(--primary));
+}
+/* A sparkline runs faintly along the bottom of a reading card, behind its value. */
+.sb-screens .sb-item .sb-spark {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 34%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+}
+.sb-screens .sb-item .sb-face:has(> .sb-spark) {
+  padding-bottom: 26cqh;
+}
+.sb-screens .sb-spark path {
+  fill: none;
+  stroke: var(--value-color, var(--item-accent, var(--accent)));
+  stroke-width: 1.5;
+  opacity: 0.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+/* A matched colour limit colours the value and faintly tints the widget behind it. */
+.sb-threshold-hit {
+  --value-color: var(--item-accent);
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--item-accent);
+}
+.sb-threshold-hit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--item-accent) 12%, transparent);
+}
+/* A filling limit paints the whole widget in its colour; text and accents switch to a colour legible on it. */
+.sb-threshold-fill {
+  --item-accent: var(--fill-text);
+  --status-on: var(--fill-text);
+  --value-color: var(--fill-text);
+  --text: var(--fill-text);
+  --muted: color-mix(in srgb, var(--fill-text) 78%, transparent);
+  --line: color-mix(in srgb, var(--fill-text) 30%, transparent);
+  color: var(--fill-text);
+}
+.sb-threshold-fill::before {
+  background: var(--fill-color);
+}
+.sb-threshold-blink {
+  animation: sb-threshold-pulse 1s ease-in-out infinite;
+}
+@keyframes sb-threshold-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-screens .sb-cw[data-kind="alarm"][data-on="true"] .sb-cw-badge {
+    animation: none;
+  }
+  .sb-screens .sb-cw-fill,
+  .sb-screens .sb-cw button.sb-cw-switch::after {
+    transition: none;
+  }
+  .sb-threshold-blink {
+    animation: none;
+  }
+  .sb-screens .sb-barchart-bar {
+    transition: none;
+  }
+}
+/* The click of a whole widget lies beneath its drawing. The drawing lets clicks through; controls on it do not. */
+.sb-screens .sb-item > button.sb-click:not(.btn) {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+}
+.sb-screens .sb-item > button.sb-click:not(.btn):hover {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.sb-screens .sb-item > button.sb-click:focus-visible {
+  outline-offset: -2px;
+}
+.sb-screens .sb-item:has(> .sb-click) {
+  isolation: isolate;
+}
+.sb-screens .sb-click ~ * {
+  pointer-events: none;
+}
+.sb-screens .sb-click ~ * :is(button, input, select, textarea, a) {
+  pointer-events: auto;
+}

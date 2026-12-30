@@ -1,0 +1,191 @@
+.sb-screens {
+  container: screens / inline-size;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  color: var(--text);
+}
+.sb-screens * {
+  box-sizing: border-box;
+}
+/* Carries the PLC write block reason as a tooltip without changing the widget's layout. */
+.sb-screens .sb-plc-lock {
+  display: contents;
+}
+.sb-screens button:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-md);
+  line-height: 18px;
+  cursor: pointer;
+  transition:
+    background-color 0.12s,
+    border-color 0.12s,
+    color 0.12s;
+}
+.sb-screens button:not(.btn):enabled:hover {
+  background: var(--soft);
+  color: var(--accent);
+}
+.sb-screens button:not(.btn)[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--soft);
+}
+.sb-screens button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.sb-screens :is(button, input, select, summary):focus-visible {
+  outline: var(--focus);
+  outline-offset: 2px;
+}
+.sb-screens :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  padding: 7px 10px;
+  color: var(--text);
+  background: var(--panel);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  font: inherit;
+  font-size: var(--fs-md);
+  line-height: 18px;
+}
+.sb-screens :is(input, select):enabled:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+.sb-screens input:is([type="checkbox"], [type="radio"]) {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  accent-color: var(--accent);
+  flex: none;
+}
+.sb-screens input[type="range"] {
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--accent);
+}
+.sb-screens input[type="color"] {
+  width: 40px;
+  height: 32px;
+  padding: 2px;
+  flex: none;
+  cursor: pointer;
+}
+.sb-screens .sb-inspector .sb-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: var(--fs-md);
+}
+.sb-screens .sb-tools,
+.sb-screens .sb-row,
+.sb-screens .sb-command {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sb-screens .sb-tools {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+.sb-screens .sb-pages {
+  display: flex;
+  gap: 3px;
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 4px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.sb-screens .sb-pages button {
+  flex: none;
+  white-space: nowrap;
+  padding: 7px 12px;
+  color: var(--muted);
+  border: 0;
+}
+.sb-screens .sb-warning,
+.sb-screens .sb-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+.sb-screens .sb-warning {
+  color: var(--red);
+}
+.sb-screens .sb-card,
+.sb-screens .sb-inspector {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.sb-screens .sb-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 188px;
+  padding: 17px;
+  gap: 14px;
+}
+.sb-screens .sb-card[data-selected="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+/* The label keeps one line and wins the space; the origin chip shrinks first and hides on narrow cards. */
+.sb-screens .sb-card-head {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-width: 0;
+  font-weight: 580;
+  white-space: nowrap;
+}
+.sb-screens .sb-card-head > span:not(.plc-mark) {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sb-screens .sb-card-head svg {
+  color: var(--accent);
+  flex: none;
+}
+.sb-screens .sb-card-head .plc-mark {
+  flex: none;
+}
+.sb-screens .sb-card-head svg:last-child {
+  color: var(--muted);
+}
+.sb-screens .sb-origin {
+  margin-left: auto;
+  flex: 0 1000 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  font-weight: 500;
+}
+.sb-screens .sb-empty {
+  padding: 60px 20px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  text-align: center;
+  color: var(--muted);
+}

@@ -1,0 +1,20 @@
+.splitter {
+  position: relative;
+  z-index: 2;
+  cursor: col-resize;
+  touch-action: none;
+}
+.splitter::before {
+  content: "";
+  position: absolute;
+  inset: 0 2px;
+  background: var(--line);
+  transition: background-color 0.12s;
+}
+.splitter:is(:hover, :focus-visible, [data-dragging="true"])::before {
+  inset: 0 1px;
+  background: var(--accent);
+}
+.splitter:focus-visible {
+  outline: none;
+}

@@ -1,0 +1,27 @@
+.status-label {
+  position: relative;
+  display: block;
+  padding-left: 17px;
+  color: var(--muted);
+  font-size: var(--fs-md);
+  line-height: 18px;
+}
+.status-label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--tone);
+  border-radius: 50%;
+  background: var(--tone);
+}
+.status-label[data-tone="off"]::before {
+  background: none;
+}
+.status-label b {
+  color: var(--tone);
+  font-weight: 600;
+}

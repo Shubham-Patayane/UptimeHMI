@@ -1,0 +1,160 @@
+/* Cards, buttons, inputs and other pieces every page uses. */
+* {
+  box-sizing: border-box;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+:is(button, input, select, a, summary):focus-visible {
+  outline: var(--focus);
+  outline-offset: 2px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-width: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.card-head,
+h3,
+.row,
+.reading,
+.setting,
+.btn,
+.link,
+.switch,
+.number,
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.card-head,
+.setting {
+  padding: 14px var(--card-x);
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+}
+.card-head {
+  min-height: 53px;
+  flex-wrap: wrap;
+}
+.card-head .row {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.card-head .link {
+  padding-inline: 0;
+}
+.card-head select {
+  max-width: 100%;
+}
+a.btn:not(.primary) {
+  color: inherit;
+  text-decoration: none;
+}
+a.btn:not(.primary):hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+h3 {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  margin: 0;
+  margin-right: auto;
+}
+h3 svg,
+.btn svg,
+.link svg {
+  width: 17px;
+  height: 17px;
+}
+/* As tall as a line of text, so a button with only an icon is as tall as the others. */
+.btn svg {
+  margin-block: 0.5px;
+}
+/* The browser makes a date field taller than the rest. */
+input[type="datetime-local"] {
+  height: 34px;
+}
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+small {
+  color: var(--muted);
+}
+.btn,
+input,
+select {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 7px var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-md);
+  line-height: 18px;
+}
+.btn {
+  transition:
+    background-color 0.12s,
+    border-color 0.12s,
+    color 0.12s;
+}
+.btn,
+.link {
+  font-weight: 550;
+  justify-content: center;
+}
+.btn:enabled:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.primary,
+.primary:enabled:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.primary:enabled:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+.link,
+.switch {
+  font-size: var(--fs-md);
+  background: none;
+  border: 0;
+  color: var(--accent);
+}
+.setting small {
+  display: block;
+  font: var(--fs-xs) var(--mono);
+  margin-top: var(--space-1);
+}
+.theme-pick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+.theme-pick svg {
+  width: 17px;
+  height: 17px;
+}
+.theme-pick select {
+  padding: 7px var(--space-2);
+  color: var(--text);
+}

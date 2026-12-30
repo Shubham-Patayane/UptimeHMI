@@ -1,0 +1,60 @@
+# Run the same backend checks used locally: Black, Ruff, Pylint, and pytest.
+name: Backend checks
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Format, lint, and test
+    # The app runs on Windows only, so its checks do too.
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Install uv and Python 3.14
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.14"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked
+
+      # Two tests compile a TypeScript widget with the frontend's compiler.
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 9.15.9
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Install the frontend's locked dependencies
+        run: pnpm --dir frontend install --frozen-lockfile
+
+      - name: Check Black formatting
+        run: uv run black --check backend
+
+      - name: Run Ruff
+        run: uv run ruff check backend
+
+      - name: Run Pylint, errors only
+        run: uv run pylint --errors-only backend/station backend/simulators
+
+      - name: Run pytest
+        run: uv run pytest

@@ -1,0 +1,54 @@
+.report-rows {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr) max-content;
+}
+.report-files {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 2fr) max-content;
+}
+.report-name {
+  font-weight: 600;
+}
+.report-buttons {
+  justify-content: flex-end;
+}
+.report-pick {
+  justify-content: center;
+  min-width: 102px;
+}
+.report-pick[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+/* Narrow: the name on top, then the rest under each other or side by side. */
+@container rows (max-width: 820px) {
+  .report-rows,
+  .report-files {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .report-name,
+  .report-rows .report-buttons {
+    grid-column: 1 / -1;
+  }
+  .report-rows .report-buttons {
+    justify-content: flex-start;
+  }
+  .report-when {
+    text-align: right;
+  }
+  .report-from {
+    grid-column: 1;
+  }
+  .report-to {
+    grid-column: 1;
+  }
+  .report-from::before {
+    content: "From ";
+    color: var(--muted);
+  }
+  .report-to::before {
+    content: "To ";
+    color: var(--muted);
+  }
+  .report-files .report-buttons {
+    grid-area: 2 / 2 / span 2;
+  }
+}

@@ -1,0 +1,30 @@
+/* Password changes and the sign-in log. */
+.users-reset {
+  grid-template-columns: minmax(0, 320px) auto auto;
+  justify-content: start;
+}
+.users-table .btn {
+  gap: 6px;
+  padding: 6px 9px;
+}
+.sign-ins {
+  max-height: max(360px, calc(100dvh - 330px));
+  overflow: auto;
+}
+.sign-ins .users-table {
+  min-width: 560px;
+}
+.sign-ins .role-badge {
+  text-transform: capitalize;
+}
+.sign-ins-files {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sign-ins-files .btn {
+  text-decoration: none;
+}
+.sign-ins-files .remove {
+  color: var(--red);
+  margin-left: auto;
+}

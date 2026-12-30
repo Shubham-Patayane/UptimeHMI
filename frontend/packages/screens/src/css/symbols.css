@@ -1,0 +1,255 @@
+/* Symbol art is unscoped so palette thumbnails and canvas widgets share one look. */
+.sb-sym-art {
+  display: block;
+  overflow: visible;
+}
+.sb-sym-shell {
+  fill: var(--soft);
+  stroke: currentColor;
+}
+.sb-sym-body {
+  fill: color-mix(in srgb, currentColor 18%, var(--soft));
+  stroke: currentColor;
+}
+.sb-sym-ring {
+  fill: none;
+  stroke: currentColor;
+}
+.sb-sym-port {
+  stroke: var(--muted);
+}
+.sb-sym-coil {
+  fill: none;
+  stroke: currentColor;
+}
+.sb-sym-arrow {
+  fill: none;
+  stroke: currentColor;
+  opacity: 0.25;
+}
+.sb-sym-vessel {
+  fill: none;
+  stroke: var(--muted);
+}
+.sb-sym-fill {
+  fill: var(--accent);
+  opacity: 0.55;
+}
+.sb-sym-frame-art {
+  fill: none;
+  stroke: var(--muted);
+}
+.sb-sym-alarm-art {
+  fill: var(--red);
+}
+.sb-sym-art text {
+  text-anchor: middle;
+  dominant-baseline: middle;
+  fill: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.sb-sym-letter {
+  font-size: 30px;
+  font-weight: 650;
+  fill: currentColor !important;
+}
+.sb-sym-bubble-id {
+  font-size: 20px;
+  font-weight: 650;
+}
+.sb-sym-bubble-value {
+  font-size: 17px;
+}
+.sb-sym-bubble-unit {
+  font-size: 10px;
+  fill: var(--muted) !important;
+}
+
+.sb-sym {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+  gap: 4px;
+  color: var(--muted);
+}
+.sb-sym[data-signal="false"] .sb-sym-art,
+.sb-sym-alarm[data-signal="false"] svg {
+  opacity: 0.55;
+}
+.sb-sym[data-active="true"] {
+  color: var(--green);
+}
+.sb-sym .sb-sym-art {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+.sb-sym[data-active="true"] .sb-sym-arrow {
+  opacity: 1;
+}
+.sb-sym-reading {
+  font-size: var(--value-size, clamp(12px, 12cqh, 18px));
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: var(--value-color, var(--text));
+  white-space: nowrap;
+}
+.sb-sym-reading small {
+  display: var(--unit-display, inline);
+  margin-left: 0.25em;
+  color: var(--muted);
+  font-size: 0.72em;
+  font-weight: 500;
+}
+.sb-sym[data-active="true"] .sb-sym-rotor {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sb-sym-spin 2.4s linear infinite;
+}
+.sb-sym[data-active="true"] .sb-sym-coil {
+  stroke-dasharray: 10 6;
+  animation: sb-sym-dash 0.8s linear infinite;
+}
+@keyframes sb-sym-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sb-sym-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+/* Bare symbols sit directly on the plant drawing: no card, so the background shows through. */
+.sb-screens
+  .sb-item:is(
+    [data-kind="motor"],
+    [data-kind="mixer"],
+    [data-kind="compressor"],
+    [data-kind="heatexchanger"],
+    [data-kind="filter"],
+    [data-kind="checkvalve"],
+    [data-kind="controlvalve"],
+    [data-kind="sensor"],
+    [data-kind="silo"],
+    [data-kind="vessel"],
+    [data-kind="label"],
+    [data-kind="button"]
+  ) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+}
+.sb-screens
+  .sb-item:is(
+    [data-kind="motor"],
+    [data-kind="mixer"],
+    [data-kind="compressor"],
+    [data-kind="heatexchanger"],
+    [data-kind="filter"],
+    [data-kind="checkvalve"],
+    [data-kind="controlvalve"],
+    [data-kind="sensor"],
+    [data-kind="silo"],
+    [data-kind="vessel"]
+  )
+  .sb-card-head {
+  font-size: 11px;
+  font-weight: 550;
+  color: var(--muted);
+  justify-content: center;
+}
+
+.sb-sym-text {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  font-size: var(--value-size, clamp(11px, 55cqh, 40px));
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* A frame groups an area of the drawing, so it paints behind every other widget. */
+.sb-screens .sb-item[data-kind="rect"] {
+  z-index: -1;
+  background: transparent;
+  border: 2px solid var(--line);
+  box-shadow: none;
+  padding: 6px 10px;
+}
+.sb-sym-frame span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.sb-sym-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  font-weight: 600;
+  border-radius: 10px;
+  touch-action: none;
+  user-select: none;
+}
+.sb-sym-button[data-on="true"] {
+  border-color: var(--green);
+  color: var(--green);
+}
+.sb-sym-button[aria-pressed="true"] {
+  transform: translateY(1px);
+  filter: brightness(0.95);
+}
+
+.sb-screens .sb-item[data-kind="alarm"] {
+  padding: var(--item-pad, 0);
+}
+.sb-sym-alarm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 0 14px;
+  color: var(--muted);
+  font-weight: 550;
+}
+.sb-sym-alarm span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sb-sym-alarm strong {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.sb-sym-alarm[data-on="true"] {
+  background: var(--item-accent, var(--red));
+  color: white;
+  animation: sb-sym-blink 1s steps(2) infinite;
+}
+@keyframes sb-sym-blink {
+  50% {
+    background: color-mix(in srgb, var(--red) 70%, var(--panel));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-sym[data-active="true"] .sb-sym-rotor,
+  .sb-sym[data-active="true"] .sb-sym-coil,
+  .sb-sym-alarm[data-on="true"] {
+    animation: none;
+  }
+}

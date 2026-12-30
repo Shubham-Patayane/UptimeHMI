@@ -1,0 +1,147 @@
+/* The users table, its form and the role badges. */
+.users-panel {
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+}
+.users-head {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.users-head h2 {
+  gap: 8px;
+}
+.users-head p {
+  margin: 0;
+  font-size: 13px;
+}
+.users-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.users-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.role-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--muted);
+  background: var(--bg);
+}
+.role-badge.admin {
+  color: light-dark(#7953cf, #c4adff);
+  background: light-dark(#f2edff, #322953);
+}
+.role-badge.engineer {
+  color: var(--accent);
+  background: var(--soft);
+}
+.role-badge.operator {
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 10%, var(--panel));
+}
+.role-badge.covered {
+  color: light-dark(#8a5300, #f0b45b);
+  background: light-dark(#fff2dd, #3b2c12);
+}
+.role-badge.lost {
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 10%, var(--panel));
+}
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.users-table th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 550;
+  font-size: 12px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.users-table td {
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.users-table td small {
+  color: var(--muted);
+}
+/* A column that is only as wide as its button or list. */
+.users-table .fit {
+  width: 1%;
+  white-space: nowrap;
+}
+.users-scroll {
+  overflow-x: auto;
+}
+.users-scroll tr:last-child td {
+  border-bottom: 0;
+}
+.users-scroll .users-table {
+  min-width: 680px;
+}
+.users-table select {
+  padding: 5px 8px;
+}
+.users-table .remove {
+  color: var(--red);
+  border-color: transparent;
+  gap: 6px;
+  padding: 6px 9px;
+}
+.users-table .remove:enabled:hover {
+  border-color: var(--red);
+}
+.users-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 10px;
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.users-form h2 {
+  grid-column: 1/-1;
+  gap: 8px;
+  font-size: 15px;
+  margin: 0;
+}
+.users-form label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.users-form input,
+.users-form select {
+  min-width: 0;
+  font-weight: 400;
+}
+.users-form small {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12px;
+}
+.users-form .btn {
+  justify-self: start;
+  margin-top: 21px;
+}
+.users-ok {
+  color: var(--green);
+  font-size: 13px;
+}

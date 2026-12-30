@@ -1,0 +1,413 @@
+{
+  "style": {
+    "fill": "",
+    "stroke": "",
+    "text": "",
+    "radius": 10,
+    "hideHeader": false,
+    "valueMap": "",
+    "expression": "",
+    "variant": "card",
+    "size": "md",
+    "accent": "",
+    "showState": true
+  },
+  "layout": {
+    "pages": [
+      {
+        "id": "overview",
+        "name": "Overview",
+        "width": 1280,
+        "height": 800,
+        "scaling": "fit-width",
+        "useTemplate": true,
+        "layers": [
+          { "id": "process", "name": "Process", "tag": "", "locked": false },
+          { "id": "controls", "name": "Controls", "tag": "", "locked": false }
+        ],
+        "widgets": [
+          {
+            "id": "reading-level",
+            "kind": "reading",
+            "tag": "level",
+            "layer": "process",
+            "x": 20,
+            "y": 20,
+            "w": 290,
+            "h": 110,
+            "label": "Tank level"
+          },
+          {
+            "id": "reading-flow",
+            "kind": "reading",
+            "tag": "flow",
+            "layer": "process",
+            "x": 330,
+            "y": 20,
+            "w": 290,
+            "h": 110,
+            "label": "Inlet flow"
+          },
+          {
+            "id": "reading-temperature",
+            "kind": "reading",
+            "tag": "temperature",
+            "layer": "process",
+            "x": 640,
+            "y": 20,
+            "w": 290,
+            "h": 110,
+            "label": "Water temperature"
+          },
+          {
+            "id": "reading-pressure",
+            "kind": "reading",
+            "tag": "pressure",
+            "layer": "process",
+            "x": 950,
+            "y": 20,
+            "w": 310,
+            "h": 110,
+            "label": "Line pressure"
+          },
+          {
+            "id": "plant",
+            "kind": "diagram",
+            "tag": "",
+            "label": "Process diagram",
+            "layer": "process",
+            "x": 20,
+            "y": 150,
+            "w": 820,
+            "h": 410,
+            "items": [
+              { "id": "p101", "type": "pump", "tag": "pump", "x": 16, "y": 62 },
+              {
+                "id": "tk101",
+                "type": "tank",
+                "tag": "level",
+                "x": 50,
+                "y": 42
+              },
+              {
+                "id": "xv102",
+                "type": "valve",
+                "tag": "drain",
+                "x": 84,
+                "y": 62
+              }
+            ],
+            "pipes": [
+              { "id": "feed", "from": "p101", "to": "tk101", "tag": "pump" },
+              { "id": "out", "from": "tk101", "to": "xv102", "tag": "drain" }
+            ]
+          },
+          {
+            "id": "toggle-pump",
+            "kind": "toggle",
+            "tag": "pump",
+            "layer": "controls",
+            "x": 860,
+            "y": 150,
+            "w": 400,
+            "h": 120,
+            "label": "Feed pump"
+          },
+          {
+            "id": "toggle-drain",
+            "kind": "toggle",
+            "tag": "drain",
+            "layer": "controls",
+            "x": 860,
+            "y": 290,
+            "w": 400,
+            "h": 120,
+            "label": "Drain valve"
+          },
+          {
+            "id": "setpoint-target",
+            "kind": "setpoint",
+            "tag": "target",
+            "layer": "controls",
+            "x": 860,
+            "y": 430,
+            "w": 400,
+            "h": 130,
+            "label": "Target level"
+          },
+          {
+            "id": "trend-flow",
+            "kind": "trend",
+            "tag": "flow",
+            "label": "Inlet flow",
+            "layer": "process",
+            "x": 20,
+            "y": 580,
+            "w": 1240,
+            "h": 200,
+            "minutes": 5
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "name": "Water transfer",
+        "width": 1280,
+        "height": 800,
+        "scaling": "fit-width",
+        "useTemplate": true,
+        "layers": [
+          { "id": "base", "name": "Base", "tag": "", "locked": false }
+        ],
+        "widgets": [
+          {
+            "id": "bar-level",
+            "kind": "bar",
+            "tag": "level",
+            "layer": "base",
+            "x": 20,
+            "y": 20,
+            "w": 400,
+            "h": 140,
+            "label": "Tank level"
+          },
+          {
+            "id": "reading-flow",
+            "kind": "reading",
+            "tag": "flow",
+            "layer": "base",
+            "x": 440,
+            "y": 20,
+            "w": 260,
+            "h": 140,
+            "label": "Inlet flow"
+          },
+          {
+            "id": "indicator-pump",
+            "kind": "indicator",
+            "tag": "pump",
+            "layer": "base",
+            "x": 720,
+            "y": 20,
+            "w": 260,
+            "h": 140,
+            "label": "Feed pump"
+          },
+          {
+            "id": "toggle-pump",
+            "kind": "toggle",
+            "tag": "pump",
+            "layer": "base",
+            "x": 20,
+            "y": 180,
+            "w": 260,
+            "h": 120,
+            "label": "Feed pump"
+          },
+          {
+            "id": "setpoint-speed",
+            "kind": "setpoint",
+            "tag": "speed",
+            "layer": "base",
+            "x": 300,
+            "y": 180,
+            "w": 400,
+            "h": 150,
+            "label": "Pump speed"
+          },
+          {
+            "id": "toggle-drain",
+            "kind": "toggle",
+            "tag": "drain",
+            "layer": "base",
+            "x": 720,
+            "y": 180,
+            "w": 260,
+            "h": 120,
+            "label": "Drain valve"
+          }
+        ]
+      }
+    ],
+    "components": [],
+    "template": null
+  },
+  "cases": [
+    { "why": "a good layout stays as it is", "change": {} },
+    {
+      "why": "a page alone gets the missing parts",
+      "input": {
+        "pages": [
+          {
+            "id": "overview",
+            "name": "Overview",
+            "width": 1280,
+            "height": 800,
+            "scaling": "fit-width",
+            "useTemplate": true,
+            "layers": [
+              { "id": "base", "name": "Base", "tag": "", "locked": false }
+            ],
+            "widgets": []
+          }
+        ]
+      },
+      "adds": { "components": [], "template": null }
+    },
+    {
+      "why": "a widget may stand a little outside the screen",
+      "change": { "pages.0.widgets.0.x": -400, "pages.0.widgets.0.y": 900 }
+    },
+    {
+      "why": "nothing at all",
+      "input": null,
+      "error": "Expected fields: pages, components, template, font, valueFont, theme, translations"
+    },
+    {
+      "why": "an empty object",
+      "input": {},
+      "error": "Expected fields: pages, components, template, font, valueFont, theme, translations"
+    },
+    { "why": "no pages", "input": { "pages": [] }, "error": "Use 1–32 pages" },
+    {
+      "why": "a page too narrow",
+      "change": { "pages.0.width": 10 },
+      "error": "Screen width must be 320–3840 pixels"
+    },
+    {
+      "why": "a widget kind nobody knows",
+      "change": { "pages.0.widgets.0.kind": "not-a-kind" },
+      "error": "Invalid widget binding on Overview"
+    },
+    {
+      "why": "a field nobody knows",
+      "change": { "other": true },
+      "error": "Expected fields: pages, components, template, font, valueFont, theme, translations"
+    },
+    {
+      "why": "a widget too far outside the screen",
+      "change": { "pages.0.widgets.0.x": -1001 },
+      "error": "Widgets on Overview must stay within 1000 px of the 1280×800 screen"
+    },
+    {
+      "why": "a widget with every kind of behavior",
+      "change": {
+        "pages.0.widgets.0.behavior": {
+          "showWhile": { "tag": "pump", "on": false },
+          "confirm": true,
+          "roles": ["engineer", "admin"],
+          "min": 10,
+          "max": 60.5,
+          "click": { "action": "dialog", "target": "overview" },
+          "note": "Ask before moving"
+        }
+      }
+    },
+    {
+      "why": "a click that shows the trend",
+      "change": {
+        "pages.0.widgets.0.behavior": {
+          "click": { "action": "trend", "target": "" }
+        }
+      }
+    },
+    {
+      "why": "a behavior nobody knows",
+      "change": { "pages.0.widgets.0.behavior": { "hide": true } },
+      "error": "Invalid widget behavior"
+    },
+    {
+      "why": "a behavior that is no object",
+      "change": { "pages.0.widgets.0.behavior": [] },
+      "error": "Invalid widget behavior"
+    },
+    {
+      "why": "visibility from a number",
+      "change": {
+        "pages.0.widgets.0.behavior": {
+          "showWhile": { "tag": "level", "on": true }
+        }
+      },
+      "error": "Visibility needs an on/off tag"
+    },
+    {
+      "why": "visibility without a state",
+      "change": {
+        "pages.0.widgets.0.behavior": {
+          "showWhile": { "tag": "pump", "on": 1 }
+        }
+      },
+      "error": "Visibility needs an on/off tag"
+    },
+    {
+      "why": "a question that is no switch",
+      "change": { "pages.0.widgets.0.behavior": { "confirm": "yes" } },
+      "error": "Ask before writing is on or off"
+    },
+    {
+      "why": "access for viewers",
+      "change": { "pages.0.widgets.0.behavior": { "roles": ["viewer"] } },
+      "error": "Access roles must be operator, engineer or admin, each once"
+    },
+    {
+      "why": "access for nobody",
+      "change": { "pages.0.widgets.0.behavior": { "roles": [] } },
+      "error": "Access roles must be operator, engineer or admin, each once"
+    },
+    {
+      "why": "a role twice",
+      "change": {
+        "pages.0.widgets.0.behavior": { "roles": ["admin", "admin"] }
+      },
+      "error": "Access roles must be operator, engineer or admin, each once"
+    },
+    {
+      "why": "a range of words",
+      "change": { "pages.0.widgets.0.behavior": { "min": "1" } },
+      "error": "An allowed range takes numbers"
+    },
+    {
+      "why": "a range upside down",
+      "change": { "pages.0.widgets.0.behavior": { "min": 5, "max": 5 } },
+      "error": "The allowed minimum must be below the maximum"
+    },
+    {
+      "why": "a click nobody knows",
+      "change": {
+        "pages.0.widgets.0.behavior": {
+          "click": { "action": "write", "target": "" }
+        }
+      },
+      "error": "A click opens one of: page, dialog, trend"
+    },
+    {
+      "why": "a click to a bad page id",
+      "change": {
+        "pages.0.widgets.0.behavior": {
+          "click": { "action": "page", "target": "a b" }
+        }
+      },
+      "error": "Click target must be a page id or empty"
+    },
+    {
+      "why": "the trend of an on/off tag",
+      "change": {
+        "pages.0.widgets.0.kind": "indicator",
+        "pages.0.widgets.0.tag": "pump",
+        "pages.0.widgets.0.behavior": {
+          "click": { "action": "trend", "target": "" }
+        }
+      },
+      "error": "A click can only show the trend of a number"
+    },
+    {
+      "why": "a note that is too long",
+      "change": {
+        "pages.0.widgets.0.behavior": {
+          "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      },
+      "error": "Note must contain 1–200 printable characters"
+    }
+  ]
+}

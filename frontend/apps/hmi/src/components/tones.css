@@ -1,0 +1,21 @@
+/* What a tone looks like: --tone for text and dots, --tone-fill for areas. */
+[data-tone="ok"] {
+  --tone: var(--green);
+  --tone-fill: color-mix(in srgb, var(--green) 60%, var(--panel));
+}
+[data-tone="warn"] {
+  --tone: var(--amber);
+  --tone-fill: light-dark(#e5a93c, #d99c2e);
+}
+[data-tone="bad"] {
+  --tone: var(--red);
+  --tone-fill: var(--red);
+}
+[data-tone="off"] {
+  --tone: var(--muted);
+  --tone-fill: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--muted) 38%, var(--panel)) 0 5px,
+    color-mix(in srgb, var(--muted) 16%, var(--panel)) 5px 10px
+  );
+}

@@ -1,0 +1,37 @@
+/* Alarms, active and ended. Fixed shares, so the two lists have the same columns. */
+.occurrence-lines {
+  grid-template-columns: minmax(0, 5fr) 60px minmax(0, 3fr) 150px minmax(0, 4fr) minmax(0, 5fr);
+}
+.alarm-severity::first-letter {
+  text-transform: uppercase;
+}
+/* Two facts beside each other. */
+@container rows (max-width: 820px) {
+  .occurrence-lines {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+  .alarm-severity {
+    grid-area: 2 / 1;
+  }
+  .occurrence-raised {
+    grid-area: 2 / 2;
+  }
+  .occurrence-raised::before {
+    content: "Raised ";
+  }
+  .occurrence-state {
+    grid-area: 1 / 2;
+  }
+  .occurrence-signal {
+    grid-area: 3 / 1;
+  }
+  .occurrence-ack {
+    grid-area: 3 / 2;
+  }
+  .occurrence-ack .btn {
+    margin-left: auto;
+  }
+  .row-line > :is(.occurrence-raised, .occurrence-state, .occurrence-ack) {
+    text-align: right;
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "virtualTags": [
+    {
+      "id": "calc_room",
+      "label": " Free volume ",
+      "unit": " % ",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "expression": "100 - level",
+      "extra": 1
+    },
+    {
+      "id": "calc_ratio",
+      "label": "Ratio",
+      "unit": "",
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "expression": "calc_room / flow",
+      "decimals": 2
+    },
+    {
+      "id": "calc_full",
+      "label": "Full",
+      "unit": "",
+      "type": "boolean",
+      "min": 7,
+      "max": 3,
+      "expression": "calc_room < 10"
+    }
+  ],
+  "parsedTags": [
+    {
+      "id": "calc_room",
+      "label": "Free volume",
+      "unit": "%",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "expression": "100 - level"
+    },
+    {
+      "id": "calc_ratio",
+      "label": "Ratio",
+      "unit": "",
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "expression": "calc_room / flow",
+      "decimals": 2
+    },
+    {
+      "id": "calc_full",
+      "label": "Full",
+      "unit": "",
+      "type": "boolean",
+      "min": 0,
+      "max": 1,
+      "expression": "calc_room < 10"
+    }
+  ],
+  "values": { "level": 65, "flow": 3, "pump": true },
+  "evaluated": { "calc_room": 35, "calc_ratio": 11.67, "calc_full": false },
+  "scripts": [
+    {
+      "id": "fill",
+      "name": " Fill ",
+      "enabled": false,
+      "trigger": { "kind": "rising", "expression": "calc_full", "x": 1 },
+      "actions": [
+        {
+          "kind": "if",
+          "expression": "pump",
+          "do": [{ "kind": "write", "tag": "speed", "expression": "speed + 5" }],
+          "else": []
+        },
+        { "kind": "delay", "ms": 500 },
+        { "kind": "log", "message": " Filled " }
+      ]
+    },
+    {
+      "id": "night",
+      "name": "Night",
+      "enabled": true,
+      "trigger": { "kind": "schedule", "time": "22:30" },
+      "condition": "!drain",
+      "actions": [{ "kind": "write", "tag": "pump", "expression": "false" }]
+    }
+  ],
+  "parsedScripts": [
+    {
+      "id": "fill",
+      "name": "Fill",
+      "enabled": false,
+      "trigger": { "kind": "rising", "expression": "calc_full" },
+      "condition": "",
+      "actions": [
+        {
+          "kind": "if",
+          "expression": "pump",
+          "do": [{ "kind": "write", "tag": "speed", "expression": "speed + 5" }],
+          "else": []
+        },
+        { "kind": "delay", "ms": 500 },
+        { "kind": "log", "message": "Filled" }
+      ]
+    },
+    {
+      "id": "night",
+      "name": "Night",
+      "enabled": true,
+      "trigger": { "kind": "schedule", "time": "22:30" },
+      "condition": "!drain",
+      "actions": [{ "kind": "write", "tag": "pump", "expression": "false" }]
+    }
+  ],
+  "invalidTags": [
+    [
+      [
+        {
+          "id": "calc_a",
+          "label": "A",
+          "unit": "",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "expression": "calc_b"
+        },
+        {
+          "id": "calc_b",
+          "label": "B",
+          "unit": "",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "expression": "calc_a + 1"
+        }
+      ],
+      "Virtual tags read each other in a cycle: calc_a → calc_b → calc_a"
+    ],
+    [
+      [
+        {
+          "id": "level",
+          "label": "A",
+          "unit": "",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "expression": "1"
+        }
+      ],
+      "Virtual tags need unique IDs of the form calc_name"
+    ],
+    [
+      [
+        {
+          "id": "calc_a",
+          "label": "A",
+          "unit": "",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "expression": "1 +"
+        }
+      ],
+      "calc_a: Unexpected end of expression"
+    ],
+    [
+      [
+        {
+          "id": "calc_a",
+          "label": "A",
+          "unit": "",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "expression": "{bad"
+        }
+      ],
+      "calc_a: Write a tag reference as {tag-id}"
+    ],
+    [
+      [
+        {
+          "id": "calc_a",
+          "label": "A",
+          "unit": "",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "expression": "ghost * 2"
+        }
+      ],
+      "calc_a: unknown tag ghost"
+    ],
+    [
+      [
+        {
+          "id": "calc_a",
+          "label": "A",
+          "unit": "",
+          "type": "number",
+          "min": 1,
+          "max": 1,
+          "expression": "1"
+        }
+      ],
+      "calc_a: enter a valid display range: minimum below maximum"
+    ],
+    [
+      [
+        {
+          "id": "calc_a",
+          "label": "A",
+          "unit": "",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "expression": "1",
+          "decimals": 1.5
+        }
+      ],
+      "calc_a: decimals must be a whole number from 0 to 6 on a numeric tag"
+    ],
+    [
+      [
+        {
+          "id": "calc_a",
+          "label": "A",
+          "unit": "",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "expression": "((((((((((((((((((((((((((((((((((1))))))))))))))))))))))))))))))))))"
+        }
+      ],
+      "calc_a: Expression is nested too deeply"
+    ]
+  ],
+  "invalidScripts": [
+    [
+      {
+        "id": "s",
+        "name": "S",
+        "enabled": true,
+        "trigger": { "kind": "interval", "seconds": 1.5 },
+        "actions": [{ "kind": "log", "message": "x" }]
+      },
+      "S: repeat every 1 to 86400 whole seconds"
+    ],
+    [
+      {
+        "id": "s",
+        "name": "S",
+        "enabled": true,
+        "trigger": { "kind": "schedule", "time": "1:30" },
+        "actions": [{ "kind": "log", "message": "x" }]
+      },
+      "S: enter a daily time as HH:MM"
+    ],
+    [
+      {
+        "id": "s",
+        "name": "S",
+        "enabled": true,
+        "trigger": { "kind": "change", "tag": "level" },
+        "actions": [{ "kind": "write", "tag": "level", "expression": "1" }]
+      },
+      "S: write to a writable tag"
+    ],
+    [
+      {
+        "id": "s",
+        "name": "S",
+        "enabled": true,
+        "trigger": { "kind": "change", "tag": "level" },
+        "condition": 5,
+        "actions": [{ "kind": "log", "message": "x" }]
+      },
+      "S condition: use an expression of up to 300 printable characters"
+    ],
+    [
+      {
+        "id": "s",
+        "name": "S",
+        "enabled": true,
+        "trigger": { "kind": "change", "tag": "level" },
+        "actions": [{ "kind": "delay", "ms": 60001 }]
+      },
+      "S: delay 1 to 60000 whole milliseconds"
+    ],
+    [
+      {
+        "id": "s",
+        "name": "S",
+        "enabled": true,
+        "trigger": { "kind": "change", "tag": "level" },
+        "actions": [
+          {
+            "kind": "if",
+            "expression": "pump",
+            "do": [
+              {
+                "kind": "if",
+                "expression": "pump",
+                "do": [
+                  {
+                    "kind": "if",
+                    "expression": "pump",
+                    "do": [{ "kind": "if", "expression": "pump", "do": [], "else": [] }],
+                    "else": []
+                  }
+                ],
+                "else": []
+              }
+            ],
+            "else": []
+          }
+        ]
+      },
+      "S: nest conditions up to 3 levels"
+    ],
+    [
+      {
+        "id": "s",
+        "name": "S",
+        "enabled": true,
+        "trigger": { "kind": "change", "tag": "level" },
+        "actions": [{ "kind": "if", "expression": "pump", "do": [] }]
+      },
+      "S: invalid action list"
+    ],
+    [
+      {
+        "id": "s",
+        "name": "S",
+        "enabled": true,
+        "trigger": { "kind": "change", "tag": "level" },
+        "actions": []
+      },
+      "S: add at least one action"
+    ]
+  ]
+}

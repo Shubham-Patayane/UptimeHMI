@@ -1,0 +1,108 @@
+.plc-list {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.plc-list h4 {
+  margin: 0;
+  font-size: 13px;
+}
+.plc-list .row {
+  align-items: end;
+}
+.plc-list .row-table {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.plc-rows {
+  grid-template-columns:
+    minmax(0, 4fr) minmax(0, 3fr) max-content minmax(0, max-content) max-content
+    max-content;
+}
+.plc-rows .row-line:not(.row-head) {
+  min-height: 54px;
+}
+.plc-title {
+  display: grid;
+  gap: 2px;
+}
+.plc-title b {
+  font-size: 14px;
+}
+.plc-title b + .mono {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+/* The settings of one PLC, right below its row. */
+.plc-settings {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 18px;
+  padding: 18px var(--card-x);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.plc-settings:last-child {
+  border-bottom: 0;
+}
+.plc-settings form:not(.plc-form) {
+  display: grid;
+  gap: 10px;
+}
+.plc-settings .row {
+  align-items: center;
+}
+.plc-settings h5 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.plc-settings .setting {
+  padding-inline: 0;
+}
+.plc-settings .setting + .row {
+  margin-top: 12px;
+}
+.plc-settings input:disabled {
+  opacity: 0.6;
+}
+.plc-settings .plc-form {
+  background: var(--panel);
+}
+@container rows (max-width: 820px) {
+  .plc-rows {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .plc-rows .row-line > * {
+    grid-column: 1 / -1;
+  }
+  .plc-rows .row-line > .plc-title {
+    grid-column: 1;
+  }
+  .plc-rows .row-line > :last-child {
+    grid-area: 1 / 2;
+  }
+  .plc-cell::before {
+    content: attr(data-label) ": ";
+    color: var(--muted);
+  }
+}
+@container rows (max-width: 560px) {
+  .plc-settings .ua-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Which of several PLCs the lists below it work on. */
+.plc-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 12px var(--card-x);
+}
+.plc-pick select {
+  flex: 0 1 420px;
+  min-width: 0;
+}

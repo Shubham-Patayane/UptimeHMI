@@ -1,0 +1,63 @@
+/* The help line, the empty page and the dialogs. */
+.project-help {
+  display: flex;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 25px;
+}
+.project-help svg {
+  margin-top: 2px;
+}
+.projects .card.empty {
+  padding: 48px 20px;
+}
+.projects .empty svg {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+.projects dialog {
+  width: min(440px, 94%);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--panel);
+  color: inherit;
+}
+.projects dialog::backdrop {
+  background: #0a162b77;
+}
+.projects dialog h3 {
+  font-size: 19px;
+}
+.projects dialog label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.projects dialog input {
+  min-width: 0;
+  font-weight: 400;
+  font-size: 14px;
+  padding: 10px;
+}
+.projects dialog small {
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.projects dialog p {
+  font-size: 13px;
+}
+.projects dialog .remove,
+.projects dialog .remove:enabled:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+.projects dialog code {
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+}
