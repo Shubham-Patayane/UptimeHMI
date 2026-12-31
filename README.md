@@ -109,7 +109,7 @@ The **Control room** shows how every project on the server ran in the last 24 ho
 | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | ![Operator screen of a hot water plant](docs/images/hot-water-overview.png)              | ![Controls of the plant](docs/images/hot-water-controls.png)                             |
 | **Live screens**, also on tablets and phones                                             | **Controls** that write to the PLC                                                       |
-| ![Dashboard with the tank level, the heat pump controls, temperatures and alarms](docs/images/hot-water-dashboard.png) | ![Reports page with a daily report](docs/images/reports.png) |
+| ![Dashboard with the tank temperature trend, the heat pump, the tank, the heating loop, the settings and the alarms](docs/images/hot-water-dashboard.png) | ![Reports page with a daily report](docs/images/reports.png) |
 | **Dashboards** that bring values and controls together                                   | **Reports** on a schedule or when you need one                                           |
 | ![Trends page with three temperatures](docs/images/trends.png)                           | ![Alarms page with an active alarm](docs/images/alarms.png)                              |
 | **Trends and history**, with data logging to files                                       | **Alarms** with acknowledgement, shelving, email and webhooks                            |
