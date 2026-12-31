@@ -140,7 +140,7 @@ This is all it holds, and the page shows the next message word for word:
 | Field | Example | Meaning |
 | --- | --- | --- |
 | `id` | `9f2c…` | A random number made on this server. It says nothing about you. |
-| `version` | `0.1.0b1` | The version of UptimeHMI |
+| `version` | `0.1.0b2` | The version of UptimeHMI |
 | `days` | `2026-12-31`, `1440` | How many minutes the server ran on each day (UTC) |
 
 - Projects, tags, PLCs, users, names and addresses are never sent. As with every internet connection, the receiver sees your public IP address. It uses it only to limit the number of messages and does not store it.

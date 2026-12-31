@@ -232,19 +232,22 @@ def test_key_values_are_stat_cards_with_sparklines():
             assert not [w for w in cards if {"valueSize", "decimals", "font"} & w["style"].keys()]
 
 
-def test_hot_water_dashboard_shows_the_dashboard_looks():
+def test_hot_water_dashboard_follows_the_heat():
     layout = parse_project(plant_demo.hot_water())["layout"]
     assert "theme" not in layout
     widgets = next(page for page in layout["pages"] if page["id"] == "dashboard")["widgets"]
-    styles = {w["id"]: w["style"] for w in widgets}
-    assert styles["dash-hp-state"]["variant"] == "pill"
-    assert len([s for s in styles.values() if s["variant"] == "tile" and s.get("icon")]) == 4
-    assert [w["id"] for w in widgets if w["kind"] == "button" and w["style"].get("filled")] == [
-        "dash-boost"
-    ]
+    trend = next(w for w in widgets if w["kind"] == "trend")
+    assert trend["tag"] == "ua_TankTemp"
+    assert trend["w"] * trend["h"] == max(w["w"] * w["h"] for w in widgets)
+    frames = sorted((w for w in widgets if w["id"].startswith("dash-frame-")), key=lambda w: w["x"])
+    assert [w["label"] for w in frames] == ["Heat pump", "Buffer tank", "Heating loop", "Settings"]
     kinds = {w["id"]: w["kind"] for w in widgets}
-    assert (kinds["dash-setpoint"], kinds["dash-preset"]) == ("stepper", "recipe")
-    assert {"tank", "gauge", "slider", "barchart", "led", "alarmlist"} <= set(kinds.values())
+    assert {wid: kinds[wid] for wid in ("dash-setpoint", "dash-circ-speed", "dash-preset")} == {
+        "dash-setpoint": "setpoint",
+        "dash-circ-speed": "slider",
+        "dash-preset": "recipe",
+    }
+    assert {"tank", "led", "toggle", "alarmlist"} <= set(kinds.values())
 
 
 def test_demo_controls_use_the_new_inputs():

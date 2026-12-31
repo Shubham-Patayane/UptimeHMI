@@ -1,6 +1,6 @@
 [project]
 name = "uptimehmi"
-version = "0.1.0b1"
+version = "0.1.0b2"
 description = "Local-first browser HMI station"
 license = "AGPL-3.0-or-later"
 readme = "README.md"
