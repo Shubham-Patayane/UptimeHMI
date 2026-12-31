@@ -25,6 +25,7 @@ export class Line {
     this.server = this.run(["-c", program], {
       UPTIME_HMI_PROJECTS_PORT: new URL(standbyUrl).port,
       UPTIME_HMI_DEMO_PROJECT: "0",
+      UPTIME_HMI_USAGE_PING: "0",
     });
     const api = await request.newContext({ baseURL: standbyUrl });
     for (let tries = 0; ; tries++) {

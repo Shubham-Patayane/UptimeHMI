@@ -56,7 +56,7 @@ def test_the_page_is_complete():
     html = page()
     assert "/* style */" not in html and "/* scripts */" not in html
     assert "--primary" in html and "function askToLeave" in html
-    assert len(SCRIPTS) == 5
+    assert len(SCRIPTS) == 6
 
 
 def test_a_server_without_settings_does_not_start(panel):

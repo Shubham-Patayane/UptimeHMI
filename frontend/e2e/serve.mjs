@@ -44,7 +44,12 @@ mkdirSync(folder, { recursive: true });
 const clean = Object.entries(process.env).filter(([key]) => !key.startsWith("UPTIME_HMI_"));
 const child = spawn(program, [], {
   cwd: folder,
-  env: { ...Object.fromEntries(clean), ...server.env, PYTHONUNBUFFERED: "1" },
+  env: {
+    ...Object.fromEntries(clean),
+    UPTIME_HMI_USAGE_PING: "0",
+    ...server.env,
+    PYTHONUNBUFFERED: "1",
+  },
   stdio: "inherit",
 });
 child.on("exit", (code) => process.exit(code ?? 1));

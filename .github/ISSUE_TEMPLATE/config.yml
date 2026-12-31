@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question or idea
+    url: https://github.com/UptimeHMI/UptimeHMI/discussions
+    about: Ask how something works, or suggest something new.
+  - name: Security problem
+    url: https://github.com/UptimeHMI/UptimeHMI/security/advisories/new
+    about: Report it in private, so it can be fixed before others know.

@@ -282,6 +282,7 @@ def main() -> None:
             env={
                 **os.environ,
                 "PYTHONPATH": str(ROOT / "backend"),
+                "UPTIME_HMI_USAGE_PING": "0",
                 "UPTIME_HMI_PROJECTS_PORT": str(web),
                 "UPTIME_HMI_PROJECT_ENDPOINTS": json.dumps(dict.fromkeys(ids, endpoint)),
             },

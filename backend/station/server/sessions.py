@@ -22,6 +22,11 @@ def can_engineer(user: Mapping[str, Any]) -> bool:
     return user["role"] in ("engineer", "admin")
 
 
+def is_admin(user: Mapping[str, Any]) -> bool:
+    """An administrator, or the person at a server without accounts."""
+    return user["role"] == "admin" or bool(user.get("local"))
+
+
 @dataclass(frozen=True)
 class Identity:
     user: dict[str, Any]
@@ -102,6 +107,13 @@ class Sessions:
         if user is None:
             raise Reply(401, "Sign in required")
         return Identity(user, lambda: self.user(token) is not None)
+
+    def administrator(self, request: Request) -> Identity:
+        """An admin, or the local engineer of a server without users."""
+        identity = self.identify(request)
+        if not is_admin(identity.user):
+            raise Reply(403, "Admin access required")
+        return identity
 
     def _record(self, event: str, request: Request, user: str | None, role: str | None) -> None:
         if self.record:

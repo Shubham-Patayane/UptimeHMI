@@ -3,7 +3,9 @@ import type { User } from "@uptimehmi/model/protocol.ts";
 import { ControlRoom } from "../../features/projects/ControlRoom.tsx";
 import { silentPlcs } from "../../features/projects/map/mapParts.ts";
 import { SystemMap } from "../../features/projects/map/SystemMap.tsx";
+import { ProblemReport } from "../../features/projects/ProblemReport.tsx";
 import { SignInLog } from "../../features/projects/SignInLog.tsx";
+import { UsagePing } from "../../features/projects/UsagePing.tsx";
 import { useProjects } from "../../features/projects/useProjects.ts";
 import { UsersPanel } from "../../features/projects/UsersPanel.tsx";
 import { t, type Lang } from "../../i18n.ts";
@@ -74,6 +76,8 @@ export function ServerShell({ user, lang, expire, actions, onSignOut }: Props) {
           )}
           {page === "users" && <UsersPanel title={title} text={text} user={user} expire={expire} />}
           {page === "sign-ins" && <SignInLog title={title} text={text} expire={expire} />}
+          {page === "usage-ping" && <UsagePing title={title} text={text} expire={expire} />}
+          {page === "problem-report" && <ProblemReport title={title} text={text} />}
         </main>
       </div>
     </div>

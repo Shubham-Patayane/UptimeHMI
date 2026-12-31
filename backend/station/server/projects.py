@@ -30,11 +30,13 @@ from station.server.config import ROLES, Account, valid_account_name
 from station.server.forward import bridge, forward
 from station.server.manager import Manager
 from station.server.plc_access import install_plc_access
+from station.server.problem_report import install_problem_report
 from station.server.project_folder import install_project_folders
 from station.server.replies import Json, Reply, json_body, redirect
 from station.server.sessions import Identity, Sessions, can_engineer
 from station.server.signin_log import install_signin_log
 from station.server.tag_share import install_tag_share
+from station.server.usage_ping import UsagePing, install_usage_ping
 from station.server.web import asset_route, client_file
 from station.server.worker_link import NotRunning
 from station.sync.config import is_safe_id
@@ -77,10 +79,13 @@ def create_projects_app(
     endpoints: str | None = None,
     accounts_file: Path | None = None,
     resume: bool = True,
+    ping_url: str | None = None,
 ) -> FastAPI:
-    """`resume` starts the projects that ran when the server last stopped."""
+    """`resume` starts the projects that ran when the server last stopped. Without a `ping_url` the
+    server sends no usage ping."""
     manager = Manager(directory, endpoints)
     sessions = Sessions(accounts, tls, managed=True)
+    ping = UsagePing(Path(directory).parent / "usage-ping.json", ping_url)
 
     @asynccontextmanager
     async def lifetime(_: FastAPI) -> AsyncIterator[None]:
@@ -89,11 +94,13 @@ def create_projects_app(
         app.state.log_cover.start()
         manager.folders.start()
         manager.uptime.start()
+        ping.start()
         app.state.tag_share.start()
         try:
             yield
         finally:
             manager.closing_soon = True
+            await ping.stop()
             await app.state.tag_share.stop()
             await manager.folders.stop()
             await manager.uptime.stop()
@@ -140,6 +147,8 @@ def create_projects_app(
     install_project_folders(app, manager, sessions)
     hosts.shared_tags = install_tag_share(app, manager, sessions).delivered.get
     install_signin_log(app, Path(directory).parent / "sign-ins", sessions)
+    install_usage_ping(app, ping, sessions)
+    install_problem_report(app, Path(directory).parent.parent, manager, sessions)
     manager.record = sessions.record
 
     @app.api_route("/api/projects", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])
@@ -155,12 +164,6 @@ def create_projects_app(
         if request.method != "POST":
             raise Reply(405, "Method not allowed")
         return await administer(manager, request, identity.valid, identity.user)
-
-    def administrator(request: Request) -> Identity:
-        identity = sessions.identify(request)
-        if identity.user["role"] != "admin" and not identity.user.get("local"):
-            raise Reply(403, "Admin access required")
-        return identity
 
     def listing() -> list[dict[str, Any]]:
         return [
@@ -182,12 +185,12 @@ def create_projects_app(
 
     @app.get("/api/accounts")
     async def list_accounts(request: Request) -> Response:
-        administrator(request)
+        sessions.administrator(request)
         return Json(listing())
 
     @app.post("/api/accounts")
     async def save_account(request: Request) -> Response:
-        identity = administrator(request)
+        identity = sessions.administrator(request)
         body = await json_body(request)
         current = writable(identity)
         name, role = wire.field(body, "name"), wire.field(body, "role")
@@ -220,7 +223,7 @@ def create_projects_app(
 
     @app.delete("/api/accounts/{name}")
     async def delete_account(name: str, request: Request) -> Response:
-        identity = administrator(request)
+        identity = sessions.administrator(request)
         current = writable(identity)
         if name not in current:
             raise Reply(404, "Unknown account")

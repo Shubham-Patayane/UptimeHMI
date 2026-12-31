@@ -8,11 +8,6 @@ from station.server.replies import Reply
 from station.server.sessions import Sessions, can_engineer
 
 
-def is_admin(user: dict[str, Any]) -> bool:
-    """An administrator, or the person at a server without accounts."""
-    return user["role"] == "admin" or bool(user.get("local"))
-
-
 def project_engineer(
     request: Request, sessions: Sessions, manager: Any, project: str
 ) -> dict[str, Any]:

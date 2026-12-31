@@ -16,6 +16,7 @@
           <h1>UptimeHMI</h1>
           <p>What this PC runs. The screens open in your browser</p>
         </div>
+        <button type="button" id="problem">Report a problem</button>
         <button type="button" id="logs">Open logs folder</button>
       </header>
       <p id="notice" class="problem" role="alert" hidden></p>
@@ -54,6 +55,7 @@
             <label>Password again
               <input name="confirm" type="password" autocomplete="new-password" required />
             </label>
+            <p class="about wide">When it starts and every 2 hours, the server sends its version and running time to the UptimeHMI project, under a random ID. An administrator can turn this off on the Usage ping page</p>
             <div class="actions wide">
               <button type="submit" class="primary">Create and start</button>
               <button type="button" class="cancel">Cancel</button>
@@ -166,6 +168,17 @@
         <div class="waiting"></div>
       </article>
     </template>
+
+    <dialog id="report">
+      <h2>Report a problem</h2>
+      <p>The report is a ZIP file with the version, the state of this PC's parts and their logs. Passwords, keys, addresses and the names of users, PCs and projects are replaced. Look through it, then add it to a problem on GitHub. Everybody can read it there</p>
+      <p class="said" role="status"></p>
+      <div class="actions">
+        <button type="button" class="primary save">Save report…</button>
+        <button type="button" class="issue">Report on GitHub</button>
+        <button type="button" class="close">Close</button>
+      </div>
+    </dialog>
 
     <dialog id="leave">
       <h2>Something is still running</h2>

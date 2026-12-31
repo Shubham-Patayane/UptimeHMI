@@ -3,7 +3,7 @@
 from pathlib import Path
 
 _HERE = Path(__file__).parent
-SCRIPTS = ("tools.js", "server.js", "client.js", "plcs.js", "main.js")
+SCRIPTS = ("tools.js", "server.js", "client.js", "plcs.js", "report.js", "main.js")
 
 
 def page() -> str:

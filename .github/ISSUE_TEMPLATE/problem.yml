@@ -1,0 +1,46 @@
+name: Problem
+description: Something in UptimeHMI does not work as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everybody can read this page.** Leave out passwords and anything about your plant that is not public.
+        For a security problem, use [a private report](https://github.com/UptimeHMI/UptimeHMI/security/advisories/new) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: You find it at the bottom of the side menu.
+      placeholder: 0.1.0b1
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where does it happen?
+      options:
+        - Start window
+        - Server and sign-in
+        - Client PC
+        - PLC connection
+        - Screen designer
+        - Operator screens
+        - Alarms, trends, reports or data logging
+        - Sequences, logic or scripts
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Problem report
+      description: |
+        Create it in the start window or on the **Problem report** page of the server. Look through the ZIP file first, then drag it here.

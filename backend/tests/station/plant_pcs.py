@@ -132,6 +132,7 @@ class Plant:
             program,
             cwd=self.server_folder,
             log=self.root / "server.log",
+            UPTIME_HMI_USAGE_PING="0",
             UPTIME_HMI_PROJECTS_PORT=self.origin.rsplit(":", 1)[1],
             UPTIME_HMI_PROJECT_ENDPOINTS=json.dumps(
                 {PROJECT: f"opc.tcp://127.0.0.1:{self.plc_port}/uptimehmi"}

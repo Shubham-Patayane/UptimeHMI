@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect } from "react";
 import { Download, RefreshCw, Trash2 } from "lucide-react";
 import { stamp } from "@uptimehmi/model/time.ts";
-import { api, SignedOut } from "@uptimehmi/station-client/connection.ts";
+import { api } from "@uptimehmi/station-client/connection.ts";
 import { Empty } from "../../components/Empty.tsx";
 import { ErrorText } from "../../components/ErrorText.tsx";
 import { PageTitle, type PageName } from "../../components/PageTitle.tsx";
+import { useServerData } from "./useServerData.ts";
 
 type Entry = {
   at: string;
@@ -33,20 +34,7 @@ const size = (bytes: number) =>
 
 /** Who signed in and out. Only admins get to see it, and the server checks that too. */
 export function SignInLog({ title, text, expire }: PageName & { expire: () => void }) {
-  const [log, setLog] = useState<Log>();
-  const [error, setError] = useState("");
-  const run = useCallback(
-    async (work: Promise<Log>) => {
-      try {
-        setLog(await work);
-        setError("");
-      } catch (e) {
-        if (e instanceof SignedOut) expire();
-        else setError((e as Error).message);
-      }
-    },
-    [expire],
-  );
+  const { data: log, error, run } = useServerData<Log>(expire);
   const open = useCallback(
     (file = "") => run(api<Log>(`sign-ins${file && `?file=${file}`}`)),
     [run],
