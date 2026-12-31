@@ -116,6 +116,7 @@ Source checkouts store runtime data under `./data` (and `./server`, `./client` w
   simulated-plcs.json                   # Who may connect to the start window's simulated PLCs
   data/
     sign-ins/                           # Sign-in log, a new file every 5 MB
+    usage-ping.json                     # Usage ping: on or off, random ID, minutes not sent yet
     accounts.json                       # Users created on the page of a server started without the launcher
     station.sqlite                      # Standalone station DB (or data/stations/<id>/station.sqlite)
     hub.sqlite                          # Hub monitor DB (uptimehmi-hub)

@@ -119,6 +119,21 @@ Registered on `uptimehmi-projects` by `signin_log.install_signin_log()`. The loc
 | `GET` | `/api/sign-ins/{name}` | Admin | Downloads one file (JSON Lines). |
 | `DELETE` | `/api/sign-ins/{name}` | Admin | Deletes one file, logs that, and returns the same as `GET /api/sign-ins`. |
 
+### Usage ping
+
+Registered on `uptimehmi-projects` by `usage_ping.install_usage_ping()`. See [Usage ping](../guide/administration.md#usage-ping).
+
+| Method | Path | Min role | Request / Response |
+|---|---|---|---|
+| `GET` | `/api/usage-ping` | Admin (or local) | `{ "enabled", "available", "sentAt", "next" }`. `next` is the next message word for word, `null` while it is off. `available` is `false` with `UPTIME_HMI_USAGE_PING=0`. |
+| `POST` | `/api/usage-ping` | Admin (or local) | Body: `{ "enabled": boolean }`. Returns the same as `GET`. |
+
+### Problem report
+
+| Method | Path | Min role | Request / Response |
+|---|---|---|---|
+| `GET` | `/api/problem-report` | Admin (or local) | A ZIP file with `report.txt` and `logs/*.log`, without private data. See [Problem report](../guide/administration.md#problem-report). |
+
 ### PLC addresses and certificates
 
 Registered on `uptimehmi-projects` by `plc_access.install_plc_access()`. Fingerprints are SHA-256 with colons.

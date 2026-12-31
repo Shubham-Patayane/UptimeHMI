@@ -33,6 +33,8 @@ Every server needs only a browser on the panel PCs. Client mode adds data loggin
 
 ### Server
 
+![The UptimeHMI start window with the Server card, the Client card and the simulated PLCs](../images/start-window.png)
+
 1. On the server PC, open **UptimeHMI** and select **Set up a server** on the **Server** card.
 2. Fill in:
    - **Reachable at**: the address of the network card on the plant network. Clients connect to it. **Only this PC** keeps the server private.
@@ -129,6 +131,39 @@ The **Sign-in log** is a page of its own in the side menu of `/projects`. It lis
 
 Anybody who can open the `data/` folder in Windows can read and delete these files too. Give only administrators access to it.
 
+### Usage ping
+
+When it starts and every 2 hours, the server sends a short message to the UptimeHMI project at `https://ping.uptimehmi.com/v1`. It shows us how many servers run UptimeHMI and which versions they use. **It is on by default, and an admin can turn it off** on the **Usage ping** page in the side menu of `/projects`.
+
+This is all it holds, and the page shows the next message word for word:
+
+| Field | Example | Meaning |
+| --- | --- | --- |
+| `id` | `9f2c…` | A random number made on this server. It says nothing about you. |
+| `version` | `0.1.0b1` | The version of UptimeHMI |
+| `days` | `2026-12-31`, `1440` | How many minutes the server ran on each day (UTC) |
+
+- Projects, tags, PLCs, users, names and addresses are never sent. As with every internet connection, the receiver sees your public IP address. It uses it only to limit the number of messages and does not store it.
+- The first message goes out when the server starts for the first time. After a restart the next one waits until 2 hours have passed since the last.
+- Without internet the minutes stay in `data/usage-ping.json`, for up to 90 days with running time, and are sent when a connection is there. A missing connection changes nothing else.
+- Turning it off deletes the ID and everything that was not sent yet. Nothing is counted while it is off.
+- To keep even the first message from being sent, set `UPTIME_HMI_USAGE_PING=0`.
+- Only the server sends it. Client PCs and standalone stations do not.
+
+The receiver is open source too, in `deploy/ping/`. It deletes the data after 400 days.
+
+### Problem report
+
+When something does not work, a problem report helps us find out why. It is a ZIP file with the version, the state of the server and its projects, and the last part of each file in `logs/`. UptimeHMI only saves it on your PC. **Nothing is sent by itself.**
+
+1. Open the **Problem report** page of the server and select **Download report**. If the server does not start, select **Report a problem** in the start window instead.
+2. Open the ZIP file and look through it.
+3. Select **Report on GitHub**, describe the problem and drag the file into it. You need a GitHub account, and everybody can read what you write there.
+
+Passwords, keys and certificates are left out. Addresses, folders, and the names of users, PCs and projects that the server knows are replaced: the same user is `user-1` everywhere. Other text stays, such as tag names or what a script wrote to the log. That is why step 2 matters.
+
+A server that was started without the start window writes no log files. Its report then holds only the state.
+
 ### Project restrictions
 
 An account with a **Projects** list can open only those projects, and gets its role only there. Restricted users cannot use the `/projects` page; they see their assigned panel links instead. Give them their panel URLs, such as `https://192.168.10.20:4188/projects/line-01/#screens`. A URL alone grants no access.
@@ -174,8 +209,14 @@ Additional conditions apply: commands need an online station; publishing alarm r
 | **Control room** | The projects and how they ran in the last 24 hours. Open, design, start, stop and delete them. |
 | **Users & roles** | The accounts. For admins, and for everybody on the server PC while sign-in is off. |
 | **Sign-in log** | Who signed in and out. For admins. |
+| **Usage ping** | What the server tells the UptimeHMI project, and the switch to turn that off. For admins, and for everybody on the server PC while sign-in is off. |
+| **Problem report** | A file to send along when something does not work. For the same people as the usage ping. |
 
 On the **System map** a green line works, a red one leads to something that does not answer, and a grey one is not in use. The menu shows the number of silent PLCs beside **System map**. Point at a project to bring out its lines. Select a running project to open its panel, or a PLC to open **PLC connection**. A small window lists the same boxes without the lines.
+
+![System map with one PLC that does not answer](../images/system-map-alert.png)
+
+![Control room](../images/control-room.png)
 
 The **Control room** says in one sentence how your projects are and lists them, those with a problem first. Use **Find a project** to shorten the list.
 
@@ -300,6 +341,7 @@ Paths are relative to the UptimeHMI home folder: the repository root when you ru
 | `data/projects/.uptime.json` | How each project ran in the last 24 hours, for the bars in the Control room |
 | `data/station.sqlite`, `data/opc-client/` | Standalone station |
 | `data/sign-ins/` | [Sign-in log](#sign-in-log) |
+| `data/usage-ping.json` | [Usage ping](#usage-ping): whether it is on, its random ID and what was not sent yet |
 | `data/accounts.json` | Users and passwords of a server started without the launcher |
 | `data/opc-demo-heating/` | Simulated PLC certificates |
 | `server/server.json`, `server/tls/` | Launcher server settings, accounts and HTTPS identity |

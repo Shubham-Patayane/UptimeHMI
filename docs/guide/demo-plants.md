@@ -57,6 +57,8 @@ A new installation already has this project: on its very first start the server 
 
 ## Hot water and heat pump
 
+![Hot water plant overview](../images/hot-water-overview.png)
+
 A heat pump charges a 200 L buffer tank. A circulation pump drives a heating loop, an immersion heater can boost the tank and a make-up valve tops it up. Tap water draws follow a daily profile with morning and evening peaks, plus random showers.
 
 ### PLC nodes
@@ -104,6 +106,10 @@ A heat pump charges a 200 L buffer tank. A circulation pump drives a heating loo
 - **Controls:** compact rows for every writable node in a heat pump and tank panel (enable, tank setpoint, a hysteresis stepper in 0.5 K steps, immersion enable, automatic make-up) and a circulation panel (pump command, speed slider, a **Speed preset** segmented control for Off, 40, 60, 80 and 100 %, loop flow and return readings). Setpoints and steppers include the touch keypad. A feedback panel repeats the run states and shows tank temperature, level, supply and COP.
 - **Trends:** tank temperature and loop flow (15 min), return temperature and heat pump output (60 min).
 - **Alarms:** an alarm list of active alarms.
+
+![Dashboard of the demo plant](../images/hot-water-dashboard.png)
+
+![Hot water plant controls](../images/hot-water-controls.png)
 
 ### Alarms
 

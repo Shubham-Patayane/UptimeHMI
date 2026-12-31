@@ -100,6 +100,7 @@ Internal per-project worker spawned by `uptimehmi-projects`. Reads `UPTIME_HMI_W
 | `UPTIME_HMI_PROJECT_ENDPOINTS` | `projects` | `"{}"` | JSON object mapping `project_id` to an approved `opc.tcp://` endpoint URL, in addition to the addresses allowed on the **PLC connection** page. |
 | `UPTIME_HMI_RESUME_PROJECTS` | `projects` | `1` | `0` leaves every project stopped after a server restart instead of starting those that ran. |
 | `UPTIME_HMI_DEMO_PROJECT` | `projects` | `1` | `0` starts a new installation without the [demo project](../guide/demo-plants.md). |
+| `UPTIME_HMI_USAGE_PING` | `projects` | `1` | `0` keeps the [usage ping](../guide/administration.md#usage-ping) off. The page can then not turn it on. |
 | `UPTIME_HMI_STATION_ID` | `station` | Unset | Safe ID (`[a-z0-9][a-z0-9_-]{0,39}`, no Windows device names). Moves DB to `data/stations/<id>/station.sqlite` and enables hub sync. |
 | `UPTIME_HMI_HUB_URL` | `station` | Unset | Canonical bare HTTPS origin of `uptimehmi-hub` (HTTP allowed only for `127.0.0.1`). |
 | `UPTIME_HMI_STATION_TOKEN` | `station` | Unset | 32–128 character Bearer token matching the hub's `UPTIME_HMI_HUB_TOKENS` entry for `UPTIME_HMI_STATION_ID`. |

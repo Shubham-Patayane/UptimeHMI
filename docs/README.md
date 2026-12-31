@@ -55,6 +55,21 @@ UptimeHMI is an HMI in the browser for PLCs with OPC UA or Modbus TCP. One serve
 | [Your plant projects](PROJECT-CONTENT.md)     | What you build with UptimeHMI is yours                                    |
 | [Contributing](../CONTRIBUTING.md)            | Rules you accept by opening a pull request                                |
 
+## Screenshots
+
+|                                                      |                                         |
+| ---------------------------------------------------- | --------------------------------------- |
+| ![System map](images/system-map.png)                 | ![Server off](images/server-off.png)    |
+| System map of a server                               | The main PC while the server is off     |
+| ![Hot water overview](images/hot-water-overview.png) | ![Screen designer](images/designer.png) |
+| Hot water plant overview                             | Screen designer                         |
+| ![Control room](images/control-room.png)             | ![Alarms](images/alarms.png)            |
+| Control room                                         | Alarms                                  |
+| ![Dashboard](images/hot-water-dashboard.png)         | ![Plant controls](images/hot-water-controls.png) |
+| Dashboard of the demo plant                          | Controls that write to the PLC          |
+| ![Reports](images/reports.png)                       | ![Trends](images/trends.png)            |
+| Reports                                              | Multi-pen trends                        |
+
 ## Conventions
 
 - Interface labels appear in **bold**, exactly as on screen.

@@ -86,6 +86,8 @@ On its very first start, the projects server adds the demo project **Hot water &
 
 7. **Connect the PLC.** In the panel, open **PLC connection** in the side rail and select **Connect**. The status changes to online, and the screens fill with live values.
 
+![The Control room with several projects](../images/control-room.png)
+
 > **Note**
 > Starting a project by hand never opens an OPC UA connection. Select **Connect** on **PLC connection** after every project start. Modbus devices connect by themselves.
 
@@ -110,6 +112,8 @@ uv run uptimehmi-app
 ```
 
 It opens the **UptimeHMI** start window, the only window of the app. It has a card for each part this PC can run: **Server**, **Client**, and the simulated **Heating plant** and **Modbus tank** PLCs. The simulated PLCs answer this PC only, unless you [open them to other PCs](demo-plants.md#connect-from-another-pc). The screens open in your browser. Each part writes its output to `logs/<part>.log` (**Open logs folder**). Closing the window stops everything started from it, so it asks first while something runs. Minimise it to keep everything running.
+
+![The UptimeHMI start window with the Server card, the Client card and the simulated PLCs](../images/start-window.png)
 
 For a shortcut, `uptimehmi-app --client` opens the window and connects to the last server by itself. Without a window you can run a server that is already set up with `uptimehmi-app --server`, and a simulated PLC with `uptimehmi-app --opc-demo heating` (or `--modbus-demo`).
 

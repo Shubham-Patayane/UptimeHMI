@@ -2,6 +2,8 @@
 
 This page is for engineers and administrators. It explains how alarm rules evaluate, how to create them, how acknowledgement, shelving and history behave, and how to send alarm notifications by email and webhook. For the operator's view of alarms, see [Operating the HMI](operating.md#alarms).
 
+![Alarms page with active alarms, rules and history](../images/alarms.png)
+
 ## Contents
 
 - [How alarms work](#how-alarms-work)
