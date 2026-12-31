@@ -14,6 +14,11 @@ REPOSITORY = PACKAGE.parents[1]
 FRONTEND = REPOSITORY / "frontend"
 
 
+def is_packaged() -> bool:
+    """Whether this is the packaged app, not a source checkout or an installed package."""
+    return bool(getattr(sys, "frozen", False)) or "__compiled__" in globals()
+
+
 def contract(name: str) -> Path:
     """Find a JSON contract that Python and TypeScript both read.
 

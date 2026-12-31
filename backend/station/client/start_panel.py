@@ -25,6 +25,7 @@ from station.client.session import ClientSession
 from station.client.simulated import SimulatedPlcs
 from station.client.start_page import page
 from station.storage.files import load_json
+from station.support.report import ISSUE_URL, file_name, problem_report
 
 _SERVER_START_SECONDS = 60
 
@@ -173,22 +174,23 @@ class StartPanel:
 
     def save_certificate(self) -> str | None:
         """Returns where the file was saved, or None when nothing was."""
-        import webview
-
         self._notice = ""
         try:
             content = self._client.certificate().read_bytes()
-            chosen = self._window.create_file_dialog(
-                webview.FileDialog.SAVE,
-                save_filename=f"uptimehmi-{os.environ.get('COMPUTERNAME', 'pc')}.der",
-            )
-            if not chosen:
-                return None
-            target = Path(chosen if isinstance(chosen, str) else chosen[0])
-            target.write_bytes(content)
+            return self._save(content, f"uptimehmi-{os.environ.get('COMPUTERNAME', 'pc')}.der")
         except OSError as error:
             self._notice = f"Cannot save the certificate: {error}"
             return None
+
+    def _save(self, content: bytes, name: str) -> str | None:
+        """Ask where to save a file, and save it there."""
+        import webview
+
+        chosen = self._window.create_file_dialog(webview.FileDialog.SAVE, save_filename=name)
+        if not chosen:
+            return None
+        target = Path(chosen if isinstance(chosen, str) else chosen[0])
+        target.write_bytes(content)
         return str(target)
 
     # --- simulated PLCs ----------------------------------------------------------------------
@@ -209,6 +211,23 @@ class StartPanel:
         self._logs.mkdir(parents=True, exist_ok=True)
         if sys.platform == "win32":
             os.startfile(self._logs)  # type: ignore[attr-defined]
+
+    def save_report(self) -> str | None:
+        """Save a problem report. Returns where, or None when nothing was saved."""
+        self._notice = ""
+        parts = []
+        for name, part in self.status()["parts"].items():
+            ended = "not started" if part["exit"] is None else f"ended with code {part['exit']}"
+            parts.append(f"Part {name}: {'running' if part['running'] else ended}")
+        try:
+            content = problem_report(self._base, addresses=pairing.lan_addresses(), parts=parts)
+            return self._save(content, file_name())
+        except OSError as error:
+            self._notice = f"Cannot save the report: {error}"
+            return None
+
+    def open_issue(self) -> None:
+        webbrowser.open(ISSUE_URL)
 
     def minimise(self) -> None:
         self._window.minimize()

@@ -1,10 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { LogOut, Pin, PinOff, type LucideIcon } from "lucide-react";
 import type { User } from "@uptimehmi/model/protocol.ts";
+import { VERSION } from "../links.ts";
 import "./rail.css";
-
-/** The version in pyproject.toml, filled in by vite.config.ts. */
-declare const __APP_VERSION__: string;
 
 type RailItem<Key extends string> = {
   key: Key;
@@ -92,7 +90,7 @@ export function RailFrame<Key extends string>({
           <span
             className="rail-avatar"
             aria-hidden="true"
-            title={mini ? `${user.name}, ${user.role} · v${__APP_VERSION__}` : undefined}
+            title={mini ? `${user.name}, ${user.role} · v${VERSION}` : undefined}
           >
             {user.name.slice(0, 1).toUpperCase()}
           </span>
@@ -100,7 +98,7 @@ export function RailFrame<Key extends string>({
             <strong>{user.name}</strong>
             <span>
               {user.role}
-              <small title={`UptimeHMI version ${__APP_VERSION__}`}>v{__APP_VERSION__}</small>
+              <small title={`UptimeHMI version ${VERSION}`}>v{VERSION}</small>
             </span>
           </div>
           {!user.local && (

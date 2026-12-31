@@ -61,6 +61,7 @@ def projects(accounts_file: Path | None = None) -> None:
     in the environment, `data/accounts.json` does."""
     from station.plant_demo.seed import first_start
     from station.server.projects import create_projects_app
+    from station.server.usage_ping import PING_URL
 
     _logging()
     sync_shared()
@@ -83,6 +84,7 @@ def projects(accounts_file: Path | None = None) -> None:
             endpoints=os.environ.get("UPTIME_HMI_PROJECT_ENDPOINTS"),
             accounts_file=accounts_file,
             resume=os.environ.get("UPTIME_HMI_RESUME_PROJECTS", "1") != "0",
+            ping_url=PING_URL if os.environ.get("UPTIME_HMI_USAGE_PING", "1") != "0" else None,
         )
     )
     scheme = "https" if config.tls else "http"
@@ -92,6 +94,10 @@ def projects(accounts_file: Path | None = None) -> None:
         if config.accounts
         else "Local engineer access · do not forward this port"
     )
+    if app.state.usage_ping.enabled:
+        print(
+            "Usage ping on: version and running time, every 2 hours. Turn it off under Usage ping"
+        )
     Service(app, config, before_exit=app.state.manager.end_streams).run()
 
 

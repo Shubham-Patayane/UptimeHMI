@@ -10,6 +10,7 @@ from typing import Any
 
 import httpx
 
+from station.paths import is_packaged
 from station.server.worker_link import Worker, _worker_environment
 
 _START_SECONDS = 30
@@ -26,10 +27,9 @@ async def start_worker(
     """The running process and its first status. `client_side` is a station on a client PC."""
     secret = secrets.token_hex(32)
     # A packaged app has no `-m`; it starts another copy of itself in worker mode.
-    is_packaged = getattr(sys, "frozen", False) or "__compiled__" in globals()
     command = (
         [sys.executable, "--worker"]
-        if is_packaged
+        if is_packaged()
         else [sys.executable, "-m", "station.server.worker"]
     )
     process = await asyncio.create_subprocess_exec(

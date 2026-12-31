@@ -12,9 +12,22 @@ const local: User = { name: "Local engineer", role: "engineer", local: true };
 
 describe("the pages of the server", () => {
   test("come in the same order for everybody, without those a person may not open", () => {
-    expect(pagesFor(admin)).toEqual(["map", "control-room", "users", "sign-ins"]);
+    expect(pagesFor(admin)).toEqual([
+      "map",
+      "control-room",
+      "users",
+      "sign-ins",
+      "usage-ping",
+      "problem-report",
+    ]);
     expect(pagesFor(engineer)).toEqual(["map", "control-room"]);
-    expect(pagesFor(local)).toEqual(["map", "control-room", "users"]);
+    expect(pagesFor(local)).toEqual([
+      "map",
+      "control-room",
+      "users",
+      "usage-ping",
+      "problem-report",
+    ]);
   });
 
   test("the system map opens first, and in place of a page that is not allowed", () => {

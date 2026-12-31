@@ -1,4 +1,4 @@
-import { LayoutGrid, ScrollText, Users, Waypoints } from "lucide-react";
+import { Activity, Bug, LayoutGrid, ScrollText, Users, Waypoints } from "lucide-react";
 import type { User } from "@uptimehmi/model/protocol.ts";
 
 /** The pages of the server, by their address after the #. The first one opens by itself. */
@@ -7,13 +7,18 @@ export const serverPages = {
   "control-room": ["controlRoom", LayoutGrid, "The projects that run on this server."],
   users: ["usersRoles", Users, "Who may sign in to this server and what they may do."],
   "sign-ins": ["signInLog", ScrollText, "Who signed in and out, and from where."],
+  "usage-ping": ["usagePing", Activity, "What this server tells the UptimeHMI project."],
+  "problem-report": ["problemReport", Bug, "What to send along when something does not work."],
 } as const;
 
 export type ServerPage = keyof typeof serverPages;
 
-/** Only admins manage users. The log needs an account, as the server without users keeps none. */
+/** Pages for admins, and for the local engineer of a server without users. */
+const forAdmins: ServerPage[] = ["users", "usage-ping", "problem-report"];
+
+/** The log needs an account, as the server without users keeps none. */
 const mayOpen = (page: ServerPage, user: User) =>
-  page === "users"
+  forAdmins.includes(page)
     ? user.role === "admin" || !!user.local
     : page === "sign-ins"
       ? user.role === "admin"

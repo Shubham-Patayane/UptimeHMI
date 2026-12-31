@@ -1,0 +1,21 @@
+{
+  "name": "uptimehmi-ping",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "ping.uptimehmi.com", "custom_domain": true }],
+  // No request logs: they would hold the addresses of the senders.
+  "observability": { "enabled": false },
+  "triggers": { "crons": ["17 3 * * *"] },
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "4188", "simple": { "limit": 20, "period": 60 } }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "uptimehmi-ping",
+      "database_id": "e96de2de-7c3e-44fb-b301-8cfb09315e77"
+    }
+  ]
+}

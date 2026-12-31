@@ -141,7 +141,7 @@ def wait_for(check: Callable[[], Any], timeout: float = 5, interval: float = 0.0
         try:
             check()
             return
-        except AssertionError:
+        except AssertionError, PermissionError:  # Windows refuses to read a file being replaced.
             if time.monotonic() > deadline:
                 raise
             time.sleep(interval)

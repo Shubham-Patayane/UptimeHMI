@@ -6,6 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from station.paths import is_packaged
+
 TITLE = "UptimeHMI"
 ICON = Path(__file__).parent / "uptime_hmi.ico"
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -15,14 +17,14 @@ def home() -> Path:
     """Source checkouts keep using ./data; the packaged app stores data per Windows user."""
     if os.environ.get("UPTIME_HMI_HOME"):
         return Path(os.environ["UPTIME_HMI_HOME"])
-    if getattr(sys, "frozen", False) or "__compiled__" in globals():
+    if is_packaged():
         return Path(os.environ.get("LOCALAPPDATA", Path.home())) / "UptimeHmi"
     return Path.cwd()
 
 
 def command(*args: str) -> list[str]:
     """Run this program again in another mode; a packaged executable has no `python -m`."""
-    if getattr(sys, "frozen", False) or "__compiled__" in globals():
+    if is_packaged():
         return [sys.executable, *args]
     return [sys.executable, "-m", "station.client.launcher", *args]
 

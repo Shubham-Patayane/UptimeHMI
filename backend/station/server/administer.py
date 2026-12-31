@@ -7,8 +7,8 @@ from fastapi import Request
 from fastapi.responses import Response
 
 from station.core import wire
-from station.server.access import is_admin
 from station.server.replies import Json, Reply, json_body
+from station.server.sessions import is_admin
 from station.sync.config import is_safe_id
 
 log = logging.getLogger("uptime_hmi")

@@ -1,6 +1,6 @@
 # Publish a release when a version tag on main is pushed: the Windows exe, the Docker image, and checksums.
 #
-#   1. Set the version in pyproject.toml, then merge it to main.
+#   1. Set the version in pyproject.toml and backend/station/version.py, then merge it to main.
 #   2. git tag v0.1.0 && git push origin v0.1.0
 #
 # The tag must be "v" plus the version in pyproject.toml. A version such as 0.2.0rc1 becomes a pre-release.

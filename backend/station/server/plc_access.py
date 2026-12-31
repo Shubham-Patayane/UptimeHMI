@@ -27,9 +27,9 @@ from station.opc import identity, plc_certificates
 from station.opc.certs import _first_certificate, certificates, fingerprint
 from station.opc.mapping import DEMO_ENDPOINTS, endpoint_url, source_endpoints
 from station.opc.session import try_plc
-from station.server.access import is_admin, project_engineer
+from station.server.access import project_engineer
 from station.server.replies import Json, Reply, json_body
-from station.server.sessions import Sessions
+from station.server.sessions import Sessions, is_admin
 from station.storage.audit import append_entries
 
 log = logging.getLogger("uptime_hmi")

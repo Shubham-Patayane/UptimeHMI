@@ -3,14 +3,8 @@ import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { Dialog } from "../components/Dialog.tsx";
 import logo from "../brand/uptimehmi-icon.svg";
+import { SOURCE, VERSION, WEBSITE } from "../links.ts";
 import "./about.css";
-
-/** The version in pyproject.toml, filled in by vite.config.ts. */
-declare const __APP_VERSION__: string;
-
-/** Where users get the source of this version. A changed version must link to its own source here. */
-const SOURCE = "https://github.com/UptimeHMI/UptimeHMI";
-const WEBSITE = "https://uptimehmi.com/";
 
 /** The texts are part of the app, so they can be read on a plant network without internet. */
 const texts = {
@@ -65,7 +59,7 @@ function AboutDialog({ onClose }: { onClose: () => void }) {
         <img src={logo} alt="UptimeHMI logo" />
         <div>
           <h2 id="about-title">UptimeHMI</h2>
-          <span>Version {__APP_VERSION__}</span>
+          <span>Version {VERSION}</span>
         </div>
         <button type="button" className="btn" aria-label="Close" onClick={onClose}>
           <X />

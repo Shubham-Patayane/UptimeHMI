@@ -34,7 +34,7 @@ export function ServerRail({ lang, silent, user, ...frame }: Props) {
   });
   const groups = [
     group("operations", ["map", "control-room"]),
-    group("administration", ["users", "sign-ins"]),
+    group("administration", ["users", "sign-ins", "usage-ping", "problem-report"]),
   ].filter(({ items }) => items.length);
   return <RailFrame {...frame} label="Server" user={user} groups={groups} />;
 }

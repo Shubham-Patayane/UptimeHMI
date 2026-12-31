@@ -129,7 +129,7 @@ test("a project is deleted after typing delete/ and its name", async ({ page }) 
   await expect(row).toHaveCount(0);
 });
 
-const serverPages = ["map", "control-room", "users"];
+const serverPages = ["map", "control-room", "users", "usage-ping", "problem-report"];
 for (const [name, [width, height]] of Object.entries(sizes))
   test(`every page of the server fits a ${name}`, async ({ page }) => {
     await page.setViewportSize({ width, height });

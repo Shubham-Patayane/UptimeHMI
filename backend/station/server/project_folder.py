@@ -24,7 +24,7 @@ from fastapi.responses import Response
 
 from station.core import wire
 from station.core.wire import InputError
-from station.server.access import is_admin, project_engineer
+from station.server.access import project_engineer
 from station.server.folder_files import (
     PROJECT_FILE,
     Files,
@@ -37,7 +37,7 @@ from station.server.folder_files import (
     render,
 )
 from station.server.replies import Json, Reply, json_body
-from station.server.sessions import Sessions
+from station.server.sessions import Sessions, is_admin
 from station.storage.audit import append_entries
 from station.storage.files import load_json, save_json
 

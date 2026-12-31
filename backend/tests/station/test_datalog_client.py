@@ -28,15 +28,19 @@ def test_logging_stays_on_the_client_and_reaches_the_server_only_with_sync(tmp_p
         op = host.login("op")
         service = LoggerService(tmp_path / "client", host.origin)
         logs = tmp_path / "logs"
-        local = settings(logs, tags=["level", "flow"], rate=2, formats=["csv", "sqlite"])
+        # One file a day: with shorter files the test can run across the start of a new one.
+        local = settings(
+            logs, tags=["level", "flow"], rate=2, formats=["csv", "sqlite"], rotation=1440
+        )
         status = service.configure(
             "north", local, host.grant(op, client=service.client).json()["token"]
         )
         assert status["client"] == service.client
         assert status["config"]["rate"] == 2
         wait_for(lambda: ensure(service.status("north")["rows"] >= 3), timeout=20)
-        [csv] = logs.glob("north_*.csv")
-        assert text(csv).splitlines()[0] == (
+        files = list(logs.glob("north_*.csv"))
+        assert len(files) == 1, (files, service.status("north")["error"])
+        assert text(files[0]).splitlines()[0] == (
             "timestamp,level,flow,level.quality,flow.quality,level.sourceAt,flow.sourceAt"
         )
         assert (logs / "north.sqlite").is_file()
