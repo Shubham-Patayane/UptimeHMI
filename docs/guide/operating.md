@@ -19,6 +19,8 @@ This page is for operators. It explains the panel layout, how to read and change
 
 ## The panel at a glance
 
+![Hot water plant overview with the side rail](../images/hot-water-overview.png)
+
 **Side rail.** The rail on the left lists the pages you may open:
 
 | Section     | Pages                                                                                                             |
@@ -110,6 +112,8 @@ In the window of the project's main PC you can keep working when the server is o
 
 ## Alarms
 
+![Alarms page with active alarms and signal rules](../images/alarms.png)
+
 The **Alarms** page has three parts:
 
 1. **Active alarms**: each occurrence with severity, label, source, tag and raise time, plus **Acknowledge**. Acknowledging records who saw the alarm. It does not clear it. The first acknowledgement wins; a second panel sees **Alarm already acknowledged by** the first user.
@@ -135,6 +139,8 @@ Screens can also contain an **Alarm list** widget. It shows active alarms with a
 Acknowledging and shelving need the Operator role or higher. Engineers create and edit rules; see [Alarms and notifications](alarms-and-notifications.md).
 
 ## Trends
+
+![Trends page with several pens](../images/trends.png)
 
 1. Open **Trends** and choose a time window: **1 min**, **5 min**, **15 min** or **60 min**.
 2. Select tags in the **Tags** list beside the chart. They are grouped by source and show their last value; type in **Find a tag** to shorten the list. You can plot up to 8 numeric tags at once.

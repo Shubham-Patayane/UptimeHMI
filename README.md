@@ -5,11 +5,13 @@
 
 # UptimeHMI
 
-**Open-soruce HMI built to keep going when a sevrer/client stops.**
+**Open-source HMI built to keep going when a server/client stops.**
 
 One server looks after all your machines. A client PC beside a machine can run that machine's project by itself. If the server goes off, the client PC carries on. If the client PC goes off, the server is still there.
 
-Operators need only a browser. Everything runs on your own PCs and network, without a cloud.
+Operators need only a browser. Everything runs on your own PCs and network, without a cloud. The only thing the server sends out by itself is a small [usage ping](docs/guide/administration.md#usage-ping) with its version and running time, which an admin can turn off.
+
+![The system map: a client PC and browser panels on the left, the server in the middle, and its projects with their PLCs on the right](docs/images/system-map.png)
 
 [How it works](#how-the-server-and-client-work) · [Try it on your PC](#try-it-on-your-pc) · [Documentation](docs/README.md) · [Roadmap](docs/ROADMAP.md) · [Website](https://uptimehmi.com/)
 
@@ -42,6 +44,8 @@ The server alone is enough to start. Add a main PC for a machine that has to kee
 | **The main PC**                 | The server keeps the screens, alarms and history going, and logs data in place of the PC. With [server takeover](docs/guide/server-and-clients.md#let-the-server-take-over) set up, it can also control the PLC |
 | **One project crashes**         | The server starts it again, and stops it if it keeps crashing. Each project runs in a process of its own, so the others carry on                                                                                                           |
 
+![The main PC with the server switched off: a message says that the server is off and this PC carries on, and the plant screen stays live](docs/images/server-off.png)
+
 Good to know:
 
 - A project has one main PC at most. Without a main PC, its panels need the server.
@@ -52,11 +56,15 @@ Good to know:
 
 Every PC uses the same start window. The **Server** card runs a server on this PC, and the **Client** card connects this PC to one.
 
+![The UptimeHMI start window with the Server card, the Client card and the simulated PLCs](docs/images/start-window.png)
+
 1. **On the server PC**, start `uv run uptimehmi-app`. On the **Server** card, select **Set up a server** and follow the steps. It creates the admin account and the HTTPS certificate.
 2. **On the PC beside the machine**, start `uv run uptimehmi-app`. On the **Client** card, search for the server, compare the fingerprint and select **Connect**.
 3. **Open your project on that PC** and select **Set up the main PC** in the bar at the top, then **Make this PC the main PC**.
 4. **Let the PLC trust that PC.** An OPC UA PLC needs its certificate. Modbus needs nothing.
 5. **Test it.** With the machine in a safe state, switch the server off and watch the main PC carry on.
+
+![The Sequences page shows which PC runs the project, and that its PLC and server connections work](docs/images/main-pc.png)
 
 The full guide is in [Server and client PCs](docs/guide/server-and-clients.md). To set up accounts and the network, see [Administration](docs/guide/administration.md#set-up-a-server-and-client-pcs).
 
@@ -64,8 +72,15 @@ The full guide is in [Server and client PCs](docs/guide/server-and-clients.md). 
 
 Draw a screen on the canvas: drag widgets into place, connect them with pipes and bind them to PLC tags. The values on the canvas are live while you work.
 
-- **64 widgets** in groups, from tanks and valves to charts, or add your own.
-- **Preview** the same page on a desktop, tablet or phone.
+![In the screen designer, a heat pump, a tank and a heating loop are placed on a new page and joined with pipes. A setpoint, a pump switch, a speed slider, a gauge and a trend are added. On the live screen, the water stops when the pump is switched off](docs/images/design.gif)
+
+![The canvas editor: the screen tree on the left, a plant screen with a selected tank in the middle, and the settings of the tank on the right](docs/images/designer.png)
+
+|                                                                                          |                                                                                          |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| ![The widget picker with its groups](docs/images/designer-widgets.png)                   | ![A plant screen previewed at the width of a phone](docs/images/designer-phone.png)      |
+| **64 widgets** in groups, from tanks and valves to charts, or add your own               | **Preview** the same page on a desktop, tablet or phone                                  |
+
 - **Decide what a widget does:** open a page, a pop-up or a trend on a click, ask before writing to the PLC, limit it to some roles, or show it only while a tag is on.
 - **Design on a second screen:** open the designer in its own window, or full screen.
 - **See problems early:** the status bar counts what would stop a save, and one click takes you to the widget.
@@ -76,20 +91,28 @@ More in [Screen designer](docs/guide/screen-designer.md).
 
 The **System map** shows your panels, client PCs, server, projects and PLCs, and how they are connected. Green works, red does not answer. You see at a glance where the problem is.
 
+![The system map with one PLC that does not answer: its line and box are red, and the menu counts it](docs/images/system-map-alert.png)
+
 The **Control room** shows how every project on the server ran in the last 24 hours, with the ones that need you first. Open, design, start and stop them here.
 
 - **One sentence** at the top says what is wrong and for how long.
 - **A bar for each project** is green while it ran, amber during an alarm, red while a PLC did not answer and striped while it was stopped.
 - **Open a row** to see the live start page, the latest changes, and links to the PLC connection and the alarms.
 
+![The Control room with five projects, one of which has a PLC that does not answer](docs/images/control-room.png)
+
 ## For the operator
 
-- **Live screens**, also on tablets and phones.
-- **Controls** that write to the PLC.
-- **Dashboards** that bring values and controls together.
-- **Reports** on a schedule or when you need one.
-- **Trends and history**, with data logging to files.
-- **Alarms** with acknowledgement, shelving, email and webhooks.
+![An operator changes the setpoint and the pump speed, switches the pump off, acknowledges the low flow alarm and starts the pump again](docs/images/operate.gif)
+
+|                                                                                          |                                                                                          |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| ![Operator screen of a hot water plant](docs/images/hot-water-overview.png)              | ![Controls of the plant](docs/images/hot-water-controls.png)                             |
+| **Live screens**, also on tablets and phones                                             | **Controls** that write to the PLC                                                       |
+| ![Dashboard with the tank level, the heat pump controls, temperatures and alarms](docs/images/hot-water-dashboard.png) | ![Reports page with a daily report](docs/images/reports.png) |
+| **Dashboards** that bring values and controls together                                   | **Reports** on a schedule or when you need one                                           |
+| ![Trends page with three temperatures](docs/images/trends.png)                           | ![Alarms page with an active alarm](docs/images/alarms.png)                              |
+| **Trends and history**, with data logging to files                                       | **Alarms** with acknowledgement, shelving, email and webhooks                            |
 
 UptimeHMI talks to PLCs over OPC UA and Modbus TCP. It also has presets, sequences, calculated tags and event scripts.
 
@@ -106,6 +129,10 @@ UptimeHMI is an independent open-source project, started and maintained by Shubh
 ## Try it on your PC
 
 You need Windows 11, [uv](https://docs.astral.sh/uv/), Node.js 24.12 or later and pnpm 9. No PLC is needed: the demo plant has a simulated one.
+
+![In the start window, the simulated PLC and the server are started. The browser opens, and after sign-in the hot water plant shows live values](docs/images/start.gif)
+
+_The start window (`uv run uptimehmi-app`) with a server and a demo project that are set up already._
 
 1. Install and build, once:
 

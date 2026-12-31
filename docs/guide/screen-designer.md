@@ -32,6 +32,8 @@ You need the Engineer or Admin role. Open **Screen designer** in the side rail, 
 
 ## Editor layout
 
+![Screen designer with the screen tree, canvas and inspector](../images/designer.png)
+
 | Area               | What it holds                                                                                                                                                                                                                                                                                                                                                                                             |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Toolbar            | **Hide screen tree** / **Show screen tree**, page tabs (the house icon marks the startup page), **Add page**, zoom (**Zoom out**, percentage, **Zoom in**, **Fit**), **Edit** / **Preview**, the **Desktop** / **Tablet** / **Phone** preview buttons, **Undo** / **Redo**, the save status, **Discard changes**, **Open in its own window**, **Operator view**, the issues button when there are issues, **Save** and **Hide properties** / **Show properties**. |
@@ -93,9 +95,13 @@ How the stacked layout is built:
 
 **Check the result.** **Tablet** (768 px) and **Phone** (390 px) in the toolbar switch to **Preview** at that width, read-only. A page that only shrinks there shows **Rearrange it for small screens**, which sets it to **Reflow**. Select **Edit** to return to the desktop canvas.
 
+![A plant screen previewed at the width of a phone](../images/designer-phone.png)
+
 Use **Fit screen** for a page that must look exactly as drawn on every screen. Pop-up dialogs follow their page's scaling inside the dialog window.
 
 ## Add and arrange widgets
+
+![The Add widget dialog with its groups and search box](../images/designer-widgets.png)
 
 **Add a widget** in any of these ways:
 

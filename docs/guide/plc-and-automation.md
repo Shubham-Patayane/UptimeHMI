@@ -2,6 +2,8 @@
 
 This page is for engineers. It explains how to connect a project to a PLC over OPC UA or Modbus TCP, map its values to tags, allow HMI writes, and automate with sequences, calculated tags and event scripts. It also covers running sequences on a client PC.
 
+![Logic page with calculated tags and event scripts](../images/logic.png)
+
 ## Contents
 
 - [How PLC data flows](#how-plc-data-flows)

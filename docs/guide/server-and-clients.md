@@ -41,6 +41,8 @@ flowchart LR
 
 The **System map** of the server shows all of it at a glance: the PCs and panels, the server, its projects and their PLCs.
 
+![System map with a client PC, the server, two projects and their PLCs](../images/system-map.png)
+
 A project has one main PC at most. Other client PCs can show its screens, but do not keep running without the server.
 
 ## Set up the main PC
@@ -52,6 +54,8 @@ You need the Engineer or Admin role.
 3. Select **Make this PC the main PC (…)**.
 4. Make the PLC trust the PC, which has its own certificate. After its first connection attempt, select **Save PLC certificate…** on the **Client** card and load that file into the PLC's list of trusted clients. The PC accepts the PLC certificates you trusted on the server, and only addresses allowed for the project there. Modbus devices need no such step.
 
+![Sequences page with the main PC card](../images/main-pc.png)
+
 The card shows **Runs on · …**, the PC's connections and what still stands in the way. To change it later, choose another PC, or **None, the server runs the project**, under **Main PC** and select **Change**. A change away from a PC waits until that PC reports that no run is active (**Moving to …**).
 
 The PC opens its own connections to the PLC, besides the one from the server. Check that your PLC allows that many sessions.
@@ -59,6 +63,8 @@ The PC opens its own connections to the PLC, besides the one from the server. Ch
 ## When the server is off
 
 After about 5 seconds without the server, the page on the main PC moves to that PC's own screens and says **The server is off. This PC carries on.** While an engineer has a page open that may hold unsaved changes, the page stays and offers **Continue on this PC** instead.
+
+![The main PC carries on while the server is off](../images/server-off.png)
 
 On these screens you can watch, acknowledge alarms, write tags and run sequences. Some things are different:
 

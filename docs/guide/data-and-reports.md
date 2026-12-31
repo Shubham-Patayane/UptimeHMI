@@ -46,6 +46,8 @@ It runs in two places, and both need a projects server:
 
 The **This PC** card shows the logging state, rows written, the current file, the last row, empty cells, the measured source rates and, with sync on, the server sync state with its schedule, the batches waiting and the next scheduled send.
 
+![Hot water plant controls, a typical source of logged signals](../images/hot-water-controls.png)
+
 ### Read the PLC directly
 
 With **Read values from** set to **The PLC, directly from this PC**, the client app opens its own OPC UA session to the project's PLC and reads it at the logging rate. Logging then goes on while the server is unreachable.
@@ -104,6 +106,8 @@ The **Logging on the server** card logs a project on the server itself, with no 
 Files go to `data/projects/<project-id>/datalog-server/`, in the same formats as on a PC. The server logs while the project runs and shows **Waiting for the server · Project is not running.** while it is stopped. Logging resumes by itself when the project starts again, including after a server restart.
 
 ## Reports
+
+![Reports page with definitions and a preview](../images/reports.png)
 
 Reports summarise a period of history: tag statistics, alarms, sparklines and activity. You can run them on demand or on a schedule, view them in the browser, print them to PDF and download CSV.
 
